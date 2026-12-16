@@ -24,11 +24,25 @@ Destination = str | os.PathLike[str] | TextIO
 class DataFormatError(ValueError):
     """A parse, shape, or schema error with its source position when known."""
 
-    def __init__(self, format: str, message: str, *, line: int | None = None) -> None:
+    def __init__(
+        self,
+        format: str,
+        message: str,
+        *,
+        line: int | None = None,
+        column: int | None = None,
+        field: str | None = None,
+    ) -> None:
         self.format = format
         self.line = line
+        self.column = column
+        self.field = field
         self.message = message
         location = f" on line {line}" if line is not None else ""
+        if column is not None:
+            location += f", column {column}"
+        if field is not None:
+            location += f" (field {field!r})"
         super().__init__(f"{format}{location}: {message}")
 
 
@@ -187,7 +201,9 @@ def _read_json_object(
     try:
         value = json.loads(raw, object_pairs_hook=_object, parse_constant=_reject_constant)
     except json.JSONDecodeError as exc:
-        raise DataFormatError("JSON", exc.msg, line=start_line + exc.lineno - 1) from exc
+        raise DataFormatError(
+            "JSON", exc.msg, line=start_line + exc.lineno - 1, column=exc.colno
+        ) from exc
     except (_DuplicateKey, ValueError) as exc:
         raise DataFormatError("JSON", str(exc), line=start_line) from exc
     return cast(dict[str, Any], value), start_line
@@ -354,7 +370,9 @@ def iter_ndjson(
             try:
                 value = json.loads(raw, object_pairs_hook=_object, parse_constant=_reject_constant)
             except json.JSONDecodeError as exc:
-                raise DataFormatError("NDJSON", exc.msg, line=line_number) from exc
+                raise DataFormatError(
+                    "NDJSON", exc.msg, line=line_number, column=exc.colno
+                ) from exc
             except (_DuplicateKey, ValueError) as exc:
                 raise DataFormatError("NDJSON", str(exc), line=line_number) from exc
             yield _load_record(value, schema, "NDJSON", line_number)
@@ -366,6 +384,8 @@ def _convert_csv_value(
     null_token: str,
     format_name: str,
     line: int,
+    column: int,
+    field_name: str,
     max_depth: int | None,
 ) -> Any:
     if raw == null_token:
@@ -376,12 +396,16 @@ def _convert_csv_value(
         return raw
     if field.schema is not None or field.items is not None:
         if max_depth is not None and _json_depth(raw) > max_depth:
-            raise DataFormatError(format_name, "maximum nesting depth exceeded", line=line)
+            raise DataFormatError(
+                format_name, "maximum nesting depth exceeded", line=line,
+                column=column, field=field_name
+            )
         try:
             value = json.loads(raw, object_pairs_hook=_object, parse_constant=_reject_constant)
         except (ValueError, json.JSONDecodeError) as exc:
             raise DataFormatError(
-                format_name, "expected a JSON value in the structured cell", line=line
+                format_name, "expected a JSON value in the structured cell", line=line,
+                column=column, field=field_name
             ) from exc
         expected_shape = list if field.items is not None else dict
         if not isinstance(value, expected_shape):
@@ -389,6 +413,8 @@ def _convert_csv_value(
                 format_name,
                 f"structured cell must contain a {expected_shape.__name__}",
                 line=line,
+                column=column,
+                field=field_name,
             )
         return value
     expected = field.python_type
@@ -418,7 +444,10 @@ def _convert_csv_value(
                     return value
         except (ValueError, json.JSONDecodeError):
             continue
-    raise DataFormatError(format_name, f"cannot convert {raw!r} to {expected}", line=line)
+    raise DataFormatError(
+        format_name, f"cannot convert {raw!r} to {expected}", line=line,
+        column=column, field=field_name
+    )
 
 
 def iter_csv(
@@ -474,7 +503,14 @@ def iter_csv(
                         )
                     converted = {
                         key: _convert_csv_value(
-                            value, fields.get(key), null_token, _format_name, line, max_depth
+                            value,
+                            fields.get(key),
+                            null_token,
+                            _format_name,
+                            line,
+                            headers.index(key) + 1,
+                            key,
+                            max_depth,
                         )
                         for key, value in row.items()
                     }

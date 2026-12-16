@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add exact Decimal normalization and explicit date/timezone normalization policies.
 - Add JSON Schema `flag` output through `Schema.validate_flag`.
 - Add an opt-in first-error validation mode that halts nested validation at its first issue.
 - Add reusable named validator registration with stable issue codes and JSON Pointer paths.

@@ -22,7 +22,11 @@ from .interchange import (
 from .jsonschema import from_json_schema, to_json_schema
 from .normalize import (
     NormalizationCollisionError,
+    NormalizationLossError,
     NormalizationResult,
+    normalize_date,
+    normalize_datetime,
+    normalize_decimal,
     normalize_keys,
     normalize_text,
 )
@@ -45,6 +49,7 @@ __all__ = [
     "Field",
     "MISSING",
     "NormalizationCollisionError",
+    "NormalizationLossError",
     "NormalizationResult",
     "Predicate",
     "DatasetInfo",
@@ -79,6 +84,9 @@ __all__ = [
     "iter_ndjson",
     "iter_tsv",
     "normalize_keys",
+    "normalize_date",
+    "normalize_datetime",
+    "normalize_decimal",
     "normalize_text",
     "paginate",
     "project_record",

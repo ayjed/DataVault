@@ -38,8 +38,9 @@ def test_json_reader_checks_duplicates_shape_and_schema() -> None:
     assert len(list(iter_json(io.StringIO('[{"x":1},{"x":2}]')))) == 2
     with pytest.raises(DataFormatError, match="duplicate"):
         list(iter_json(io.StringIO('{"x":1,"x":2}')))
-    with pytest.raises(DataFormatError, match="line 2"):
+    with pytest.raises(DataFormatError, match="line 2, column 8") as error:
         list(iter_json(io.StringIO('{\n  "x": }')))
+    assert (error.value.line, error.value.column) == (2, 8)
     with pytest.raises(DataFormatError, match="top-level"):
         list(iter_json(io.StringIO("null")))
     with pytest.raises(DataFormatError, match="non-standard"):
@@ -85,8 +86,9 @@ def test_csv_reports_headers_shapes_conversions_and_schema_errors() -> None:
         list(iter_csv(io.StringIO("x\ny,z\n")))
     with pytest.raises(DataFormatError, match="fewer columns"):
         list(iter_csv(io.StringIO("x,y\n1\n")))
-    with pytest.raises(DataFormatError, match="cannot convert"):
+    with pytest.raises(DataFormatError, match="cannot convert") as error:
         list(iter_csv(io.StringIO("age\nold\n"), schema=Schema({"age": Field(int)})))
+    assert (error.value.line, error.value.column, error.value.field) == (2, 1, "age")
     with pytest.raises(DataFormatError, match="cannot convert"):
         list(iter_csv(io.StringIO("active\n1\n"), schema=Schema({"active": Field(bool)})))
     with pytest.raises(DataFormatError, match="line 2"):
