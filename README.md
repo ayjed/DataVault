@@ -19,9 +19,9 @@ record = User.load({"name": "Ada", "age": 37, "address": {"city": "Lagos"}, "tag
 # address.country is "NG"; the input mapping was not changed.
 ```
 
-`Schema.validate(record)` returns a tuple of `ValidationIssue` objects with JSON Pointer paths and stable codes. `Schema.load(record)` returns a new mapping with defaults, or raises `RecordValidationError` containing every issue. Unknown properties are rejected unless `additional_properties=True`.
+`Schema.validate(record)` returns a tuple of `ValidationIssue` objects with JSON Pointer paths and stable codes. `Schema.load(record)` returns a new mapping with validated defaults, or raises `RecordValidationError` containing every issue. `compare_schemas(old, new)` reports path-addressed breaking and non-breaking changes for schema evolution. Unknown properties are rejected unless `additional_properties=True`.
 
-Supported constraints include required/nullable fields, defaults, types, choices, numeric bounds, length bounds, regular-expression patterns, nested schemas, and typed arrays. Python `bool` is never accepted as an integer. Numeric constraints reject non-finite floats.
+Supported constraints include required/nullable fields, defaults, types, choices, numeric bounds, string lengths, array item counts, object property counts, regular-expression patterns, nested schemas, and typed arrays. Python `bool` is never accepted as an integer. Numeric bounds reject non-finite floats. Defaults are validated and deep-copied before use.
 
 ## Development
 
@@ -32,4 +32,4 @@ ruff check .
 mypy src/datavault
 ```
 
-MIT licensed. See [CHANGELOG.md](CHANGELOG.md).
+MIT licensed. See the [development backlog](ROADMAP.md) and [changelog](CHANGELOG.md).

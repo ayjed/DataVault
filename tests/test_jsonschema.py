@@ -7,7 +7,7 @@ def test_json_schema_round_trip_preserves_supported_contract() -> None:
             "name": Field(str, min_length=1),
             "score": Field(float, minimum=0, default=0),
             "nickname": Field(str, nullable=True, required=False),
-            "tags": Field(list, items=Field(str, choices=("a", "b")), max_length=4),
+            "tags": Field(list, items=Field(str, choices=("a", "b")), max_items=4),
             "meta": Field(dict, schema=Schema({"active": Field(bool)})),
         },
         name="Profile",
@@ -85,3 +85,41 @@ def test_nullable_fields_need_a_type_for_export() -> None:
         assert "declared type" in str(error)
     else:
         raise AssertionError("nullable untyped field cannot be represented")
+
+
+def test_json_schema_uses_type_specific_size_keywords() -> None:
+    source = Schema(
+        {
+            "name": Field(str, min_length=2, max_length=8),
+            "items": Field(list, min_items=1, max_items=3),
+            "metadata": Field(dict, schema=Schema({}), min_properties=1, max_properties=4),
+        }
+    )
+    properties = to_json_schema(source)["properties"]
+    assert properties["name"]["minLength"] == 2
+    assert properties["items"]["minItems"] == 1
+    assert properties["items"]["maxItems"] == 3
+    assert properties["metadata"]["minProperties"] == 1
+    assert "minLength" not in properties["items"]
+    assert "maxLength" not in properties["metadata"]
+    assert to_json_schema(from_json_schema(to_json_schema(source))) == to_json_schema(source)
+
+
+def test_json_schema_size_rules_apply_only_to_matching_json_types() -> None:
+    schema = from_json_schema(
+        {
+            "type": "object",
+            "properties": {
+                "text": {"minLength": 2},
+                "rows": {"minItems": 2},
+                "attrs": {"minProperties": 1},
+            },
+        }
+    )
+    assert schema.validate({"text": ["wrong type"], "rows": "wrong type", "attrs": []}) == ()
+    issues = schema.validate({"text": "x", "rows": [], "attrs": {}})
+    assert [(issue.path, issue.code) for issue in issues] == [
+        ("/text", "min_length"),
+        ("/rows", "min_items"),
+        ("/attrs", "min_properties"),
+    ]
