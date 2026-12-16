@@ -1,4 +1,5 @@
 from .compatibility import SchemaChange, compare_schemas
+from .convert import ConversionError, to_jsonable
 from .interchange import (
     DataFormatError,
     iter_csv,
@@ -21,6 +22,7 @@ __all__ = [
     "Predicate",
     "DatasetInfo",
     "DataFormatError",
+    "ConversionError",
     "RecordValidationError",
     "Schema",
     "SchemaChange",
@@ -48,4 +50,5 @@ __all__ = [
     "write_json",
     "write_ndjson",
     "to_json_schema",
+    "to_jsonable",
 ]

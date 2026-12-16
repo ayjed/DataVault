@@ -13,6 +13,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any, TextIO, cast
 
+from .convert import to_jsonable
 from .schema import Field, RecordValidationError, Schema
 
 Source = str | os.PathLike[str] | TextIO
@@ -150,6 +151,21 @@ def _convert_csv_value(
         raw = raw[1:]
     if field is None:
         return raw
+    if field.schema is not None or field.items is not None:
+        try:
+            value = json.loads(raw, object_pairs_hook=_object, parse_constant=_reject_constant)
+        except (ValueError, json.JSONDecodeError) as exc:
+            raise DataFormatError(
+                format_name, "expected a JSON value in the structured cell", line=line
+            ) from exc
+        expected_shape = list if field.items is not None else dict
+        if not isinstance(value, expected_shape):
+            raise DataFormatError(
+                format_name,
+                f"structured cell must contain a {expected_shape.__name__}",
+                line=line,
+            )
+        return value
     expected = field.python_type
     if expected is None or expected is str or (isinstance(expected, tuple) and str in expected):
         return raw
@@ -220,6 +236,8 @@ def _reject_nan(value: Any) -> None:
 
 
 def _json(value: Any) -> str:
+    value = to_jsonable(value)
+
     def validate(item: Any) -> None:
         if isinstance(item, Mapping):
             if any(not isinstance(key, str) for key in item):
@@ -268,13 +286,17 @@ def write_ndjson(
 def _csv_value(value: Any, null_token: str) -> str:
     if value is None:
         return null_token
-    result = (
-        value
-        if isinstance(value, str)
-        else str(value)
-        if isinstance(value, Decimal)
-        else _json(value)
-    )
+    converted = to_jsonable(value)
+    if isinstance(converted, str):
+        result = converted
+    elif isinstance(converted, bool):
+        result = str(converted).lower()
+    elif isinstance(converted, (int, float)):
+        result = str(converted)
+    elif isinstance(converted, list | dict):
+        result = _json(converted)
+    else:
+        raise TypeError(f"unsupported CSV value: {type(value).__name__}")
     return "\\" + result if result.startswith("\\") else result
 
 

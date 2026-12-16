@@ -89,6 +89,10 @@ def test_csv_reports_headers_shapes_conversions_and_schema_errors() -> None:
         list(iter_csv(io.StringIO("active\n1\n"), schema=Schema({"active": Field(bool)})))
     with pytest.raises(DataFormatError, match="line 2"):
         list(iter_csv(io.StringIO("age\n-2\n"), schema=Schema({"age": Field(int, minimum=0)})))
+    nested = Schema({"meta": Field(schema=Schema({"city": Field(str)}))})
+    assert list(iter_csv(io.StringIO('meta\n"{""city"":""Lagos""}"\n'), schema=nested)) == [
+        {"meta": {"city": "Lagos"}}
+    ]
 
 
 def test_json_and_ndjson_writers_stream_and_fail_atomically(tmp_path) -> None:
@@ -99,9 +103,9 @@ def test_json_and_ndjson_writers_stream_and_fail_atomically(tmp_path) -> None:
     as_lines = io.StringIO()
     write_ndjson(iter(values), as_lines, atomic=False)
     assert list(iter_ndjson(io.StringIO(as_lines.getvalue()))) == values
-    with pytest.raises(ValueError, match="non-finite"):
+    with pytest.raises(TypeError, match="non-finite"):
         write_json([{"value": float("nan")}], io.StringIO(), atomic=False)
-    with pytest.raises(TypeError, match="keys must be strings"):
+    with pytest.raises(TypeError, match="not a string"):
         write_ndjson([{1: "bad"}], io.StringIO(), atomic=False)
 
     target = tmp_path / "records.json"

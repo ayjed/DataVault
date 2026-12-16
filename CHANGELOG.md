@@ -7,6 +7,7 @@
 - Add JSON Pointer access, explicit in-memory predicates, stable sorting, projection, and lazy pagination.
 - Add opt-in Unicode normalization and collision-safe recursive mapping key normalization.
 - Add streaming NDJSON/CSV readers and JSON/NDJSON/CSV writers with schema checks and atomic path exports.
+- Convert dataclasses, enums, UUIDs, date/time, finite decimals, and explicitly encoded bytes to interoperable JSON values.
 
 ## 0.1.0
 
