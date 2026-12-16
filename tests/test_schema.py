@@ -78,3 +78,27 @@ def test_invalid_schema_declarations_fail_early() -> None:
         Field(str, min_length=5, max_length=1)
     with pytest.raises(TypeError):
         Schema({"x": int})  # type: ignore[dict-item]
+
+
+def test_default_values_are_validated_and_nested_defaults_materialized() -> None:
+    nested = Schema({"region": Field(str, default="en")})
+    schema = Schema(
+        {
+            "profile": Field(dict, schema=nested, default={}),
+            "tags": Field(list, items=Field(str), default=[]),
+        }
+    )
+    assert schema.load({}) == {"profile": {"region": "en"}, "tags": []}
+    invalid = Schema({"count": Field(int, default="many")})
+    assert invalid.validate({})[0].code == "type"
+    with pytest.raises(RecordValidationError):
+        invalid.load({})
+
+
+def test_schema_field_mapping_is_immutable() -> None:
+    definitions = {"value": Field(int)}
+    schema = Schema(definitions)
+    definitions["extra"] = Field(str)
+    assert tuple(schema.fields) == ("value",)
+    with pytest.raises(TypeError):
+        schema.fields["other"] = Field(str)  # type: ignore[index]

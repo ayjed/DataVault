@@ -7,9 +7,18 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from dataclasses import field as dataclass_field
 from re import Pattern
+from types import MappingProxyType
 from typing import Any
 
 _MISSING = object()
+_SIZE_CONSTRAINTS = {
+    "min_length",
+    "max_length",
+    "min_items",
+    "max_items",
+    "min_properties",
+    "max_properties",
+}
 
 
 def _pointer(path: tuple[str | int, ...]) -> str:
@@ -49,6 +58,10 @@ class Field:
     maximum: int | float | None = None
     min_length: int | None = None
     max_length: int | None = None
+    min_items: int | None = None
+    max_items: int | None = None
+    min_properties: int | None = None
+    max_properties: int | None = None
     pattern: str | Pattern[str] | None = None
     schema: Schema | None = None
     items: Field | None = None
@@ -56,9 +69,18 @@ class Field:
     def __post_init__(self) -> None:
         if self.default is not _MISSING and self.required:
             object.__setattr__(self, "required", False)
-        for name in ("minimum", "maximum", "min_length", "max_length"):
+        for name in (
+            "minimum",
+            "maximum",
+            "min_length",
+            "max_length",
+            "min_items",
+            "max_items",
+            "min_properties",
+            "max_properties",
+        ):
             value = getattr(self, name)
-            if value is not None and value < 0 and name in ("min_length", "max_length"):
+            if value is not None and value < 0 and name in _SIZE_CONSTRAINTS:
                 raise ValueError(f"{name} must be non-negative")
         if self.minimum is not None and self.maximum is not None and self.minimum > self.maximum:
             raise ValueError("minimum cannot exceed maximum")
@@ -68,6 +90,15 @@ class Field:
             and self.min_length > self.max_length
         ):
             raise ValueError("min_length cannot exceed max_length")
+        for minimum_name, maximum_name in (
+            ("min_length", "max_length"),
+            ("min_items", "max_items"),
+            ("min_properties", "max_properties"),
+        ):
+            lower = getattr(self, minimum_name)
+            upper = getattr(self, maximum_name)
+            if lower is not None and upper is not None and lower > upper:
+                raise ValueError(f"{minimum_name} cannot exceed {maximum_name}")
         if self.pattern is not None and isinstance(self.pattern, str):
             object.__setattr__(self, "pattern", re.compile(self.pattern))
         if self.schema is not None and self.python_type not in (None, dict):
@@ -90,7 +121,7 @@ class Schema:
             raise ValueError("field names must be non-empty strings")
         if any(not isinstance(value, Field) for value in copied.values()):
             raise TypeError("schema values must be Field instances")
-        object.__setattr__(self, "fields", copied)
+        object.__setattr__(self, "fields", MappingProxyType(copied))
 
     def validate(self, record: Any) -> tuple[ValidationIssue, ...]:
         """Return every validation issue without changing the input."""
@@ -106,7 +137,7 @@ class Schema:
         result = dict(record)
         for key, spec in self.fields.items():
             if key not in result and spec.default is not _MISSING:
-                result[key] = copy.deepcopy(spec.default)
+                result[key] = _materialize(spec, spec.default)
             elif key in result and spec.schema is not None and result[key] is not None:
                 result[key] = _materialize(spec, result[key])
             elif key in result and spec.items is not None and result[key] is not None:
@@ -126,6 +157,8 @@ class Schema:
                     issues.append(
                         ValidationIssue(_pointer(current), "required", "field is required")
                     )
+                elif spec.default is not _MISSING:
+                    self._validate_field(spec, spec.default, current, issues)
                 continue
             self._validate_field(spec, value[key], current, issues)
         if not self.additional_properties:
@@ -188,19 +221,24 @@ class Schema:
                                 pointer, "maximum", f"value must be at most {spec.maximum}"
                             )
                         )
-        if spec.min_length is not None or spec.max_length is not None:
-            if isinstance(value, (str, bytes, list, tuple, dict)):
+        size_constraints = (
+            ("length", (str,), spec.min_length, spec.max_length),
+            ("items", (list, tuple), spec.min_items, spec.max_items),
+            ("properties", (Mapping,), spec.min_properties, spec.max_properties),
+        )
+        for label, accepted_types, minimum, maximum in size_constraints:
+            if isinstance(value, accepted_types):
                 size = len(value)
-                if spec.min_length is not None and size < spec.min_length:
+                if minimum is not None and size < minimum:
                     issues.append(
                         ValidationIssue(
-                            pointer, "min_length", f"length must be at least {spec.min_length}"
+                            pointer, f"min_{label}", f"{label} count must be at least {minimum}"
                         )
                     )
-                if spec.max_length is not None and size > spec.max_length:
+                if maximum is not None and size > maximum:
                     issues.append(
                         ValidationIssue(
-                            pointer, "max_length", f"length must be at most {spec.max_length}"
+                            pointer, f"max_{label}", f"{label} count must be at most {maximum}"
                         )
                     )
         if spec.pattern is not None and isinstance(value, str):

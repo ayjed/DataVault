@@ -26,6 +26,8 @@ SUPPORTED = {
     "maxLength",
     "minItems",
     "maxItems",
+    "minProperties",
+    "maxProperties",
     "pattern",
     "default",
     "title",
@@ -90,8 +92,12 @@ def _read_field(document: Any, required: bool) -> Field:
         "nullable": nullable,
         "minimum": document.get("minimum"),
         "maximum": document.get("maximum"),
-        "min_length": document.get("minLength", document.get("minItems")),
-        "max_length": document.get("maxLength", document.get("maxItems")),
+        "min_length": document.get("minLength"),
+        "max_length": document.get("maxLength"),
+        "min_items": document.get("minItems"),
+        "max_items": document.get("maxItems"),
+        "min_properties": document.get("minProperties"),
+        "max_properties": document.get("maxProperties"),
         "pattern": document.get("pattern"),
         "schema": nested,
         "items": item_spec,
@@ -141,6 +147,10 @@ def _write_field(spec: Field) -> dict[str, Any]:
         ("maximum", "maximum"),
         ("min_length", "minLength"),
         ("max_length", "maxLength"),
+        ("min_items", "minItems"),
+        ("max_items", "maxItems"),
+        ("min_properties", "minProperties"),
+        ("max_properties", "maxProperties"),
         ("pattern", "pattern"),
     ):
         value = getattr(spec, source)
@@ -157,4 +167,3 @@ def _check_keywords(document: Mapping[str, Any]) -> None:
     unsupported = set(document).difference(SUPPORTED)
     if unsupported:
         raise ValueError(f"unsupported JSON Schema keyword(s): {', '.join(sorted(unsupported))}")
-
