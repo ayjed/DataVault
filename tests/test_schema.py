@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from datetime import date, datetime, time, timezone
+from decimal import Decimal
+
 import pytest
 
 from datavault import Field, RecordValidationError, Schema
@@ -132,3 +135,48 @@ def test_explicit_date_decimal_base64_and_uuid_formats_are_asserted_without_coer
     }
     with pytest.raises(ValueError, match="unsupported format"):
         Field(str, format="guessed")
+
+
+def test_typed_decimal_temporal_and_binary_bounds_are_applied_exactly() -> None:
+    schema = Schema(
+        {
+            "amount": Field(Decimal, minimum=Decimal("0.10"), maximum=Decimal("2.00")),
+            "day": Field(date, minimum=date(2024, 1, 1)),
+            "instant": Field(
+                datetime,
+                minimum=datetime(2024, 1, 1, tzinfo=timezone.utc),
+                maximum=datetime(2025, 1, 1, tzinfo=timezone.utc),
+            ),
+            "clock": Field(time, minimum=time(9), maximum=time(17)),
+            "payload": Field(bytes, min_length=2, max_length=4),
+        }
+    )
+    valid = {
+        "amount": Decimal("1.005"),
+        "day": date(2024, 2, 29),
+        "instant": datetime(2024, 6, 1, tzinfo=timezone.utc),
+        "clock": time(12),
+        "payload": b"abc",
+    }
+    assert schema.validate(valid) == ()
+    assert {
+        (issue.path, issue.code)
+        for issue in schema.validate(
+            {
+                **valid,
+                "amount": Decimal("0.09"),
+                "day": date(2023, 12, 31),
+                "clock": time(18),
+                "payload": b"x",
+            }
+        )
+    } == {
+        ("/amount", "minimum"),
+        ("/day", "minimum"),
+        ("/clock", "maximum"),
+        ("/payload", "min_length"),
+    }
+    bad_bounds = Schema({"date": Field(date, minimum=datetime(2024, 1, 1))})
+    assert [
+        (issue.path, issue.code) for issue in bad_bounds.validate({"date": date(2024, 2, 1)})
+    ] == [("/date", "constraint_type")]
