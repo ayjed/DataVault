@@ -1,14 +1,19 @@
 from __future__ import annotations
 
+import base64
+import binascii
 import copy
 import math
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from dataclasses import field as dataclass_field
+from datetime import date, datetime, time
+from decimal import Decimal, InvalidOperation
 from re import Pattern
 from types import MappingProxyType
 from typing import Any
+from uuid import UUID
 
 _MISSING = object()
 _SIZE_CONSTRAINTS = {
@@ -82,6 +87,7 @@ class Field:
     min_properties: int | None = None
     max_properties: int | None = None
     pattern: str | Pattern[str] | None = None
+    format: str | None = None
     schema: Schema | None = None
     items: Field | None = None
     prefix_items: tuple[Field, ...] | None = None
@@ -127,6 +133,8 @@ class Field:
                 raise ValueError(f"{minimum_name} cannot exceed {maximum_name}")
         if self.pattern is not None and isinstance(self.pattern, str):
             object.__setattr__(self, "pattern", re.compile(self.pattern))
+        if self.format not in (None, "date", "date-time", "time", "decimal", "base64", "uuid"):
+            raise ValueError(f"unsupported format: {self.format!r}")
         if self.schema is not None and self.python_type not in (None, dict):
             raise ValueError("schema can only be used with an object field")
         if self.items is not None and self.python_type not in (None, list, tuple):
@@ -328,6 +336,12 @@ class Schema:
                 issues.append(
                     ValidationIssue(pointer, "pattern", "value does not match the required pattern")
                 )
+        if (
+            spec.format is not None
+            and isinstance(value, str)
+            and not _matches_format(spec.format, value)
+        ):
+            issues.append(ValidationIssue(pointer, "format", f"value is not a valid {spec.format}"))
 
     def _validate_field_composition(
         self, spec: Field, value: Any, path: tuple[str | int, ...], issues: list[ValidationIssue]
@@ -374,3 +388,36 @@ def _materialize(spec: Field, value: Any) -> Any:
             for item_spec, item in zip(spec.prefix_items, value, strict=False)
         ] + [copy.deepcopy(item) for item in value[len(spec.prefix_items) :]]
     return copy.deepcopy(value)
+
+
+def _matches_format(format_name: str, value: str) -> bool:
+    """Assert supported string formats without converting or normalizing values."""
+    try:
+        if format_name == "date":
+            return (
+                bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", value))
+                and date.fromisoformat(value).isoformat() == value
+            )
+        if format_name in ("date-time", "time"):
+            if not re.fullmatch(
+                r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})"
+                if format_name == "date-time"
+                else r"\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})",
+                value,
+            ):
+                return False
+            parser = datetime.fromisoformat if format_name == "date-time" else time.fromisoformat
+            parser(value.replace("Z", "+00:00"))
+            return True
+        if format_name == "decimal":
+            if not re.fullmatch(r"-?(?:0|[1-9]\d*)(?:\.\d+)?", value):
+                return False
+            return Decimal(value).is_finite()
+        if format_name == "base64":
+            base64.b64decode(value, validate=True)
+            return True
+        if format_name == "uuid":
+            return str(UUID(value)) == value.lower()
+    except (ValueError, InvalidOperation, binascii.Error):
+        return False
+    return False

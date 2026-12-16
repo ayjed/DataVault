@@ -51,6 +51,8 @@ JSON Schema property `const` and `enum` constraints use JSON value equality, so 
 
 Supported constraints include required/nullable fields, defaults, types, choices, numeric bounds, string lengths, array item counts, object property counts, regular-expression patterns, nested schemas, homogeneous arrays, and JSON Schema 2020-12 tuple arrays (`prefixItems`, including constrained or forbidden trailing items). Python `bool` is never accepted as an integer. Numeric bounds reject non-finite floats. Defaults are validated and deep-copied before use.
 
+String format assertions are explicit through `Field(str, format=...)` and never coerce values. Supported formats are RFC 3339 date, time, and date-time; exact decimal strings; strict base64; and canonical UUID strings. JSON Schema's `format` annotation is not interpreted as an assertion by default, consistent with the 2020-12 default vocabulary.
+
 ## Development
 
 ```console
