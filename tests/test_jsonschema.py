@@ -292,3 +292,35 @@ def test_json_schema_size_rules_apply_only_to_matching_json_types() -> None:
         ("/rows", "min_items"),
         ("/attrs", "min_properties"),
     ]
+
+
+def test_json_schema_2020_tuple_arrays_validate_and_round_trip() -> None:
+    schema = from_json_schema(
+        {
+            "type": "object",
+            "properties": {
+                "row": {
+                    "type": "array",
+                    "prefixItems": [{"type": "integer"}, {"type": "string"}],
+                    "items": {"type": "boolean"},
+                },
+                "pair": {
+                    "type": "array",
+                    "prefixItems": [{"type": "string"}, {"type": "integer"}],
+                    "items": False,
+                },
+            },
+        }
+    )
+    assert schema.validate({"row": [1, "name", True], "pair": ["id", 4]}) == ()
+    assert {(issue.path, issue.code) for issue in schema.validate({"row": ["bad", "x", 1]})} == {
+        ("/row/0", "type"),
+        ("/row/2", "type"),
+    }
+    assert {(issue.path, issue.code) for issue in schema.validate({"pair": ["id", 4, 5]})} == {
+        ("/pair/2", "items")
+    }
+    exported = to_json_schema(schema)
+    assert exported["properties"]["row"]["prefixItems"][1] == {"type": "string"}
+    assert exported["properties"]["pair"]["items"] is False
+    assert to_json_schema(from_json_schema(exported)) == exported

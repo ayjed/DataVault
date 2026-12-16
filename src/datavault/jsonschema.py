@@ -20,6 +20,7 @@ SUPPORTED = {
     "required",
     "additionalProperties",
     "items",
+    "prefixItems",
     "enum",
     "const",
     "allOf",
@@ -154,11 +155,23 @@ def _read_field(
     nested = (
         _read_object(document, "Nested", registry, active_refs) if type_name == "object" else None
     )
+    item_value = document.get("items")
     item_spec = (
-        _read_field(document["items"], True, registry, active_refs)
-        if type_name == "array" and "items" in document
+        _read_field(item_value, True, registry, active_refs)
+        if type_name == "array" and isinstance(item_value, Mapping)
         else None
     )
+    if (
+        type_name == "array"
+        and item_value is not None
+        and not isinstance(item_value, (bool, Mapping))
+    ):
+        raise ValueError("items must be a schema object or boolean")
+    prefix_value = document.get("prefixItems", [])
+    if not isinstance(prefix_value, list):
+        raise ValueError("prefixItems must be an array of schema objects")
+    if prefix_value and type_name != "array":
+        raise ValueError("prefixItems can only be used with array schemas")
     default = document.get("default", _MISSING)
     kwargs: dict[str, Any] = {
         "required": required and default is _MISSING,
@@ -175,6 +188,12 @@ def _read_field(
         "const": document.get("const", _MISSING),
         "schema": nested,
         "items": item_spec,
+        "prefix_items": (
+            tuple(_read_field(item, True, registry, active_refs) for item in prefix_value)
+            if "prefixItems" in document
+            else None
+        ),
+        "items_allowed": item_value is not False,
     }
     if default is not _MISSING:
         kwargs["default"] = default
@@ -256,6 +275,10 @@ def _write_field(spec: Field) -> dict[str, Any]:
         )
     if spec.items is not None:
         result["items"] = _write_field(spec.items)
+    if spec.prefix_items is not None:
+        result["prefixItems"] = [_write_field(item) for item in spec.prefix_items]
+    if not spec.items_allowed:
+        result["items"] = False
     if spec.choices is not None:
         result["enum"] = list(spec.choices)
     if spec.const is not _MISSING:

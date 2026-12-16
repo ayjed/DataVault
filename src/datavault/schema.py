@@ -84,6 +84,8 @@ class Field:
     pattern: str | Pattern[str] | None = None
     schema: Schema | None = None
     items: Field | None = None
+    prefix_items: tuple[Field, ...] | None = None
+    items_allowed: bool = True
     const: Any = dataclass_field(default=_MISSING, repr=False)
     all_of: tuple[Field, ...] | None = None
     any_of: tuple[Field, ...] | None = None
@@ -129,6 +131,8 @@ class Field:
             raise ValueError("schema can only be used with an object field")
         if self.items is not None and self.python_type not in (None, list, tuple):
             raise ValueError("items can only be used with an array field")
+        if self.prefix_items is not None and self.python_type not in (None, list, tuple):
+            raise ValueError("prefix_items can only be used with an array field")
 
 
 @dataclass(frozen=True, slots=True)
@@ -169,7 +173,18 @@ class Schema:
             elif key in result and spec.schema is not None and result[key] is not None:
                 result[key] = _materialize(spec, result[key])
             elif key in result and spec.items is not None and result[key] is not None:
-                result[key] = [_materialize(spec.items, item) for item in result[key]]
+                start = len(spec.prefix_items or ())
+                result[key] = [
+                    _materialize(spec.prefix_items[index], item)
+                    if spec.prefix_items is not None and index < start
+                    else _materialize(spec.items, item)
+                    for index, item in enumerate(result[key])
+                ]
+            elif key in result and spec.prefix_items is not None and result[key] is not None:
+                result[key] = [
+                    _materialize(item_spec, item)
+                    for item_spec, item in zip(spec.prefix_items, result[key], strict=False)
+                ] + [copy.deepcopy(item) for item in result[key][len(spec.prefix_items) :]]
         return result
 
     def _validate_object(
@@ -244,12 +259,24 @@ class Schema:
                 return
         if spec.schema is not None:
             spec.schema._validate_object(value, path, issues)
-        if spec.items is not None:
+        if spec.items is not None or spec.prefix_items is not None or not spec.items_allowed:
             if not isinstance(value, (list, tuple)):
                 issues.append(ValidationIssue(pointer, "type", "expected an array"))
             else:
+                prefix = spec.prefix_items or ()
                 for index, item in enumerate(value):
-                    self._validate_field(spec.items, item, path + (index,), issues)
+                    if index < len(prefix):
+                        self._validate_field(prefix[index], item, path + (index,), issues)
+                    elif spec.items is not None:
+                        self._validate_field(spec.items, item, path + (index,), issues)
+                    elif not spec.items_allowed:
+                        issues.append(
+                            ValidationIssue(
+                                _pointer(path + (index,)),
+                                "items",
+                                "additional array item is not allowed",
+                            )
+                        )
         if spec.choices is not None and not any(
             _json_equal(value, choice) for choice in spec.choices
         ):
@@ -334,5 +361,16 @@ def _materialize(spec: Field, value: Any) -> Any:
     if spec.schema is not None:
         return spec.schema.load(value)
     if spec.items is not None:
-        return [_materialize(spec.items, item) for item in value]
+        start = len(spec.prefix_items or ())
+        return [
+            _materialize(spec.prefix_items[index], item)
+            if spec.prefix_items is not None and index < start
+            else _materialize(spec.items, item)
+            for index, item in enumerate(value)
+        ]
+    if spec.prefix_items is not None:
+        return [
+            _materialize(item_spec, item)
+            for item_spec, item in zip(spec.prefix_items, value, strict=False)
+        ] + [copy.deepcopy(item) for item in value[len(spec.prefix_items) :]]
     return copy.deepcopy(value)

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Support JSON Schema 2020-12 tuple arrays with `prefixItems` and tail-item policies.
+
+## Unreleased
+
 - Preserve typed JSON Schema size bounds and report nested schema compatibility changes.
 - Resolve local acyclic JSON Schema `$defs` references and reject unsupported reference forms explicitly.
 - Import/export JSON Schema property `const` constraints and compare enum values using JSON type semantics.
