@@ -32,17 +32,21 @@ class DataFormatError(ValueError):
         line: int | None = None,
         column: int | None = None,
         field: str | None = None,
+        record: int | None = None,
     ) -> None:
         self.format = format
         self.line = line
         self.column = column
         self.field = field
+        self.record = record
         self.message = message
         location = f" on line {line}" if line is not None else ""
         if column is not None:
             location += f", column {column}"
         if field is not None:
             location += f" (field {field!r})"
+        if record is not None:
+            location += f" (record {record})"
         super().__init__(f"{format}{location}: {message}")
 
 
@@ -579,6 +583,32 @@ def _json(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
 
 
+def _annotate_export_error(
+    error: Exception,
+    format: str,
+    *,
+    line: int | None = None,
+    column: int | None = None,
+    field: str | None = None,
+    record: int | None = None,
+) -> None:
+    """Add source coordinates without changing the exception's public type."""
+    error.format = format  # type: ignore[attr-defined]
+    error.line = line  # type: ignore[attr-defined]
+    error.column = column  # type: ignore[attr-defined]
+    error.field = field  # type: ignore[attr-defined]
+    error.record = record  # type: ignore[attr-defined]
+    parts = [f"line {line}"] if line is not None else []
+    if column is not None:
+        parts.append(f"column {column}")
+    if field is not None:
+        parts.append(f"field {field!r}")
+    if record is not None:
+        parts.append(f"record {record}")
+    location = ", ".join(parts)
+    error.args = (f"{error} ({format}{': ' + location if location else ''})",)
+
+
 def write_json(
     records: Iterable[Mapping[str, Any]], destination: Destination, *, atomic: bool = True
 ) -> None:
@@ -586,12 +616,19 @@ def write_json(
     with _write(destination, atomic=atomic) as stream:
         stream.write("[")
         first = True
-        for record in records:
+        for record_number, record in enumerate(records, start=1):
             if not isinstance(record, Mapping):
-                raise TypeError("each JSON record must be a mapping")
+                error = TypeError("each JSON record must be a mapping")
+                _annotate_export_error(error, "JSON", record=record_number)
+                raise error
             if not first:
                 stream.write(",")
-            stream.write(_json(record))
+            try:
+                encoded = _json(record)
+            except (TypeError, ValueError) as exc:
+                _annotate_export_error(exc, "JSON", record=record_number)
+                raise
+            stream.write(encoded)
             first = False
         stream.write("]\n")
 
@@ -601,10 +638,17 @@ def write_ndjson(
 ) -> None:
     """Write one strict UTF-8 JSON object per line without buffering the input."""
     with _write(destination, atomic=atomic) as stream:
-        for record in records:
+        for line_number, record in enumerate(records, start=1):
             if not isinstance(record, Mapping):
-                raise TypeError("each NDJSON record must be a mapping")
-            stream.write(_json(record))
+                error = TypeError("each NDJSON record must be a mapping")
+                _annotate_export_error(error, "NDJSON", line=line_number)
+                raise error
+            try:
+                encoded = _json(record)
+            except (TypeError, ValueError) as exc:
+                _annotate_export_error(exc, "NDJSON", line=line_number)
+                raise
+            stream.write(encoded)
             stream.write("\n")
 
 
@@ -648,10 +692,21 @@ def write_csv(
             lineterminator="\n",
         )
         writer.writeheader()
-        for record in records:
+        for line_number, record in enumerate(records, start=2):
             if not isinstance(record, Mapping):
-                raise TypeError("each CSV record must be a mapping")
-            writer.writerow({key: _csv_value(record.get(key), null_token) for key in columns})
+                error = TypeError("each CSV record must be a mapping")
+                _annotate_export_error(error, "CSV", line=line_number)
+                raise error
+            row: dict[str, str] = {}
+            for column_number, key in enumerate(columns, start=1):
+                try:
+                    row[key] = _csv_value(record.get(key), null_token)
+                except (TypeError, ValueError) as exc:
+                    _annotate_export_error(
+                        exc, "CSV", line=line_number, column=column_number, field=key
+                    )
+                    raise
+            writer.writerow(row)
 
 
 def write_tsv(

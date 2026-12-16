@@ -45,6 +45,8 @@ JSON Schema property `const` and `enum` constraints use JSON value equality, so 
 
 `to_jsonable` converts dataclasses, TypedDict-compatible mappings, enums, UUIDs, dates/times, tuples, and finite decimals into standard JSON-compatible values. Decimal becomes an exact string to avoid binary-float loss. Bytes are rejected unless the caller explicitly requests base64 encoding. Cycles, non-finite numbers and non-string keys raise `ConversionError` with a JSON Pointer path. JSON and CSV writers use these conversions automatically.
 
+Writer conversion errors retain their original exception type and include a `record` attribute for JSON arrays or `line`, `column`, and `field` attributes for NDJSON and CSV output.
+
 `from_jsonable(value, Type)` performs the reverse operation for typed dataclasses, TypedDicts, collections, unions, enums, UUIDs, dates/times, decimals and explicitly base64-encoded bytes. It rejects unknown record fields and coercive primitive conversions, reporting the failing JSON Pointer. This is a typed conversion helper; use `Schema` when runtime validation of arbitrary mapping records is needed.
 
 ## Optional OurAirports import
