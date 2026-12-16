@@ -35,16 +35,19 @@ def entries(parent: ET.Element, *, active: set[str] | None = None) -> list[dict[
         name = (display.text or "").strip() if display is not None else ""
         if not code or not name or (active is not None and code not in active):
             continue
-        record = grouped.setdefault(code, {"code": code, "name": name, "aliases": []})
+        record = grouped.setdefault(code, {"code": code, "name": name, "display_aliases": []})
         alt = node.get("alt")
         if alt:
-            record["aliases"].append(alt)
             if alt in {"short", "variant"}:
-                record["aliases"].append(name)
+                record["display_aliases"].append(name)
         elif record["name"] != name:
-            record["aliases"].append(name)
+            record["display_aliases"].append(name)
     return [
-        {"code": item["code"], "name": item["name"], "aliases": sorted(set(item["aliases"]))}
+        {
+            "code": item["code"],
+            "name": item["name"],
+            "display_aliases": sorted(set(item["display_aliases"])),
+        }
         for item in sorted(grouped.values(), key=lambda value: value["code"])
     ]
 

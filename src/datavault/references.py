@@ -52,9 +52,7 @@ def _lookup(dataset: str, code: str, *, locale: str = "en") -> dict[str, str] | 
         raise ValueError(f"unknown reference dataset: {dataset}")
     folded = code.casefold()
     for record in records:
-        if record["code"].casefold() == folded or folded in {
-            alias.casefold() for alias in record["aliases"]
-        }:
+        if record["code"].casefold() == folded:
             return dict(record)
     return None
 
