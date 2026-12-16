@@ -107,3 +107,13 @@ def test_schema_comparison_tracks_const_changes_and_json_enum_types() -> None:
         Schema({"value": Field(choices=(1,))}),
     )
     assert [(change.kind, change.breaking) for change in enum_change] == [("choices_removed", True)]
+
+
+def test_schema_comparison_treats_new_asserted_format_as_breaking() -> None:
+    changes = compare_schemas(
+        Schema({"created": Field(str)}),
+        Schema({"created": Field(str, format="date")}),
+    )
+    assert [(change.kind, change.breaking) for change in changes] == [
+        ("format_added_or_changed", True)
+    ]

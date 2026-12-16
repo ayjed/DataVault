@@ -88,6 +88,7 @@ class Field:
     max_properties: int | None = None
     pattern: str | Pattern[str] | None = None
     format: str | None = None
+    assert_format: bool = True
     schema: Schema | None = None
     items: Field | None = None
     prefix_items: tuple[Field, ...] | None = None
@@ -337,7 +338,8 @@ class Schema:
                     ValidationIssue(pointer, "pattern", "value does not match the required pattern")
                 )
         if (
-            spec.format is not None
+            spec.assert_format
+            and spec.format is not None
             and isinstance(value, str)
             and not _matches_format(spec.format, value)
         ):
@@ -395,14 +397,14 @@ def _matches_format(format_name: str, value: str) -> bool:
     try:
         if format_name == "date":
             return (
-                bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", value))
+                bool(re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value))
                 and date.fromisoformat(value).isoformat() == value
             )
         if format_name in ("date-time", "time"):
             if not re.fullmatch(
-                r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})"
+                r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})"
                 if format_name == "date-time"
-                else r"\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})",
+                else r"[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})",
                 value,
             ):
                 return False
@@ -410,12 +412,11 @@ def _matches_format(format_name: str, value: str) -> bool:
             parser(value.replace("Z", "+00:00"))
             return True
         if format_name == "decimal":
-            if not re.fullmatch(r"-?(?:0|[1-9]\d*)(?:\.\d+)?", value):
+            if not re.fullmatch(r"-?(?:0|[1-9][0-9]*)(?:\.[0-9]+)?", value):
                 return False
             return Decimal(value).is_finite()
         if format_name == "base64":
-            base64.b64decode(value, validate=True)
-            return True
+            return base64.b64encode(base64.b64decode(value, validate=True)).decode("ascii") == value
         if format_name == "uuid":
             return str(UUID(value)) == value.lower()
     except (ValueError, InvalidOperation, binascii.Error):

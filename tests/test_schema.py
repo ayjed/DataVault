@@ -122,7 +122,7 @@ def test_explicit_date_decimal_base64_and_uuid_formats_are_asserted_without_coer
     assert schema.validate(valid) == ()
     assert schema.load(valid) == valid
     issues = schema.validate(
-        {"date": "2023-02-29", "amount": "1e3", "payload": "%%%", "id": "nope"}
+        {"date": "٢٠٢٤-02-29", "amount": "1e3", "payload": "%%%", "id": "nope"}
     )
     assert {(issue.path, issue.code) for issue in issues} == {
         ("/date", "format"),

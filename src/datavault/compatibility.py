@@ -129,6 +129,20 @@ def _compare_field(previous: Field, current: Field, path: str, changes: list[Sch
                 path, "pattern_added_or_changed", True, "a pattern restriction was added or changed"
             )
         )
+    if (
+        current.assert_format
+        and current.format is not None
+        and (
+            not previous.assert_format
+            or previous.format != current.format
+            or previous.format is None
+        )
+        and _supports(previous, frozenset({str}))
+        and _supports(current, frozenset({str}))
+    ):
+        changes.append(
+            SchemaChange(path, "format_added_or_changed", True, "a string format is now asserted")
+        )
     if previous.schema is None and current.schema is not None:
         changes.append(
             SchemaChange(path, "nested_schema_added", True, "object values are now constrained")
