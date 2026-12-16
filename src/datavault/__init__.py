@@ -7,7 +7,7 @@ from .airports import (
     load_ourairports,
 )
 from .compatibility import SchemaChange, compare_schemas
-from .convert import ConversionError, to_jsonable
+from .convert import ConversionError, from_jsonable, to_jsonable
 from .interchange import (
     DataFormatError,
     iter_csv,
@@ -47,6 +47,7 @@ __all__ = [
     "escape_token",
     "filter_records",
     "from_json_schema",
+    "from_jsonable",
     "get_path",
     "language",
     "load_ourairports",
