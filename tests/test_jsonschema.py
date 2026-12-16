@@ -324,3 +324,32 @@ def test_json_schema_2020_tuple_arrays_validate_and_round_trip() -> None:
     assert exported["properties"]["row"]["prefixItems"][1] == {"type": "string"}
     assert exported["properties"]["pair"]["items"] is False
     assert to_json_schema(from_json_schema(exported)) == exported
+
+
+def test_json_schema_formats_are_annotations_by_default_and_assertable_by_opt_in() -> None:
+    document = {
+        "type": "object",
+        "properties": {
+            "birth_date": {"type": "string", "format": "date"},
+            "amount": {"type": "string", "format": "decimal"},
+            "payload": {"type": "string", "format": "base64"},
+        },
+    }
+    annotated = from_json_schema(document)
+    invalid = {"birth_date": "2023-02-29", "amount": "1e3", "payload": "%%%"}
+    assert annotated.validate(invalid) == ()
+    assert to_json_schema(annotated)["properties"] == document["properties"]
+
+    asserting = from_json_schema(document, assert_formats=True)
+    assert {(issue.path, issue.code) for issue in asserting.validate(invalid)} == {
+        ("/birth_date", "format"),
+        ("/amount", "format"),
+        ("/payload", "format"),
+    }
+    assert (
+        asserting.validate({"birth_date": "2024-02-29", "amount": "123.40", "payload": "SGVsbG8="})
+        == ()
+    )
+    assert to_json_schema(from_json_schema(to_json_schema(asserting), assert_formats=True)) == (
+        to_json_schema(asserting)
+    )

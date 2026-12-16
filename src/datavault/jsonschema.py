@@ -36,6 +36,7 @@ SUPPORTED = {
     "minProperties",
     "maxProperties",
     "pattern",
+    "format",
     "default",
     "title",
     "description",
@@ -46,17 +47,21 @@ SUPPORTED = {
 }
 
 
-def from_json_schema(document: Mapping[str, Any], *, name: str = "Record") -> Schema:
+def from_json_schema(
+    document: Mapping[str, Any], *, name: str = "Record", assert_formats: bool = False
+) -> Schema:
     """Build a schema from the supported JSON Schema object subset.
 
     Local acyclic references into the root ``$defs`` object are expanded.
     External references, recursive references, and validation siblings of
-    ``$ref`` are rejected rather than being silently ignored.
+    ``$ref`` are rejected rather than being silently ignored. ``format`` is
+    preserved as an annotation unless ``assert_formats`` explicitly enables
+    the library's supported string assertions.
     """
     definitions = document.get("$defs", {})
     if not isinstance(definitions, Mapping):
         raise ValueError("$defs must be an object")
-    return _read_object(document, name, document, frozenset())
+    return _read_object(document, name, document, frozenset(), assert_formats)
 
 
 def _resolve_ref(
@@ -95,11 +100,14 @@ def _read_object(
     name: str,
     registry: Mapping[str, Any],
     active_refs: frozenset[str],
+    assert_formats: bool,
 ) -> Schema:
     document, active_refs = _resolve_ref(document, registry, active_refs)
     _check_keywords(document)
     if document.get("type", "object") != "object":
         raise ValueError("the root JSON Schema type must be object")
+    if "format" in document:
+        raise ValueError("format is supported only on string properties")
     if "const" in document or "enum" in document:
         raise ValueError("root const and enum assertions are not supported")
     properties = document.get("properties", {})
@@ -113,7 +121,7 @@ def _read_object(
     if unknown:
         raise ValueError(f"required properties are not defined: {sorted(unknown)!r}")
     fields = {
-        key: _read_field(spec, key in required_set, registry, active_refs)
+        key: _read_field(spec, key in required_set, registry, active_refs, assert_formats)
         for key, spec in properties.items()
     }
     additional = document.get("additionalProperties", False)
@@ -122,7 +130,7 @@ def _read_object(
     actual_name = document.get("title", name)
     if not isinstance(actual_name, str):
         raise ValueError("title must be a string")
-    composition = _read_composition(document, registry, active_refs, root=True)
+    composition = _read_composition(document, registry, active_refs, assert_formats, root=True)
     return Schema(
         fields,
         name=actual_name,
@@ -136,6 +144,7 @@ def _read_field(
     required: bool,
     registry: Mapping[str, Any],
     active_refs: frozenset[str],
+    assert_formats: bool,
 ) -> Field:
     if not isinstance(document, Mapping):
         raise ValueError("each property schema must be an object")
@@ -153,11 +162,13 @@ def _read_field(
         raise ValueError(f"unsupported JSON Schema type: {type_name!r}")
     python_type = TYPE_MAP.get(type_name) if isinstance(type_name, str) else None
     nested = (
-        _read_object(document, "Nested", registry, active_refs) if type_name == "object" else None
+        _read_object(document, "Nested", registry, active_refs, assert_formats)
+        if type_name == "object"
+        else None
     )
     item_value = document.get("items")
     item_spec = (
-        _read_field(item_value, True, registry, active_refs)
+        _read_field(item_value, True, registry, active_refs, assert_formats)
         if type_name == "array" and isinstance(item_value, Mapping)
         else None
     )
@@ -185,11 +196,16 @@ def _read_field(
         "min_properties": document.get("minProperties"),
         "max_properties": document.get("maxProperties"),
         "pattern": document.get("pattern"),
+        "format": document.get("format"),
+        "assert_format": assert_formats,
         "const": document.get("const", _MISSING),
         "schema": nested,
         "items": item_spec,
         "prefix_items": (
-            tuple(_read_field(item, True, registry, active_refs) for item in prefix_value)
+            tuple(
+                _read_field(item, True, registry, active_refs, assert_formats)
+                for item in prefix_value
+            )
             if "prefixItems" in document
             else None
         ),
@@ -202,7 +218,7 @@ def _read_field(
         if not isinstance(enum_choices, list):
             raise ValueError("enum must be an array")
         kwargs["choices"] = tuple(enum_choices)
-    kwargs.update(_read_composition(document, registry, active_refs))
+    kwargs.update(_read_composition(document, registry, active_refs, assert_formats))
     return Field(python_type, **kwargs)
 
 
@@ -210,6 +226,7 @@ def _read_composition(
     document: Mapping[str, Any],
     registry: Mapping[str, Any],
     active_refs: frozenset[str],
+    assert_formats: bool,
     *,
     root: bool = False,
 ) -> dict[str, Any]:
@@ -228,20 +245,22 @@ def _read_composition(
             raise ValueError(f"{keyword} must be an array of schema objects")
         if root:
             result[attribute] = tuple(
-                _read_object(branch, keyword, registry, active_refs) for branch in branches
+                _read_object(branch, keyword, registry, active_refs, assert_formats)
+                for branch in branches
             )
         else:
             result[attribute] = tuple(
-                _read_field(branch, True, registry, active_refs) for branch in branches
+                _read_field(branch, True, registry, active_refs, assert_formats)
+                for branch in branches
             )
     if "not" in document:
         branch = document["not"]
         if not isinstance(branch, Mapping):
             raise ValueError("not must be a schema object")
         result["not_schema"] = (
-            _read_object(branch, "not", registry, active_refs)
+            _read_object(branch, "not", registry, active_refs, assert_formats)
             if root
-            else _read_field(branch, True, registry, active_refs)
+            else _read_field(branch, True, registry, active_refs, assert_formats)
         )
     return result
 
@@ -283,6 +302,8 @@ def _write_field(spec: Field) -> dict[str, Any]:
         result["enum"] = list(spec.choices)
     if spec.const is not _MISSING:
         result["const"] = spec.const
+    if spec.format is not None:
+        result["format"] = spec.format
     result.update(_write_composition(spec))
     for source, target in (
         ("minimum", "minimum"),

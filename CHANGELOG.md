@@ -2,12 +2,10 @@
 
 ## Unreleased
 
+- Preserve JSON Schema `format` annotations and add explicit opt-in assertions.
 - Support JSON Schema 2020-12 tuple arrays with `prefixItems` and tail-item policies.
 - Add semantic integrity regression checks for bundled CLDR and IANA reference snapshots.
 - Add explicit, non-coercive date/time, decimal, base64 and UUID string assertions.
-
-## Unreleased
-
 - Preserve typed JSON Schema size bounds and report nested schema compatibility changes.
 - Resolve local acyclic JSON Schema `$defs` references and reject unsupported reference forms explicitly.
 - Import/export JSON Schema property `const` constraints and compare enum values using JSON type semantics.
