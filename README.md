@@ -35,6 +35,10 @@ record = User.load({"name": "Ada", "age": 37, "address": {"city": "Lagos"}, "tag
 
 `to_jsonable` converts dataclasses, TypedDict-compatible mappings, enums, UUIDs, dates/times, tuples, and finite decimals into standard JSON-compatible values. Decimal becomes an exact string to avoid binary-float loss. Bytes are rejected unless the caller explicitly requests base64 encoding. Cycles, non-finite numbers and non-string keys raise `ConversionError` with a JSON Pointer path. JSON and CSV writers use these conversions automatically.
 
+## Optional OurAirports import
+
+`load_ourairports(path, retrieved_at=...)` verifies a caller-supplied daily airports CSV and returns its SHA-256, source date, source URL, public-domain status and accuracy caveat. `snapshot.records()` validates identifiers, coordinates, elevations and scheduled-service values while streaming rows; it keeps only the set of seen numeric IDs to catch duplicates. DataVault does not fetch or bundle this large, frequently updated dataset. OurAirports releases the data into the public domain and makes no accuracy or fitness guarantee, so consumers must assess suitability for their use.
+
 Supported constraints include required/nullable fields, defaults, types, choices, numeric bounds, string lengths, array item counts, object property counts, regular-expression patterns, nested schemas, and typed arrays. Python `bool` is never accepted as an integer. Numeric bounds reject non-finite floats. Defaults are validated and deep-copied before use.
 
 ## Development
