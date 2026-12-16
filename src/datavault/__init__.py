@@ -13,9 +13,11 @@ from .interchange import (
     iter_csv,
     iter_json,
     iter_ndjson,
+    iter_tsv,
     write_csv,
     write_json,
     write_ndjson,
+    write_tsv,
 )
 from .jsonschema import from_json_schema, to_json_schema
 from .normalize import normalize_keys, normalize_text
@@ -56,6 +58,7 @@ __all__ = [
     "iter_csv",
     "iter_json",
     "iter_ndjson",
+    "iter_tsv",
     "normalize_keys",
     "normalize_text",
     "paginate",
@@ -68,6 +71,7 @@ __all__ = [
     "write_csv",
     "write_json",
     "write_ndjson",
+    "write_tsv",
     "to_json_schema",
     "to_jsonable",
 ]

@@ -6,6 +6,7 @@
 - Resolve local acyclic JSON Schema `$defs` references and reject unsupported reference forms explicitly.
 - Import/export JSON Schema property `const` constraints and compare enum values using JSON type semantics.
 - Validate JSON Schema `allOf`, `anyOf`, `oneOf`, and `not` composition at object and property levels.
+- Stream JSON arrays one record at a time, add TSV interchange, and bound JSON/NDJSON/CSV/TSV input size, record size, and nesting depth.
 - Add offline CLDR 49 territory, language, and currency lookups with bundled licensing and integrity metadata.
 - Add JSON Pointer access, explicit in-memory predicates, stable sorting, projection, and lazy pagination.
 - Add opt-in Unicode normalization and collision-safe recursive mapping key normalization.

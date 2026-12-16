@@ -25,11 +25,11 @@ DataVault is a structured-data library, not a bundled copy of every public datas
 
 ## P0 — interoperable import, export and conversion
 
-- [ ] Add JSON and NDJSON readers/writers with line-number plus JSON Pointer diagnostics, streaming iteration, UTF-8 handling, and clear duplicate-key policy.
-- [ ] Add schema-guided CSV/TSV import/export with explicit null, boolean, decimal, date, nested-value and header policies; handle quoted newlines and malformed rows.
-- [ ] Keep eager and iterator interfaces behaviorally consistent; never read an entire large file for a streaming API.
-- [ ] Add atomic path exports (temporary sibling, flush, replace), explicit encoding/newline controls, and no implicit network access.
-- [ ] Add canonical Python/JSON conversions for Decimal, date/time, UUID, Enum, dataclasses and TypedDict; errors must identify unsupported values.
+- [x] Add JSON and NDJSON readers/writers with line-number plus JSON Pointer diagnostics, streaming iteration, UTF-8 handling, and clear duplicate-key policy.
+- [x] Add schema-guided CSV/TSV import/export with explicit null, boolean, decimal, date, nested-value and header policies; handle quoted newlines and malformed rows.
+- [x] Keep eager and iterator interfaces behaviorally consistent; never read an entire large file for a streaming API.
+- [x] Add atomic path exports (temporary sibling, flush, replace), explicit encoding/newline controls, and no implicit network access.
+- [x] Add canonical Python/JSON conversions for Decimal, date/time, UUID, Enum, dataclasses and TypedDict; errors must identify unsupported values.
 - [ ] Offer optional adapters for pandas/Polars, Apache Arrow, and OpenAPI 3.1 behind extras so the core stays dependency-free.
 - [ ] Evaluate XML, TOML and YAML adapters independently; YAML must use safe loaders and preserve scalar type boundaries.
 
@@ -55,7 +55,7 @@ DataVault is a structured-data library, not a bundled copy of every public datas
 
 ## P1 — trust, performance and maintenance
 
-- [ ] Set resource limits for parser depth/record size where the underlying parser permits it; make limits explicit and configurable.
+- [x] Set resource limits for parser depth/record size where the underlying parser permits it; make limits explicit and configurable.
 - [ ] Preserve source row/line and column metadata through validation, conversion and export diagnostics.
 - [ ] Benchmark representative small and large workloads; optimize from recorded results, not synthetic claims.
 - [ ] Verify determinism, locale independence where promised, Python 3.10–3.15 support, Windows/Linux behavior, strict typing, lint, build and package metadata.
