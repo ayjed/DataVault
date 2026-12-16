@@ -17,7 +17,7 @@ DataVault is a structured-data library, not a bundled copy of every public datas
 - [x] Initial JSON Schema import/export subset with unsupported keywords rejected explicitly.
 - [x] Resolve local acyclic JSON Schema `$defs` references; reject external, recursive, and validation-sibling references explicitly.
 - [x] Preserve property-level JSON Schema `const` and compare `enum` values using JSON type semantics; reject unsupported root assertions.
-- [ ] Align remaining JSON Schema conversion with the 2020-12 core and validation vocabularies: standard validation output. Track unsupported dialects and formats instead of silently accepting them.
+- [x] Provide JSON Schema 2020-12 recommended flag validation output; basic and detailed output forms remain future work.
 - [x] Support 2020-12 tuple arrays with `prefixItems`, schema-constrained tails, forbidden trailing items, and round-trip export.
 - [x] Provide typed date/time, decimal and binary constraints through explicit format handlers; avoid coercion during validation. Native schemas support temporal/decimal bounds, binary lengths, and non-coercive format assertions; JSON Schema format assertion remains opt-in.
 - [x] Add reusable validator registration with deterministic error codes and JSON Pointer escaping; custom callables are explicitly rejected by JSON Schema export.

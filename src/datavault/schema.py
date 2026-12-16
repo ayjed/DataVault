@@ -202,6 +202,10 @@ class Schema:
             pass
         return tuple(issues)
 
+    def validate_flag(self, record: Any) -> dict[str, bool]:
+        """Return the JSON Schema recommended flag output: ``{"valid": bool}``."""
+        return {"valid": not self.validate(record, first_error=True)}
+
     def load(self, record: Any, *, first_error: bool = False) -> dict[str, Any]:
         """Validate and return a new mapping with defaults materialized."""
         issues = self.validate(record, first_error=first_error)

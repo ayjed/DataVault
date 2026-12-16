@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add JSON Schema `flag` output through `Schema.validate_flag`.
 - Add an opt-in first-error validation mode that halts nested validation at its first issue.
 - Add reusable named validator registration with stable issue codes and JSON Pointer paths.
 - Validate temporal and finite decimal bounds and binary value lengths on typed Python records.
