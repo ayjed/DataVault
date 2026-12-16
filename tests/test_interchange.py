@@ -113,6 +113,25 @@ def test_json_and_ndjson_writers_stream_and_fail_atomically(tmp_path) -> None:
     with pytest.raises(TypeError, match="not a string"):
         write_ndjson([{1: "bad"}], io.StringIO(), atomic=False)
 
+    with pytest.raises(TypeError, match="record 2") as json_error:
+        write_json([{"ok": True}, {"bad": float("nan")}], io.StringIO(), atomic=False)
+    assert json_error.value.record == 2
+    with pytest.raises(TypeError, match="line 2") as ndjson_error:
+        write_ndjson([{"ok": True}, {"bad": float("nan")}], io.StringIO(), atomic=False)
+    assert ndjson_error.value.line == 2
+    with pytest.raises(TypeError, match="line 3, column 2") as csv_error:
+        write_csv(
+            [{"ok": "valid"}, {"value": float("nan")}],
+            io.StringIO(),
+            columns=["ok", "value"],
+            atomic=False,
+        )
+    assert (csv_error.value.line, csv_error.value.column, csv_error.value.field) == (
+        3,
+        2,
+        "value",
+    )
+
     target = tmp_path / "records.json"
     target.write_text('[{"old":true}]', encoding="utf-8")
 
