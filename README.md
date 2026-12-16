@@ -25,6 +25,8 @@ record = User.load({"name": "Ada", "age": 37, "address": {"city": "Lagos"}, "tag
 
 JSON Schema property `const` and `enum` constraints use JSON value equality, so booleans remain distinct from numbers while `1` and `1.0` compare as JSON numbers. `const` and `enum` assertions at the root object are rejected because `Schema` models object properties rather than a restriction on the entire record.
 
+`allOf`, `anyOf`, `oneOf` and `not` are supported on object schemas and property schemas. They use conjunction, inclusive disjunction, exclusive disjunction and negation, respectively. Validation reports stable composition issue codes at the relevant pointer; branch-specific diagnostics remain available from the branch schema itself.
+
 ## Versioned global references
 
 `territory("NG")`, `language("en")`, and `currency("USD")` provide offline CLDR 49 English names for 295 territories, 668 language identifiers, and 153 current tender currencies. `datasets()` reports each table's version, source, Unicode-3.0 license, row count, and content digest. This English-only snapshot rejects other locales instead of silently inventing a fallback. CLDR identifiers and names are useful reference metadata; they are not a claim of ISO certification. The upstream license notice is included in the package. See `tools/generate_cldr_snapshot.py` for pinned inputs and integrity checks.

@@ -85,6 +85,10 @@ class Field:
     schema: Schema | None = None
     items: Field | None = None
     const: Any = dataclass_field(default=_MISSING, repr=False)
+    all_of: tuple[Field, ...] | None = None
+    any_of: tuple[Field, ...] | None = None
+    one_of: tuple[Field, ...] | None = None
+    not_schema: Field | None = None
 
     def __post_init__(self) -> None:
         if self.default is not _MISSING and self.required:
@@ -134,6 +138,10 @@ class Schema:
     fields: Mapping[str, Field]
     name: str = "Record"
     additional_properties: bool = False
+    all_of: tuple[Schema, ...] | None = None
+    any_of: tuple[Schema, ...] | None = None
+    one_of: tuple[Schema, ...] | None = None
+    not_schema: Schema | None = None
 
     def __post_init__(self) -> None:
         copied = dict(self.fields)
@@ -167,6 +175,7 @@ class Schema:
     def _validate_object(
         self, value: Any, path: tuple[str | int, ...], issues: list[ValidationIssue]
     ) -> None:
+        self._validate_object_composition(value, path, issues)
         if not isinstance(value, Mapping):
             issues.append(ValidationIssue(_pointer(path), "type", "expected an object"))
             return
@@ -192,9 +201,30 @@ class Schema:
                         )
                     )
 
+    def _validate_object_composition(
+        self, value: Any, path: tuple[str | int, ...], issues: list[ValidationIssue]
+    ) -> None:
+        pointer = _pointer(path)
+        for schema in self.all_of or ():
+            schema._validate_object(value, path, issues)
+        for branches, code, message, exact in (
+            (self.any_of, "any_of", "value must match at least one schema", False),
+            (self.one_of, "one_of", "value must match exactly one schema", True),
+        ):
+            if branches is None:
+                continue
+            matches = sum(not schema.validate(value) for schema in branches)
+            if matches == 0 or (exact and matches != 1):
+                issues.append(ValidationIssue(pointer, code, message))
+        if self.not_schema is not None and not self.not_schema.validate(value):
+            issues.append(
+                ValidationIssue(pointer, "not", "value must not match the excluded schema")
+            )
+
     def _validate_field(
         self, spec: Field, value: Any, path: tuple[str | int, ...], issues: list[ValidationIssue]
     ) -> None:
+        self._validate_field_composition(spec, value, path, issues)
         pointer = _pointer(path)
         if value is None:
             if not spec.nullable:
@@ -270,6 +300,33 @@ class Schema:
             if not pattern.search(value):
                 issues.append(
                     ValidationIssue(pointer, "pattern", "value does not match the required pattern")
+                )
+
+    def _validate_field_composition(
+        self, spec: Field, value: Any, path: tuple[str | int, ...], issues: list[ValidationIssue]
+    ) -> None:
+        pointer = _pointer(path)
+        for branch in spec.all_of or ():
+            self._validate_field(branch, value, path, issues)
+        for branches, code, message, exact in (
+            (spec.any_of, "any_of", "value must match at least one schema", False),
+            (spec.one_of, "one_of", "value must match exactly one schema", True),
+        ):
+            if branches is None:
+                continue
+            matches = 0
+            for branch in branches:
+                branch_issues: list[ValidationIssue] = []
+                self._validate_field(branch, value, path, branch_issues)
+                matches += not branch_issues
+            if matches == 0 or (exact and matches != 1):
+                issues.append(ValidationIssue(pointer, code, message))
+        if spec.not_schema is not None:
+            branch_issues = []
+            self._validate_field(spec.not_schema, value, path, branch_issues)
+            if not branch_issues:
+                issues.append(
+                    ValidationIssue(pointer, "not", "value must not match the excluded schema")
                 )
 
 

@@ -190,6 +190,90 @@ def test_json_schema_enum_distinguishes_booleans_from_numbers() -> None:
         from_json_schema({"const": {"value": 1}})
 
 
+def test_json_schema_property_composition_uses_boolean_logic() -> None:
+    schema = from_json_schema(
+        {
+            "type": "object",
+            "properties": {
+                "score": {
+                    "allOf": [
+                        {"type": "integer", "minimum": 0},
+                        {"maximum": 10},
+                    ]
+                },
+                "value": {
+                    "anyOf": [
+                        {"type": "integer", "minimum": 0},
+                        {"type": "string", "minLength": 3},
+                    ]
+                },
+                "kind": {
+                    "oneOf": [
+                        {"const": "person"},
+                        {"enum": ["company", "agency"]},
+                    ]
+                },
+                "secret": {"not": {"const": "public"}},
+            },
+        }
+    )
+    assert (
+        schema.validate({"score": 8, "value": "good", "kind": "agency", "secret": "private"}) == ()
+    )
+    issues = schema.validate({"score": 11, "value": False, "kind": "unknown", "secret": "public"})
+    assert {(issue.path, issue.code) for issue in issues} == {
+        ("/score", "maximum"),
+        ("/value", "any_of"),
+        ("/kind", "one_of"),
+        ("/secret", "not"),
+    }
+    assert to_json_schema(from_json_schema(to_json_schema(schema))) == to_json_schema(schema)
+
+
+def test_json_schema_root_composition_and_empty_branch_semantics() -> None:
+    schema = from_json_schema(
+        {
+            "allOf": [
+                {
+                    "properties": {"id": {"type": "integer"}},
+                    "required": ["id"],
+                    "additionalProperties": True,
+                },
+            ],
+            "anyOf": [
+                {
+                    "properties": {"kind": {"const": "person"}},
+                    "required": ["kind"],
+                    "additionalProperties": True,
+                },
+                {
+                    "properties": {"kind": {"const": "company"}},
+                    "required": ["kind"],
+                    "additionalProperties": True,
+                },
+            ],
+            "not": {
+                "properties": {"blocked": {"const": True}},
+                "required": ["blocked"],
+                "additionalProperties": True,
+            },
+            "additionalProperties": True,
+        }
+    )
+    assert schema.validate({"id": 3, "kind": "person"}) == ()
+    assert {(issue.path, issue.code) for issue in schema.validate({"id": 3, "kind": "other"})} == {
+        ("", "any_of")
+    }
+    assert {
+        (issue.path, issue.code)
+        for issue in schema.validate({"id": 3, "kind": "company", "blocked": True})
+    } == {("", "not")}
+    assert (
+        from_json_schema({"anyOf": [], "additionalProperties": True}).validate({})[0].code
+        == "any_of"
+    )
+
+
 def test_json_schema_size_rules_apply_only_to_matching_json_types() -> None:
     schema = from_json_schema(
         {

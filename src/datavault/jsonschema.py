@@ -22,6 +22,10 @@ SUPPORTED = {
     "items",
     "enum",
     "const",
+    "allOf",
+    "anyOf",
+    "oneOf",
+    "not",
     "minimum",
     "maximum",
     "minLength",
@@ -117,7 +121,13 @@ def _read_object(
     actual_name = document.get("title", name)
     if not isinstance(actual_name, str):
         raise ValueError("title must be a string")
-    return Schema(fields, name=actual_name, additional_properties=additional)
+    composition = _read_composition(document, registry, active_refs, root=True)
+    return Schema(
+        fields,
+        name=actual_name,
+        additional_properties=additional,
+        **composition,
+    )
 
 
 def _read_field(
@@ -173,7 +183,48 @@ def _read_field(
         if not isinstance(enum_choices, list):
             raise ValueError("enum must be an array")
         kwargs["choices"] = tuple(enum_choices)
+    kwargs.update(_read_composition(document, registry, active_refs))
     return Field(python_type, **kwargs)
+
+
+def _read_composition(
+    document: Mapping[str, Any],
+    registry: Mapping[str, Any],
+    active_refs: frozenset[str],
+    *,
+    root: bool = False,
+) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for keyword, attribute in (
+        ("allOf", "all_of"),
+        ("anyOf", "any_of"),
+        ("oneOf", "one_of"),
+    ):
+        if keyword not in document:
+            continue
+        branches = document[keyword]
+        if not isinstance(branches, list) or not all(
+            isinstance(branch, Mapping) for branch in branches
+        ):
+            raise ValueError(f"{keyword} must be an array of schema objects")
+        if root:
+            result[attribute] = tuple(
+                _read_object(branch, keyword, registry, active_refs) for branch in branches
+            )
+        else:
+            result[attribute] = tuple(
+                _read_field(branch, True, registry, active_refs) for branch in branches
+            )
+    if "not" in document:
+        branch = document["not"]
+        if not isinstance(branch, Mapping):
+            raise ValueError("not must be a schema object")
+        result["not_schema"] = (
+            _read_object(branch, "not", registry, active_refs)
+            if root
+            else _read_field(branch, True, registry, active_refs)
+        )
+    return result
 
 
 def to_json_schema(schema: Schema, *, title: str | None = None) -> dict[str, Any]:
@@ -185,6 +236,7 @@ def to_json_schema(schema: Schema, *, title: str | None = None) -> dict[str, Any
         "required": [key for key, spec in schema.fields.items() if spec.required],
         "additionalProperties": schema.additional_properties,
     }
+    result.update(_write_composition(schema))
     if title or schema.name != "Record":
         result["title"] = title or schema.name
     return result
@@ -208,6 +260,7 @@ def _write_field(spec: Field) -> dict[str, Any]:
         result["enum"] = list(spec.choices)
     if spec.const is not _MISSING:
         result["const"] = spec.const
+    result.update(_write_composition(spec))
     for source, target in (
         ("minimum", "minimum"),
         ("maximum", "maximum"),
@@ -226,6 +279,28 @@ def _write_field(spec: Field) -> dict[str, Any]:
             )
     if spec.default is not _MISSING:
         result["default"] = spec.default
+    return result
+
+
+def _write_composition(spec: Schema | Field) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for keyword, attribute in (
+        ("allOf", "all_of"),
+        ("anyOf", "any_of"),
+        ("oneOf", "one_of"),
+    ):
+        branches = getattr(spec, attribute)
+        if branches is not None:
+            result[keyword] = [
+                to_json_schema(branch) if isinstance(branch, Schema) else _write_field(branch)
+                for branch in branches
+            ]
+    if spec.not_schema is not None:
+        result["not"] = (
+            to_json_schema(spec.not_schema)
+            if isinstance(spec.not_schema, Schema)
+            else _write_field(spec.not_schema)
+        )
     return result
 
 
