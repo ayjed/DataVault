@@ -1,7 +1,8 @@
 """Generate the compact CLDR 49 English reference snapshot.
 
-Inputs are the upstream `common/main/en.xml` and
-`common/supplemental/supplementalData.xml` from the pinned release-49 tag.
+Inputs are upstream `common/main/en.xml`,
+`common/supplemental/supplementalData.xml`, and
+`common/supplemental/supplementalMetadata.xml` from the pinned release-49 tag.
 The generator validates their pinned SHA-256 digests before processing.
 """
 
@@ -20,6 +21,15 @@ LICENSE = "Unicode-3.0"
 EXPECTED = {
     "en.xml": "f8cbf26964d0e349fc96d9e5a56292edcbaab25c8e64177ca4f111773dfb79cf",
     "supplementalData.xml": "745150ec1408d50e1a272b65654a5dd645f3e60f5cc2898b576f725b28538d1a",
+    "supplementalMetadata.xml": "b06614fc2c9aab3b9a9f7e8bf9328f4f7a95d89b2d2dbb300d0caff0f885c164",
+}
+ALIAS_TYPES = {
+    "language": "languages",
+    "territory": "territories",
+    "script": "scripts",
+    "variant": "variants",
+    "zone": "zones",
+    "subdivision": "subdivisions",
 }
 
 
@@ -52,8 +62,14 @@ def entries(parent: ET.Element, *, active: set[str] | None = None) -> list[dict[
     ]
 
 
-def generate(main_xml: Path, supplemental_xml: Path, output: Path) -> dict[str, Any]:
-    sources = {"en.xml": main_xml, "supplementalData.xml": supplemental_xml}
+def generate(
+    main_xml: Path, supplemental_xml: Path, metadata_xml: Path, output: Path
+) -> dict[str, Any]:
+    sources = {
+        "en.xml": main_xml,
+        "supplementalData.xml": supplemental_xml,
+        "supplementalMetadata.xml": metadata_xml,
+    }
     hashes = {name: digest(path) for name, path in sources.items()}
     if hashes != EXPECTED:
         raise ValueError(f"source digest mismatch for pinned CLDR {VERSION}: {hashes}")
@@ -71,6 +87,27 @@ def generate(main_xml: Path, supplemental_xml: Path, output: Path) -> dict[str, 
         "languages": entries(locale.find("languages")),
         "currencies": entries(main.find("numbers/currencies"), active=active),
     }
+    metadata = ET.parse(metadata_xml).getroot()
+    aliases_parent = metadata.find("metadata/alias")
+    if aliases_parent is None:
+        raise ValueError("CLDR supplemental metadata is missing its alias section")
+    aliases: dict[str, list[dict[str, Any]]] = {}
+    for element, dataset in ALIAS_TYPES.items():
+        records: list[dict[str, Any]] = []
+        seen: set[str] = set()
+        for node in aliases_parent.findall(f"{element}Alias"):
+            code = node.get("type")
+            replacement = node.get("replacement")
+            reason = node.get("reason")
+            if not code or not replacement or not reason:
+                raise ValueError(f"invalid CLDR {element} alias record")
+            if code in seen:
+                raise ValueError(f"duplicate CLDR {element} alias: {code}")
+            seen.add(code)
+            records.append(
+                {"code": code, "replacements": replacement.split(), "reason": reason}
+            )
+        aliases[dataset] = sorted(records, key=lambda record: record["code"])
     if (
         len(datasets["territories"]) < 240
         or len(datasets["languages"]) < 600
@@ -84,9 +121,17 @@ def generate(main_xml: Path, supplemental_xml: Path, output: Path) -> dict[str, 
         "source_sha256": hashes,
         "sha256": {},
         "datasets": datasets,
+        "aliases": aliases,
+        "alias_sha256": {},
     }
     for name, records in datasets.items():
         payload["sha256"][name] = hashlib.sha256(
+            json.dumps(records, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode(
+                "utf-8"
+            )
+        ).hexdigest()
+    for name, records in aliases.items():
+        payload["alias_sha256"][name] = hashlib.sha256(
             json.dumps(records, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode(
                 "utf-8"
             )
@@ -108,6 +153,7 @@ def main() -> None:
     result = generate(
         args.cldr_common / "main/en.xml",
         args.cldr_common / "supplemental/supplementalData.xml",
+        args.cldr_common / "supplemental/supplementalMetadata.xml",
         args.output,
     )
     print(

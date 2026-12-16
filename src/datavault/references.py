@@ -8,6 +8,15 @@ from functools import lru_cache
 from importlib.resources import files
 from typing import Any, cast
 
+_ALIAS_KINDS = {
+    "language": "languages",
+    "territory": "territories",
+    "script": "scripts",
+    "variant": "variants",
+    "zone": "zones",
+    "subdivision": "subdivisions",
+}
+
 
 @dataclass(frozen=True)
 class DatasetInfo:
@@ -19,6 +28,19 @@ class DatasetInfo:
     source: str
     records: int
     sha256: str
+
+
+@dataclass(frozen=True, slots=True)
+class CodeAlias:
+    """A CLDR identifier alias with every replacement and source provenance."""
+
+    kind: str
+    code: str
+    replacements: tuple[str, ...]
+    reason: str
+    version: str
+    license: str
+    source: str
 
 
 @lru_cache(maxsize=1)
@@ -36,6 +58,22 @@ def _indexes() -> dict[str, dict[str, dict[str, str]]]:
     }
 
 
+@lru_cache(maxsize=1)
+def _alias_indexes() -> dict[str, dict[str, dict[str, Any]]]:
+    catalog = _catalog()
+    return {
+        kind: {
+            _alias_key(kind, record["code"]): record
+            for record in records
+        }
+        for kind, records in catalog["aliases"].items()
+    }
+
+
+def _alias_key(kind: str, code: str) -> str:
+    return code if kind == "zones" else code.replace("-", "_").casefold()
+
+
 def datasets() -> tuple[DatasetInfo, ...]:
     """Return metadata for all included datasets without making network calls."""
     catalog = _catalog()
@@ -50,10 +88,21 @@ def datasets() -> tuple[DatasetInfo, ...]:
         )
         for name, records in catalog["datasets"].items()
     )
+    alias_datasets = tuple(
+        DatasetInfo(
+            f"{name}_aliases",
+            catalog["version"],
+            catalog["license"],
+            catalog["source"],
+            len(records),
+            catalog["alias_sha256"][name],
+        )
+        for name, records in catalog["aliases"].items()
+    )
     from .timezones import _catalog as timezone_catalog
 
     tzdb = timezone_catalog()
-    return cldr + (
+    return cldr + alias_datasets + (
         DatasetInfo(
             "timezones",
             tzdb["version"],
@@ -62,6 +111,33 @@ def datasets() -> tuple[DatasetInfo, ...]:
             len(tzdb["records"]),
             tzdb["sha256"],
         ),
+    )
+
+
+def cldr_alias(kind: str, code: str) -> CodeAlias | None:
+    """Look up an exact CLDR code alias without selecting a replacement.
+
+    A code may have several replacements or only a non-deprecation reason.
+    The returned tuple and reason preserve those distinctions; display names
+    and free text are never treated as identifier aliases.
+    """
+    if not isinstance(kind, str) or kind not in _ALIAS_KINDS:
+        raise ValueError(f"unknown CLDR alias kind: {kind}")
+    if not isinstance(code, str):
+        raise TypeError("CLDR alias code must be a string")
+    dataset = _ALIAS_KINDS[kind]
+    row = _alias_indexes()[dataset].get(_alias_key(dataset, code))
+    if row is None:
+        return None
+    catalog = _catalog()
+    return CodeAlias(
+        kind,
+        row["code"],
+        tuple(row["replacements"]),
+        row["reason"],
+        catalog["version"],
+        catalog["license"],
+        catalog["source"],
     )
 
 

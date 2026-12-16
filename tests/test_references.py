@@ -6,18 +6,44 @@ from importlib.resources import files
 
 import pytest
 
-from datavault import currency, datasets, language, territory
+from datavault import cldr_alias, currency, datasets, language, territory
 
 
 def test_bundled_cldr_tables_have_versioned_provenance_and_integrity() -> None:
     metadata = tuple(item for item in datasets() if item.name != "timezones")
-    assert {item.name for item in metadata} == {"territories", "languages", "currencies"}
+    assert {item.name for item in metadata} == {
+        "territories",
+        "languages",
+        "currencies",
+        "languages_aliases",
+        "territories_aliases",
+        "scripts_aliases",
+        "variants_aliases",
+        "zones_aliases",
+        "subdivisions_aliases",
+    }
     assert all(item.version == "49" and item.license == "Unicode-3.0" for item in metadata)
-    assert all(len(item.sha256) == 64 and item.records > 100 for item in metadata)
+    assert all(len(item.sha256) == 64 and item.records > 0 for item in metadata)
     catalog = json.loads(
         files("datavault").joinpath("data/cldr-49.json").read_text(encoding="utf-8")
     )
+    assert len(catalog["source_sha256"]) == 3
+    assert catalog["source_sha256"]["supplementalMetadata.xml"] == (
+        "b06614fc2c9aab3b9a9f7e8bf9328f4f7a95d89b2d2dbb300d0caff0f885c164"
+    )
     for item in metadata:
+        if item.name.endswith("_aliases"):
+            name = item.name.removesuffix("_aliases")
+            records = catalog["aliases"][name]
+            encoded = json.dumps(
+                records,
+                ensure_ascii=False,
+                sort_keys=True,
+                separators=(",", ":"),
+            ).encode()
+            assert hashlib.sha256(encoded).hexdigest() == catalog["alias_sha256"][name]
+            assert item.sha256 == catalog["alias_sha256"][name]
+            continue
         encoded = json.dumps(
             catalog["datasets"][item.name],
             ensure_ascii=False,
@@ -45,6 +71,30 @@ def test_reference_lookup_returns_a_copy_of_cached_snapshot_rows() -> None:
 def test_reference_lookup_does_not_silently_fallback_locales() -> None:
     with pytest.raises(ValueError, match="English display names"):
         territory("NG", locale="fr")
+
+
+def test_cldr_aliases_preserve_reasons_and_all_replacements() -> None:
+    language_alias = cldr_alias("language", "IW")
+    assert language_alias is not None
+    assert (language_alias.code, language_alias.replacements, language_alias.reason) == (
+        "iw",
+        ("he",),
+        "deprecated",
+    )
+    assert (language_alias.version, language_alias.license) == ("49", "Unicode-3.0")
+
+    territory_alias = cldr_alias("territory", "su")
+    assert territory_alias is not None
+    assert territory_alias.reason == "deprecated"
+    assert territory_alias.replacements == (
+        "RU", "AM", "AZ", "BY", "EE", "GE", "KZ", "KG", "LV", "LT", "MD", "TJ", "TM", "UA", "UZ"
+    )
+    zone_alias = cldr_alias("zone", "America/Montreal")
+    assert zone_alias is not None and zone_alias.replacements == ("America/Toronto",)
+    assert cldr_alias("zone", "america/montreal") is None
+    assert cldr_alias("language", "not-a-code") is None
+    with pytest.raises(ValueError, match="alias kind"):
+        cldr_alias("currency", "USD")
 
 
 def test_iana_timezones_resolve_canonical_names_and_links() -> None:
@@ -86,6 +136,15 @@ def test_reference_snapshots_have_unique_keys_and_resolvable_timezone_links() ->
         assert all(
             record["name"] and isinstance(record["display_aliases"], list) for record in records
         )
+    for kind, records in cldr["aliases"].items():
+        keys = [
+            record["code"]
+            if kind == "zones"
+            else record["code"].replace("-", "_").casefold()
+            for record in records
+        ]
+        assert len(keys) == len(set(keys))
+        assert all(record["reason"] and record["replacements"] for record in records)
 
     from datavault.timezones import _catalog
 
