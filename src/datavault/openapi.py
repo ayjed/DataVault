@@ -10,6 +10,9 @@ from .jsonschema import from_json_schema
 from .schema import Schema
 
 _OPENAPI_31 = re.compile(r"^3\.1\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
+_OAS_31_DIALECT = "https://spec.openapis.org/oas/3.1/dialect/base"
+_JSON_SCHEMA_2020_12 = "https://json-schema.org/draft/2020-12/schema"
+_SUPPORTED_DIALECTS = {_OAS_31_DIALECT, _JSON_SCHEMA_2020_12}
 
 
 def _copy_and_rewrite(value: Any) -> Any:
@@ -27,6 +30,20 @@ def _copy_and_rewrite(value: Any) -> Any:
     return value
 
 
+def _validate_dialects(value: Any) -> None:
+    if isinstance(value, Mapping):
+        dialect = value.get("$schema")
+        if dialect is not None and (
+            not isinstance(dialect, str) or dialect not in _SUPPORTED_DIALECTS
+        ):
+            raise ValueError(f"unsupported OpenAPI schema dialect: {dialect!r}")
+        for child in value.values():
+            _validate_dialects(child)
+    elif isinstance(value, list):
+        for child in value:
+            _validate_dialects(child)
+
+
 def from_openapi_schema(
     document: Mapping[str, Any], schema_name: str, *, name: str | None = None
 ) -> Schema:
@@ -40,12 +57,16 @@ def from_openapi_schema(
     version = document.get("openapi")
     if not isinstance(version, str) or not _OPENAPI_31.fullmatch(version):
         raise ValueError("only OpenAPI 3.1.x documents are supported")
+    dialect = document.get("jsonSchemaDialect", _OAS_31_DIALECT)
+    if not isinstance(dialect, str) or dialect not in _SUPPORTED_DIALECTS:
+        raise ValueError(f"unsupported OpenAPI JSON Schema dialect: {dialect!r}")
     components = document.get("components")
     if not isinstance(components, Mapping):
         raise ValueError("OpenAPI components must be an object")
     schemas = components.get("schemas")
     if not isinstance(schemas, Mapping):
         raise ValueError("OpenAPI components.schemas must be an object")
+    _validate_dialects(schemas)
     selected = schemas.get(schema_name)
     if not isinstance(selected, Mapping):
         raise ValueError(f"OpenAPI schema component not found: {schema_name!r}")

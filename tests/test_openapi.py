@@ -66,3 +66,16 @@ def test_openapi_31_adapter_reuses_json_schema_strict_reference_errors() -> None
     }
     with pytest.raises(ValueError, match="local JSON Schema references"):
         from_openapi_schema(document, "User")
+
+
+def test_openapi_31_adapter_rejects_unknown_schema_dialects() -> None:
+    document = {
+        "openapi": "3.1.1",
+        "jsonSchemaDialect": "https://example.test/custom-dialect",
+        "components": {"schemas": {"User": {"type": "object"}}},
+    }
+    with pytest.raises(ValueError, match="unsupported OpenAPI JSON Schema dialect"):
+        from_openapi_schema(document, "User")
+
+    document["jsonSchemaDialect"] = "https://json-schema.org/draft/2020-12/schema"
+    assert from_openapi_schema(document, "User").validate({}) == ()
