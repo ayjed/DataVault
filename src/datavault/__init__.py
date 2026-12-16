@@ -1,4 +1,14 @@
 from .compatibility import SchemaChange, compare_schemas
+from .convert import ConversionError, to_jsonable
+from .interchange import (
+    DataFormatError,
+    iter_csv,
+    iter_json,
+    iter_ndjson,
+    write_csv,
+    write_json,
+    write_ndjson,
+)
 from .jsonschema import from_json_schema, to_json_schema
 from .normalize import normalize_keys, normalize_text
 from .paths import MISSING, escape_token, get_path, split_pointer
@@ -11,6 +21,8 @@ __all__ = [
     "MISSING",
     "Predicate",
     "DatasetInfo",
+    "DataFormatError",
+    "ConversionError",
     "RecordValidationError",
     "Schema",
     "SchemaChange",
@@ -24,6 +36,9 @@ __all__ = [
     "from_json_schema",
     "get_path",
     "language",
+    "iter_csv",
+    "iter_json",
+    "iter_ndjson",
     "normalize_keys",
     "normalize_text",
     "paginate",
@@ -31,5 +46,9 @@ __all__ = [
     "sort_records",
     "split_pointer",
     "territory",
+    "write_csv",
+    "write_json",
+    "write_ndjson",
     "to_json_schema",
+    "to_jsonable",
 ]
