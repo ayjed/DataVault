@@ -20,7 +20,8 @@ DataVault is a structured-data library, not a bundled copy of every public datas
 - [ ] Align remaining JSON Schema conversion with the 2020-12 core and validation vocabularies: standard validation output. Track unsupported dialects and formats instead of silently accepting them.
 - [x] Support 2020-12 tuple arrays with `prefixItems`, schema-constrained tails, forbidden trailing items, and round-trip export.
 - [x] Provide typed date/time, decimal and binary constraints through explicit format handlers; avoid coercion during validation. Native schemas support temporal/decimal bounds, binary lengths, and non-coercive format assertions; JSON Schema format assertion remains opt-in.
-- [ ] Add reusable validator registration with deterministic error codes, JSON Pointer escaping, and configurable aggregation/first-error modes.
+- [ ] Add reusable validator registration with deterministic error codes and JSON Pointer escaping.
+- [x] Provide deterministic aggregate validation by default and an opt-in first-error mode.
 - [ ] Compare schema versions and report breaking changes (removed fields, tightened constraints, incompatible type/enum edits) separately from safe additions.
 - [ ] Add JSON Schema conformance fixtures and property-based edge tests without making a third-party runtime dependency mandatory.
 

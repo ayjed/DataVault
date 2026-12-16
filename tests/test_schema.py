@@ -107,6 +107,27 @@ def test_schema_field_mapping_is_immutable() -> None:
         schema.fields["other"] = Field(str)  # type: ignore[index]
 
 
+def test_first_error_validation_stops_traversal_and_load_reports_only_first_issue() -> None:
+    schema = Schema(
+        {
+            "first": Field(int, minimum=1),
+            "nested": Field(
+                dict,
+                schema=Schema({"name": Field(str, min_length=2), "age": Field(int)}),
+            ),
+            "last": Field(bool),
+        }
+    )
+    record = {"first": 0, "nested": {"name": "x"}, "last": "no"}
+    all_issues = schema.validate(record)
+    first = schema.validate(record, first_error=True)
+    assert first == all_issues[:1]
+    assert first[0].path == "/first"
+    with pytest.raises(RecordValidationError) as error:
+        schema.load(record, first_error=True)
+    assert error.value.issues == first
+
+
 def test_explicit_date_decimal_base64_and_uuid_formats_are_asserted_without_coercion() -> None:
     schema = Schema(
         {
