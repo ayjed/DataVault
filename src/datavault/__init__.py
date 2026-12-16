@@ -1,3 +1,11 @@
+from .airports import (
+    ACCURACY_NOTE,
+    DATA_LICENSE,
+    SOURCE_URL,
+    Airport,
+    AirportSnapshot,
+    load_ourairports,
+)
 from .compatibility import SchemaChange, compare_schemas
 from .convert import ConversionError, to_jsonable
 from .interchange import (
@@ -23,6 +31,11 @@ __all__ = [
     "DatasetInfo",
     "DataFormatError",
     "ConversionError",
+    "Airport",
+    "AirportSnapshot",
+    "ACCURACY_NOTE",
+    "DATA_LICENSE",
+    "SOURCE_URL",
     "RecordValidationError",
     "Schema",
     "SchemaChange",
@@ -36,6 +49,7 @@ __all__ = [
     "from_json_schema",
     "get_path",
     "language",
+    "load_ourairports",
     "iter_csv",
     "iter_json",
     "iter_ndjson",
