@@ -7,6 +7,7 @@
 - Import/export JSON Schema property `const` constraints and compare enum values using JSON type semantics.
 - Validate JSON Schema `allOf`, `anyOf`, `oneOf`, and `not` composition at object and property levels.
 - Stream JSON arrays one record at a time, add TSV interchange, and bound JSON/NDJSON/CSV/TSV input size, record size, and nesting depth.
+- Add copy-on-write JSON Pointer updates, ordered grouping, and an opt-in original-key sidecar for recursive Unicode key normalization.
 - Add offline CLDR 49 territory, language, and currency lookups with bundled licensing and integrity metadata.
 - Add JSON Pointer access, explicit in-memory predicates, stable sorting, projection, and lazy pagination.
 - Add opt-in Unicode normalization and collision-safe recursive mapping key normalization.

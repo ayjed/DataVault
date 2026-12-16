@@ -56,3 +56,58 @@ def get_path(value: Any, pointer: str, *, default: Any = MISSING) -> Any:
         else:
             return default
     return current
+
+
+def set_path(value: Any, pointer: str, replacement: Any, *, create: bool = False) -> Any:
+    """Return a path-copied value with one JSON Pointer replaced.
+
+    Missing mapping intermediates are created as objects only when ``create``
+    is true. Lists require canonical non-negative indices; ``-`` appends at
+    the final segment. Existing containers are never mutated.
+    """
+    parts = split_pointer(pointer)
+    if not parts:
+        return replacement
+
+    def update(current: Any, index: int) -> Any:
+        token = parts[index]
+        final = index == len(parts) - 1
+        if isinstance(current, Mapping):
+            copied_mapping = dict(current)
+            if final:
+                copied_mapping[token] = replacement
+                return copied_mapping
+            if token in current:
+                nested = current[token]
+            else:
+                if not create:
+                    raise KeyError(f"missing path segment {token!r}")
+                nested = {}
+            copied_mapping[token] = update(nested, index + 1)
+            return copied_mapping
+        if isinstance(current, list):
+            copied_list = list(current)
+            if token == "-":
+                if not final:
+                    raise ValueError("'-' is only valid as the final list segment")
+                copied_list.append(replacement)
+                return copied_list
+            if not token.isascii() or not token.isdecimal() or (len(token) > 1 and token[0] == "0"):
+                raise ValueError(f"invalid list index {token!r}")
+            child_index = int(token)
+            if child_index == len(copied_list) and create:
+                if final:
+                    copied_list.append(replacement)
+                else:
+                    copied_list.append(update({}, index + 1))
+                return copied_list
+            if child_index >= len(copied_list):
+                raise IndexError(f"list index {child_index} is out of range")
+            if final:
+                copied_list[child_index] = replacement
+            else:
+                copied_list[child_index] = update(copied_list[child_index], index + 1)
+            return copied_list
+        raise TypeError(f"cannot set through {type(current).__name__} at {token!r}")
+
+    return update(value, 0)

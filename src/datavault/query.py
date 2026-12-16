@@ -99,6 +99,28 @@ def project_record(record: Mapping[str, Any], paths: Sequence[str]) -> dict[str,
     return {path: value for path in paths if (value := get_path(record, path)) is not MISSING}
 
 
+def group_records(
+    records: Iterable[Mapping[str, Any]], *paths: str
+) -> dict[Any, list[Mapping[str, Any]]]:
+    """Group records by one or more JSON Pointers, preserving first-seen group order.
+
+    A missing path is a distinct group key from a present ``None`` value.
+    Group keys must be hashable; each group's records retain input order.
+    """
+    if not paths:
+        raise ValueError("at least one grouping path is required")
+    groups: dict[Any, list[Mapping[str, Any]]] = {}
+    for record in records:
+        values = tuple(get_path(record, path) for path in paths)
+        key: Any = values[0] if len(values) == 1 else values
+        try:
+            hash(key)
+        except TypeError as exc:
+            raise TypeError("grouping path values must be hashable") from exc
+        groups.setdefault(key, []).append(record)
+    return groups
+
+
 def paginate(records: Iterable[Any], *, offset: int = 0, limit: int | None = None) -> Iterator[Any]:
     """Slice an iterable lazily with non-negative offset and limit values."""
     if offset < 0 or (limit is not None and limit < 0):

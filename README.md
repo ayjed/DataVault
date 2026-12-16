@@ -35,7 +35,7 @@ JSON Schema property `const` and `enum` constraints use JSON value equality, so 
 
 ## Query and normalization
 
-`get_path(record, "/items/0/name")` reads JSON Pointer paths and returns the `MISSING` sentinel for an absent value, keeping it distinct from JSON `null`. `filter_records`, explicit `Predicate` operators, stable `sort_records`, `project_record`, and lazy `paginate` work on ordinary mappings and iterables without evaluating query text. `normalize_text` exposes Unicode NFC/NFKC, trimming, whitespace folding, and case folding as opt-in choices. `normalize_keys` applies key normalization recursively and raises on collisions rather than losing data. CLDR display-name variants are preserved as display aliases; only stable record codes are used for identifier lookup.
+`get_path(record, "/items/0/name")` reads JSON Pointer paths and returns the `MISSING` sentinel for an absent value, keeping it distinct from JSON `null`. `set_path` performs a copy-on-write nested update with explicit intermediate creation. `filter_records`, explicit `Predicate` operators, stable `sort_records`, `project_record`, `group_records`, and lazy `paginate` work on ordinary records without evaluating query text. `normalize_text` exposes Unicode NFC/NFKC, trimming, whitespace folding, and case folding as opt-in choices. `normalize_keys` applies key normalization recursively, raises on collisions, and can return original key spellings indexed by normalized JSON Pointer. CLDR display-name variants are preserved as display aliases; only stable record codes are used for identifier lookup.
 
 ## Streaming interchange
 

@@ -20,9 +20,22 @@ from .interchange import (
     write_tsv,
 )
 from .jsonschema import from_json_schema, to_json_schema
-from .normalize import normalize_keys, normalize_text
-from .paths import MISSING, escape_token, get_path, split_pointer
-from .query import Predicate, SortKey, filter_records, paginate, project_record, sort_records
+from .normalize import (
+    NormalizationCollisionError,
+    NormalizationResult,
+    normalize_keys,
+    normalize_text,
+)
+from .paths import MISSING, escape_token, get_path, set_path, split_pointer
+from .query import (
+    Predicate,
+    SortKey,
+    filter_records,
+    group_records,
+    paginate,
+    project_record,
+    sort_records,
+)
 from .references import DatasetInfo, currency, datasets, language, territory
 from .schema import Field, RecordValidationError, Schema, ValidationIssue
 from .timezones import TimeZone, timezone, timezones
@@ -30,6 +43,8 @@ from .timezones import TimeZone, timezone, timezones
 __all__ = [
     "Field",
     "MISSING",
+    "NormalizationCollisionError",
+    "NormalizationResult",
     "Predicate",
     "DatasetInfo",
     "DataFormatError",
@@ -53,6 +68,7 @@ __all__ = [
     "from_json_schema",
     "from_jsonable",
     "get_path",
+    "group_records",
     "language",
     "load_ourairports",
     "iter_csv",
@@ -64,6 +80,7 @@ __all__ = [
     "paginate",
     "project_record",
     "sort_records",
+    "set_path",
     "split_pointer",
     "territory",
     "timezone",

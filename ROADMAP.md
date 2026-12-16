@@ -45,12 +45,12 @@ DataVault is a structured-data library, not a bundled copy of every public datas
 
 ## P1 — normalization and querying
 
-- [ ] Add opt-in string normalization profiles for Unicode NFC/NFKC, trimming, whitespace folding and case folding; report key collisions and retain originals when requested.
+- [x] Add opt-in string normalization profiles for Unicode NFC/NFKC, trimming, whitespace folding and case folding; report key collisions and retain originals when requested.
 - [ ] Add identifier normalization for CLDR aliases and locale tags; never infer a country, currency or timezone from ambiguous free text.
 - [ ] Add explicit numeric/date normalization with timezone and rounding policies; reject lossy conversions unless the caller opts in.
-- [ ] Add safe nested-path get/set and JSON Pointer helpers with missing-vs-null distinction.
-- [ ] Add pure record filtering, stable multi-key sorting, projection, grouping and pagination over iterables; push down to an adapter when one is available.
-- [ ] Add query predicates (`eq`, `in`, ranges, existence, prefix) with a small documented grammar and no `eval` or SQL-string interpolation.
+- [x] Add safe nested-path get/set and JSON Pointer helpers with missing-vs-null distinction.
+- [x] Add pure record filtering, stable multi-key sorting, projection, grouping and pagination over iterables; push down to an adapter when one is available.
+- [x] Add query predicates (`eq`, `in`, ranges, existence, prefix) with a small documented grammar and no `eval` or SQL-string interpolation.
 - [ ] Add streaming joins/lookup indexes only when measurable use cases and memory behavior are documented.
 
 ## P1 — trust, performance and maintenance
