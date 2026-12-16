@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Support JSON Schema 2020-12 tuple arrays with `prefixItems` and tail-item policies.
+- Add semantic integrity regression checks for bundled CLDR and IANA reference snapshots.
 
 ## Unreleased
 
