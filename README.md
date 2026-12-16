@@ -23,6 +23,8 @@ record = User.load({"name": "Ada", "age": 37, "address": {"city": "Lagos"}, "tag
 
 `from_json_schema` imports the documented JSON Schema subset and expands local, acyclic references into the root `$defs` registry. External or recursive references and validation keywords alongside `$ref` are rejected explicitly. `to_json_schema` emits Draft 2020-12 for contracts representable by `Schema`; unsupported constraints remain errors instead of being dropped.
 
+`from_openapi_schema(document, "User")` imports a named OpenAPI 3.1 `components.schemas` entry through the same JSON Schema subset. Local component references are resolved; OpenAPI operations, remote references, and unsupported schema keywords are outside this adapter.
+
 JSON Schema property `const` and `enum` constraints use JSON value equality, so booleans remain distinct from numbers while `1` and `1.0` compare as JSON numbers. `const` and `enum` assertions at the root object are rejected because `Schema` models object properties rather than a restriction on the entire record.
 
 `allOf`, `anyOf`, `oneOf` and `not` are supported on object schemas and property schemas. They use conjunction, inclusive disjunction, exclusive disjunction and negation, respectively. Validation reports stable composition issue codes at the relevant pointer; branch-specific diagnostics remain available from the branch schema itself.
