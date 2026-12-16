@@ -69,6 +69,21 @@ class RecordValidationError(ValueError):
         super().__init__("; ".join(map(str, self.issues)))
 
 
+class _StopAfterFirstIssue(Exception):
+    """Internal control flow used by first-error validation."""
+
+
+class _IssueCollector(list[ValidationIssue]):
+    def __init__(self, *, first_error: bool) -> None:
+        super().__init__()
+        self.first_error = first_error
+
+    def append(self, issue: ValidationIssue) -> None:
+        super().append(issue)
+        if self.first_error:
+            raise _StopAfterFirstIssue
+
+
 @dataclass(frozen=True, slots=True)
 class Field:
     """A field definition. Use ``Field(int, minimum=0)`` for constraints."""
@@ -170,15 +185,18 @@ class Schema:
             raise TypeError("schema values must be Field instances")
         object.__setattr__(self, "fields", MappingProxyType(copied))
 
-    def validate(self, record: Any) -> tuple[ValidationIssue, ...]:
-        """Return every validation issue without changing the input."""
-        issues: list[ValidationIssue] = []
-        self._validate_object(record, (), issues)
+    def validate(self, record: Any, *, first_error: bool = False) -> tuple[ValidationIssue, ...]:
+        """Return validation issues, or stop as soon as the first is found."""
+        issues = _IssueCollector(first_error=first_error)
+        try:
+            self._validate_object(record, (), issues)
+        except _StopAfterFirstIssue:
+            pass
         return tuple(issues)
 
-    def load(self, record: Any) -> dict[str, Any]:
+    def load(self, record: Any, *, first_error: bool = False) -> dict[str, Any]:
         """Validate and return a new mapping with defaults materialized."""
-        issues = self.validate(record)
+        issues = self.validate(record, first_error=first_error)
         if issues:
             raise RecordValidationError(issues)
         result = dict(record)
