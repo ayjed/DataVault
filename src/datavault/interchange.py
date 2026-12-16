@@ -262,7 +262,11 @@ def _write(destination: Destination, *, atomic: bool) -> Iterator[TextIO]:
 
 
 def _load_record(
-    value: Any, schema: Schema | None, format: str, line: int | None
+    value: Any,
+    schema: Schema | None,
+    format: str,
+    line: int | None,
+    columns: Mapping[str, int] | None = None,
 ) -> Mapping[str, Any]:
     if not isinstance(value, Mapping):
         raise DataFormatError(format, "each record must be an object", line=line)
@@ -271,7 +275,11 @@ def _load_record(
     try:
         return schema.load(value)
     except RecordValidationError as exc:
-        raise DataFormatError(format, str(exc), line=line) from exc
+        first_path = exc.issues[0].path if exc.issues else ""
+        first_token = first_path.partition("/")[2].partition("/")[0]
+        field = first_token.replace("~1", "/").replace("~0", "~") if first_token else None
+        column = columns.get(field) if columns is not None and field is not None else None
+        raise DataFormatError(format, str(exc), line=line, column=column, field=field) from exc
 
 
 def iter_json(
@@ -514,7 +522,13 @@ def iter_csv(
                         )
                         for key, value in row.items()
                     }
-                    yield _load_record(converted, schema, _format_name, line)
+                    yield _load_record(
+                        converted,
+                        schema,
+                        _format_name,
+                        line,
+                        {name: index + 1 for index, name in enumerate(headers)},
+                    )
             except csv.Error as exc:
                 raise DataFormatError(_format_name, str(exc), line=reader.line_num or 1) from exc
 

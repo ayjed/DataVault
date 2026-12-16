@@ -91,8 +91,9 @@ def test_csv_reports_headers_shapes_conversions_and_schema_errors() -> None:
     assert (error.value.line, error.value.column, error.value.field) == (2, 1, "age")
     with pytest.raises(DataFormatError, match="cannot convert"):
         list(iter_csv(io.StringIO("active\n1\n"), schema=Schema({"active": Field(bool)})))
-    with pytest.raises(DataFormatError, match="line 2"):
+    with pytest.raises(DataFormatError, match="line 2, column 1") as error:
         list(iter_csv(io.StringIO("age\n-2\n"), schema=Schema({"age": Field(int, minimum=0)})))
+    assert (error.value.line, error.value.column, error.value.field) == (2, 1, "age")
     nested = Schema({"meta": Field(schema=Schema({"city": Field(str)}))})
     assert list(iter_csv(io.StringIO('meta\n"{""city"":""Lagos""}"\n'), schema=nested)) == [
         {"meta": {"city": "Lagos"}}
