@@ -105,6 +105,59 @@ def test_json_schema_uses_type_specific_size_keywords() -> None:
     assert to_json_schema(from_json_schema(to_json_schema(source))) == to_json_schema(source)
 
 
+def test_json_schema_import_resolves_local_defs_references_and_escaped_tokens() -> None:
+    schema = from_json_schema(
+        {
+            "$defs": {
+                "Address": {
+                    "type": "object",
+                    "properties": {"city": {"type": "string"}},
+                    "required": ["city"],
+                    "additionalProperties": False,
+                },
+                "AddressAlias": {"$ref": "#/$defs/Address"},
+                "Geo/Point": {"type": "string", "minLength": 3},
+            },
+            "type": "object",
+            "properties": {
+                "home": {"$ref": "#/$defs/Address"},
+                "work": {"$ref": "#/$defs/AddressAlias"},
+                "point": {"$ref": "#/$defs/Geo~1Point"},
+            },
+            "required": ["home"],
+            "additionalProperties": False,
+        }
+    )
+    assert schema.load({"home": {"city": "Lagos"}, "work": {"city": "Abuja"}, "point": "xyz"}) == {
+        "home": {"city": "Lagos"},
+        "work": {"city": "Abuja"},
+        "point": "xyz",
+    }
+    assert schema.validate({"home": {"city": 1}, "point": "x"})
+
+
+def test_json_schema_references_fail_explicitly_when_unsupported_or_invalid() -> None:
+    documents = (
+        {"$ref": "https://example.test/schema.json"},
+        {"$ref": "#/$defs/missing"},
+        {
+            "$defs": {"A": {"$ref": "#/$defs/B"}, "B": {"$ref": "#/$defs/A"}},
+            "properties": {"value": {"$ref": "#/$defs/A"}},
+        },
+        {
+            "$defs": {"Text": {"type": "string"}},
+            "properties": {"value": {"$ref": "#/$defs/Text", "minLength": 2}},
+        },
+        {"$defs": [], "properties": {}},
+    )
+    for document in documents:
+        try:
+            from_json_schema(document)
+        except ValueError:
+            continue
+        raise AssertionError(f"unsupported or invalid reference was accepted: {document!r}")
+
+
 def test_json_schema_size_rules_apply_only_to_matching_json_types() -> None:
     schema = from_json_schema(
         {

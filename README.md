@@ -21,6 +21,8 @@ record = User.load({"name": "Ada", "age": 37, "address": {"city": "Lagos"}, "tag
 
 `Schema.validate(record)` returns a tuple of `ValidationIssue` objects with JSON Pointer paths and stable codes. `Schema.load(record)` returns a new mapping with validated defaults, or raises `RecordValidationError` containing every issue. `compare_schemas(old, new)` reports path-addressed breaking and non-breaking changes for schema evolution. Unknown properties are rejected unless `additional_properties=True`.
 
+`from_json_schema` imports the documented JSON Schema subset and expands local, acyclic references into the root `$defs` registry. External or recursive references and validation keywords alongside `$ref` are rejected explicitly. `to_json_schema` emits Draft 2020-12 for contracts representable by `Schema`; unsupported constraints remain errors instead of being dropped.
+
 ## Versioned global references
 
 `territory("NG")`, `language("en")`, and `currency("USD")` provide offline CLDR 49 English names for 295 territories, 668 language identifiers, and 153 current tender currencies. `datasets()` reports each table's version, source, Unicode-3.0 license, row count, and content digest. This English-only snapshot rejects other locales instead of silently inventing a fallback. CLDR identifiers and names are useful reference metadata; they are not a claim of ISO certification. The upstream license notice is included in the package. See `tools/generate_cldr_snapshot.py` for pinned inputs and integrity checks.
