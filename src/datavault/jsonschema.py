@@ -58,9 +58,9 @@ def _resolve_ref(
     registry: Mapping[str, Any],
     active: frozenset[str],
 ) -> tuple[Mapping[str, Any], frozenset[str]]:
-    ref = document.get("$ref")
-    if ref is None:
+    if "$ref" not in document:
         return document, active
+    ref = document["$ref"]
     if not isinstance(ref, str) or not ref.startswith("#/"):
         raise ValueError("only local JSON Schema references are supported")
     try:

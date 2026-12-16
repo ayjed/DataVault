@@ -138,6 +138,7 @@ def test_json_schema_import_resolves_local_defs_references_and_escaped_tokens() 
 
 def test_json_schema_references_fail_explicitly_when_unsupported_or_invalid() -> None:
     documents = (
+        {"$ref": None},
         {"$ref": "https://example.test/schema.json"},
         {"$ref": "#/$defs/missing"},
         {
