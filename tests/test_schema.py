@@ -128,6 +128,12 @@ def test_first_error_validation_stops_traversal_and_load_reports_only_first_issu
     assert error.value.issues == first
 
 
+def test_json_schema_flag_output_returns_only_overall_validity() -> None:
+    schema = Schema({"name": Field(str), "count": Field(int, minimum=0)})
+    assert schema.validate_flag({"name": "Ada", "count": 3}) == {"valid": True}
+    assert schema.validate_flag({"name": "Ada", "count": -1}) == {"valid": False}
+
+
 def test_explicit_date_decimal_base64_and_uuid_formats_are_asserted_without_coercion() -> None:
     schema = Schema(
         {
