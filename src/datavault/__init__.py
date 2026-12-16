@@ -31,6 +31,7 @@ from .normalize import (
     normalize_keys,
     normalize_text,
 )
+from .openapi import from_openapi_schema
 from .paths import MISSING, escape_token, get_path, set_path, split_pointer
 from .query import (
     Predicate,
@@ -75,6 +76,7 @@ __all__ = [
     "escape_token",
     "filter_records",
     "from_json_schema",
+    "from_openapi_schema",
     "from_jsonable",
     "get_path",
     "group_records",
