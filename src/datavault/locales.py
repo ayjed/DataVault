@@ -1,0 +1,122 @@
+"""Syntax validation and deterministic casing for BCP 47 language tags."""
+
+from __future__ import annotations
+
+import re
+
+_ALPHA = re.compile(r"^[A-Za-z]+$")
+_ALNUM = re.compile(r"^[A-Za-z0-9]+$")
+_DIGITS = re.compile(r"^[0-9]+$")
+_GRANDFATHERED = {
+    "art-lojban", "cel-gaulish", "en-gb-oed", "i-ami", "i-bnn", "i-default",
+    "i-enochian", "i-hak", "i-klingon", "i-lux", "i-mingo", "i-navajo", "i-pwn",
+    "i-tao", "i-tay", "i-tsu", "no-bok", "no-nyn", "sgn-be-fr", "sgn-be-nl",
+    "sgn-ch-de", "zh-guoyu", "zh-hakka", "zh-min", "zh-min-nan", "zh-xiang",
+}
+
+
+def normalize_locale_tag(tag: str) -> str:
+    """Validate a BCP 47 tag and apply conventional subtag casing.
+
+    This performs syntax normalization only. It does not resolve deprecated
+    subtags, add likely subtags, or infer a region from a language.
+    """
+    if not isinstance(tag, str):
+        raise TypeError("locale tag must be a string")
+    subtags = tag.split("-")
+    if not subtags or any(not part or len(part) > 8 for part in subtags):
+        raise ValueError(f"invalid BCP 47 locale tag: {tag!r}")
+    if tag.lower() in _GRANDFATHERED:
+        return "-".join(
+            part.lower() if index == 0 or part.lower() in {"oed", "nan"}
+            else part.upper() if len(part) == 2 and part.isalpha()
+            else part.lower()
+            for index, part in enumerate(subtags)
+        )
+
+    if subtags[0].lower() == "x":
+        if len(subtags) < 2 or any(not _ALNUM.fullmatch(part) for part in subtags[1:]):
+            raise ValueError(f"invalid BCP 47 locale tag: {tag!r}")
+        return "-".join(part.lower() for part in subtags)
+
+    language = subtags[0]
+    if not _ALPHA.fullmatch(language) or not (
+        2 <= len(language) <= 3 or 4 <= len(language) <= 8
+    ):
+        raise ValueError(f"invalid BCP 47 locale tag: {tag!r}")
+    normalized = [language.lower()]
+    index = 1
+
+    if len(language) <= 3:
+        extlangs = 0
+        while (
+            index < len(subtags)
+            and len(subtags[index]) == 3
+            and _ALPHA.fullmatch(subtags[index])
+            and extlangs < 3
+        ):
+            normalized.append(subtags[index].lower())
+            index += 1
+            extlangs += 1
+
+    if index < len(subtags) and len(subtags[index]) == 4 and _ALPHA.fullmatch(subtags[index]):
+        normalized.append(subtags[index].title())
+        index += 1
+    if index < len(subtags) and (
+        (len(subtags[index]) == 2 and _ALPHA.fullmatch(subtags[index]))
+        or (len(subtags[index]) == 3 and _DIGITS.fullmatch(subtags[index]))
+    ):
+        normalized.append(subtags[index].upper())
+        index += 1
+
+    variants: set[str] = set()
+    while index < len(subtags):
+        part = subtags[index]
+        if _ALNUM.fullmatch(part) and (
+            5 <= len(part) <= 8 or (len(part) == 4 and part[0].isdigit())
+        ):
+            folded = part.lower()
+            if folded in variants:
+                raise ValueError(f"duplicate variant in BCP 47 locale tag: {part!r}")
+            variants.add(folded)
+            normalized.append(folded)
+            index += 1
+            continue
+        break
+
+    extensions: set[str] = set()
+    while index < len(subtags) and len(subtags[index]) == 1 and subtags[index].lower() != "x":
+        singleton = subtags[index].lower()
+        if not _ALNUM.fullmatch(singleton) or singleton in extensions:
+            raise ValueError(f"invalid or duplicate extension in BCP 47 locale tag: {tag!r}")
+        extensions.add(singleton)
+        normalized.append(singleton)
+        index += 1
+        start = index
+        while (
+            index < len(subtags)
+            and 2 <= len(subtags[index]) <= 8
+            and _ALNUM.fullmatch(subtags[index])
+        ):
+            normalized.append(subtags[index].lower())
+            index += 1
+        if index == start:
+            raise ValueError(f"extension {singleton!r} has no value in BCP 47 locale tag")
+
+    if index < len(subtags) and subtags[index].lower() == "x":
+        normalized.append("x")
+        index += 1
+        start = index
+        while (
+            index < len(subtags)
+            and 1 <= len(subtags[index]) <= 8
+            and _ALNUM.fullmatch(subtags[index])
+        ):
+            normalized.append(subtags[index].lower())
+            index += 1
+        if index == start:
+            raise ValueError(f"private-use marker has no value in BCP 47 locale tag: {tag!r}")
+
+    if index != len(subtags):
+        raise ValueError(f"invalid BCP 47 locale tag: {tag!r}")
+    return "-".join(normalized)

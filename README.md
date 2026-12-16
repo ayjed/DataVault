@@ -31,6 +31,8 @@ JSON Schema property `const` and `enum` constraints use JSON value equality, so 
 
 `territory("NG")`, `language("en")`, and `currency("USD")` provide offline CLDR 49 English names for 295 territories, 668 language identifiers, and 153 current tender currencies. `datasets()` reports each table's version, source, Unicode-3.0 license, row count, and content digest. This English-only snapshot rejects other locales instead of silently inventing a fallback. CLDR identifiers and names are useful reference metadata; they are not a claim of ISO certification. The upstream license notice is included in the package. See `tools/generate_cldr_snapshot.py` for pinned inputs and integrity checks.
 
+`normalize_locale_tag` validates BCP 47 syntax and normalizes subtag casing (for example, `EN-latn-us` becomes `en-Latn-US`). It does not resolve deprecated subtags or guess a region.
+
 `timezone("US/Eastern")` resolves an exact IANA time-zone identifier or link to its canonical name; `timezones()` lists all 344 zones and 253 links in tzdb 2026f. The compact public-domain snapshot contains names only. It does not contain offsets, daylight-saving rules, geographic boundaries, or a promise that the host's `zoneinfo` transition data is current. `datasets()` reports its source release, license, record count, and digest. See `tools/generate_iana_timezone_snapshot.py` for pinned source hashes.
 
 ## Query and normalization
