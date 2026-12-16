@@ -6,6 +6,7 @@
 - Add offline CLDR 49 territory, language, and currency lookups with bundled licensing and integrity metadata.
 - Add JSON Pointer access, explicit in-memory predicates, stable sorting, projection, and lazy pagination.
 - Add opt-in Unicode normalization and collision-safe recursive mapping key normalization.
+- Add streaming NDJSON/CSV readers and JSON/NDJSON/CSV writers with schema checks and atomic path exports.
 
 ## 0.1.0
 

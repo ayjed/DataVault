@@ -29,6 +29,10 @@ record = User.load({"name": "Ada", "age": 37, "address": {"city": "Lagos"}, "tag
 
 `get_path(record, "/items/0/name")` reads JSON Pointer paths and returns the `MISSING` sentinel for an absent value, keeping it distinct from JSON `null`. `filter_records`, explicit `Predicate` operators, stable `sort_records`, `project_record`, and lazy `paginate` work on ordinary mappings and iterables without evaluating query text. `normalize_text` exposes Unicode NFC/NFKC, trimming, whitespace folding, and case folding as opt-in choices. `normalize_keys` applies key normalization recursively and raises on collisions rather than losing data. CLDR display-name variants are preserved as display aliases; only stable record codes are used for identifier lookup.
 
+## Streaming interchange
+
+`iter_ndjson` reads records line by line; `iter_json` reads one JSON object or an array (JSON syntax itself is a single-document format and is buffered by the standard parser). `iter_csv` streams rows, preserves quoted newlines, and converts scalar cells conservatively when a `Schema` is provided. All readers reject duplicate JSON keys, malformed shapes and schema violations with `DataFormatError` location details where available. `write_ndjson`, `write_json`, and `write_csv` emit strict UTF-8 data; path writes use a temporary sibling and atomic replace by default. CSV requires explicit columns and uses `\\N` for null, while escaping leading backslashes to preserve literal strings. No reader performs network access.
+
 Supported constraints include required/nullable fields, defaults, types, choices, numeric bounds, string lengths, array item counts, object property counts, regular-expression patterns, nested schemas, and typed arrays. Python `bool` is never accepted as an integer. Numeric bounds reject non-finite floats. Defaults are validated and deep-copied before use.
 
 ## Development
