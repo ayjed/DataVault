@@ -27,6 +27,15 @@ def _catalog() -> dict[str, Any]:
     return cast(dict[str, Any], json.loads(content))
 
 
+@lru_cache(maxsize=1)
+def _indexes() -> dict[str, dict[str, dict[str, str]]]:
+    """Build immutable-by-convention lookup tables once for the small snapshot."""
+    return {
+        dataset: {record["code"].casefold(): record for record in records}
+        for dataset, records in _catalog()["datasets"].items()
+    }
+
+
 def datasets() -> tuple[DatasetInfo, ...]:
     """Return metadata for all included datasets without making network calls."""
     catalog = _catalog()
@@ -60,14 +69,11 @@ def _lookup(dataset: str, code: str, *, locale: str = "en") -> dict[str, str] | 
     """Look up a canonical CLDR code, or a declared alias, case-insensitively."""
     if locale.lower() not in {"en", "en-us", "en-gb"}:
         raise ValueError("this snapshot contains English display names only (locale='en')")
-    records = _catalog()["datasets"].get(dataset)
-    if records is None:
+    index = _indexes().get(dataset)
+    if index is None:
         raise ValueError(f"unknown reference dataset: {dataset}")
-    folded = code.casefold()
-    for record in records:
-        if record["code"].casefold() == folded:
-            return dict(record)
-    return None
+    record = index.get(code.casefold())
+    return dict(record) if record is not None else None
 
 
 def territory(code: str, *, locale: str = "en") -> dict[str, str] | None:

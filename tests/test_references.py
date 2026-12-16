@@ -35,6 +35,13 @@ def test_global_reference_lookup_is_canonical_and_case_insensitive() -> None:
     assert territory("Turkey") is None  # display-name variants are not identifier aliases
 
 
+def test_reference_lookup_returns_a_copy_of_cached_snapshot_rows() -> None:
+    result = territory("NG")
+    assert result is not None
+    result["name"] = "changed by caller"
+    assert territory("NG")["name"] == "Nigeria"
+
+
 def test_reference_lookup_does_not_silently_fallback_locales() -> None:
     with pytest.raises(ValueError, match="English display names"):
         territory("NG", locale="fr")
@@ -75,6 +82,7 @@ def test_reference_snapshots_have_unique_keys_and_resolvable_timezone_links() ->
     for records in cldr["datasets"].values():
         codes = [record["code"] for record in records]
         assert len(codes) == len(set(codes))
+        assert len({code.casefold() for code in codes}) == len(codes)
         assert all(
             record["name"] and isinstance(record["display_aliases"], list) for record in records
         )
