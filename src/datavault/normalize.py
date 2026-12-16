@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import unicodedata
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone, tzinfo
@@ -143,6 +144,8 @@ def normalize_date(value: date | str) -> date:
         return value
     if not isinstance(value, str):
         raise TypeError("normalize_date requires a date or ISO date string")
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        raise ValueError("date strings must use canonical YYYY-MM-DD form")
     try:
         result = date.fromisoformat(value)
     except ValueError as exc:
