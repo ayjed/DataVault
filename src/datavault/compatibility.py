@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass
+from datetime import date, datetime, time
+from decimal import Decimal
 from typing import Any
 
 from .schema import _MISSING, Field, Schema, _json_equal, _pointer
@@ -188,10 +190,10 @@ def _supports(field: Field, applicable: frozenset[type[Any]]) -> bool:
 
 def _constraint_applies(attr: str, previous: Field, current: Field) -> bool:
     applicable = {
-        "minimum": frozenset({int, float}),
-        "maximum": frozenset({int, float}),
-        "min_length": frozenset({str}),
-        "max_length": frozenset({str}),
+        "minimum": frozenset({int, float, Decimal, date, datetime, time}),
+        "maximum": frozenset({int, float, Decimal, date, datetime, time}),
+        "min_length": frozenset({str, bytes}),
+        "max_length": frozenset({str, bytes}),
         "min_items": frozenset({list, tuple}),
         "max_items": frozenset({list, tuple}),
         "min_properties": frozenset({dict}),
@@ -200,12 +202,12 @@ def _constraint_applies(attr: str, previous: Field, current: Field) -> bool:
     return _supports(previous, applicable) and _supports(current, applicable)
 
 
-def _is_tighter(old: int | float | None, new: int | float | None, direction: str) -> bool:
+def _is_tighter(old: Any, new: Any, direction: str) -> bool:
     if new is None:
         return False
     if old is None:
         return True
-    return new > old if direction == "lower" else new < old
+    return bool(new > old if direction == "lower" else new < old)
 
 
 def _prefix_changes(changes: Sequence[SchemaChange], prefix: str) -> list[SchemaChange]:

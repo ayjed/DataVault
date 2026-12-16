@@ -53,6 +53,8 @@ Supported constraints include required/nullable fields, defaults, types, choices
 
 String format assertions are explicit through `Field(str, format=...)` and never coerce values. Supported formats are RFC 3339 date, time, and date-time; exact decimal strings; strict base64; and canonical UUID strings. JSON Schema `format` values are preserved as annotations by default; pass `assert_formats=True` to `from_json_schema` to enable the supported assertions, consistent with the 2020-12 default vocabulary.
 
+Native schemas can also validate already typed Python `date`, `datetime`, `time`, and finite `Decimal` values against inclusive `minimum`/`maximum` bounds. `bytes` fields support `min_length`/`max_length`. These constraints validate existing values and do not parse or coerce JSON strings; use `from_jsonable` for explicit typed conversion first.
+
 ## Development
 
 ```console

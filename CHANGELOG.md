@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Validate temporal and finite decimal bounds and binary value lengths on typed Python records.
+
 - Preserve JSON Schema `format` annotations and add explicit opt-in assertions.
 - Support JSON Schema 2020-12 tuple arrays with `prefixItems` and tail-item policies.
 - Add semantic integrity regression checks for bundled CLDR and IANA reference snapshots.

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from datetime import date, datetime, time
+from decimal import Decimal
 from typing import Any
 
 from .paths import split_pointer
@@ -318,6 +320,12 @@ def _write_field(spec: Field) -> dict[str, Any]:
     ):
         value = getattr(spec, source)
         if value is not None:
+            if source in {"minimum", "maximum"} and isinstance(
+                value, (date, datetime, time, Decimal)
+            ):
+                raise ValueError(
+                    f"typed {type(value).__name__} bounds cannot be exported as JSON Schema"
+                )
             result[target] = (
                 value.pattern if source == "pattern" and hasattr(value, "pattern") else value
             )

@@ -78,8 +78,8 @@ class Field:
     nullable: bool = False
     default: Any = dataclass_field(default=_MISSING, repr=False, compare=False)
     choices: tuple[Any, ...] | None = None
-    minimum: int | float | None = None
-    maximum: int | float | None = None
+    minimum: int | float | Decimal | date | datetime | time | None = None
+    maximum: int | float | Decimal | date | datetime | time | None = None
     min_length: int | None = None
     max_length: int | None = None
     min_items: int | None = None
@@ -113,10 +113,16 @@ class Field:
             "max_properties",
         ):
             value = getattr(self, name)
-            if value is not None and value < 0 and name in _SIZE_CONSTRAINTS:
+            if name in _SIZE_CONSTRAINTS and value is not None and value < 0:
                 raise ValueError(f"{name} must be non-negative")
-        if self.minimum is not None and self.maximum is not None and self.minimum > self.maximum:
-            raise ValueError("minimum cannot exceed maximum")
+        if self.minimum is not None and self.maximum is not None:
+            try:
+                lower: Any = self.minimum
+                upper: Any = self.maximum
+                if lower > upper:
+                    raise ValueError("minimum cannot exceed maximum")
+            except TypeError as exc:
+                raise ValueError("minimum and maximum must have compatible types") from exc
         if (
             self.min_length is not None
             and self.max_length is not None
@@ -260,6 +266,8 @@ class Schema:
             valid = isinstance(value, types)
             if int in types and isinstance(value, bool):
                 valid = False
+            if date in types and isinstance(value, datetime) and datetime not in types:
+                valid = False
             if float in types and isinstance(value, int) and not isinstance(value, bool):
                 valid = True
             if not valid:
@@ -295,24 +303,38 @@ class Schema:
         if spec.const is not _MISSING and not _json_equal(value, spec.const):
             issues.append(ValidationIssue(pointer, "const", f"value must equal {spec.const!r}"))
         if spec.minimum is not None or spec.maximum is not None:
-            if isinstance(value, (int, float)) and not isinstance(value, bool):
-                if isinstance(value, float) and not math.isfinite(value):
+            comparable = isinstance(value, (int, float, Decimal, date, time)) and not isinstance(
+                value, bool
+            )
+            if comparable:
+                finite = isinstance(value, (float, Decimal))
+                is_finite = not finite or (
+                    math.isfinite(value) if isinstance(value, float) else value.is_finite()
+                )
+                if not is_finite:
                     issues.append(ValidationIssue(pointer, "finite", "number must be finite"))
                 else:
-                    if spec.minimum is not None and value < spec.minimum:
-                        issues.append(
-                            ValidationIssue(
-                                pointer, "minimum", f"value must be at least {spec.minimum}"
+                    try:
+                        if spec.minimum is not None and value < spec.minimum:
+                            issues.append(
+                                ValidationIssue(
+                                    pointer, "minimum", f"value must be at least {spec.minimum}"
+                                )
                             )
-                        )
-                    if spec.maximum is not None and value > spec.maximum:
+                        if spec.maximum is not None and value > spec.maximum:
+                            issues.append(
+                                ValidationIssue(
+                                    pointer, "maximum", f"value must be at most {spec.maximum}"
+                                )
+                            )
+                    except TypeError:
                         issues.append(
                             ValidationIssue(
-                                pointer, "maximum", f"value must be at most {spec.maximum}"
+                                pointer, "constraint_type", "range bound has an incompatible type"
                             )
                         )
         size_constraints = (
-            ("length", (str,), spec.min_length, spec.max_length),
+            ("length", (str, bytes), spec.min_length, spec.max_length),
             ("items", (list, tuple), spec.min_items, spec.max_items),
             ("properties", (Mapping,), spec.min_properties, spec.max_properties),
         )
