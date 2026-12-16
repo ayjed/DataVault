@@ -1,3 +1,5 @@
+import pytest
+
 from datavault import Field, Schema, from_json_schema, to_json_schema
 
 
@@ -157,6 +159,35 @@ def test_json_schema_references_fail_explicitly_when_unsupported_or_invalid() ->
         except ValueError:
             continue
         raise AssertionError(f"unsupported or invalid reference was accepted: {document!r}")
+
+
+def test_json_schema_const_import_export_and_json_type_equality() -> None:
+    schema = from_json_schema(
+        {
+            "type": "object",
+            "properties": {
+                "status": {"const": "fixed"},
+                "enabled": {"const": True},
+                "metadata": {"const": {"active": 1}},
+            },
+        }
+    )
+    assert schema.validate({"status": "fixed", "enabled": True, "metadata": {"active": 1}}) == ()
+    assert {
+        issue.code
+        for issue in schema.validate(
+            {"status": "fixed", "enabled": 1, "metadata": {"active": True}}
+        )
+    } == {"const"}
+    assert to_json_schema(from_json_schema(to_json_schema(schema))) == to_json_schema(schema)
+
+
+def test_json_schema_enum_distinguishes_booleans_from_numbers() -> None:
+    schema = from_json_schema({"type": "object", "properties": {"value": {"enum": [True]}}})
+    assert schema.validate({"value": True}) == ()
+    assert schema.validate({"value": 1})[0].code == "choices"
+    with pytest.raises(ValueError, match="root const and enum"):
+        from_json_schema({"const": {"value": 1}})
 
 
 def test_json_schema_size_rules_apply_only_to_matching_json_types() -> None:

@@ -25,6 +25,25 @@ def _pointer(path: tuple[str | int, ...]) -> str:
     return "".join("/" + str(part).replace("~", "~0").replace("/", "~1") for part in path)
 
 
+def _json_equal(left: Any, right: Any) -> bool:
+    """Compare JSON values while keeping booleans distinct from numbers."""
+    if isinstance(left, bool) or isinstance(right, bool):
+        return type(left) is bool and type(right) is bool and left == right
+    if isinstance(left, (int, float)) and isinstance(right, (int, float)):
+        return left == right
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, list):
+        return len(left) == len(right) and all(
+            _json_equal(a, b) for a, b in zip(left, right, strict=True)
+        )
+    if isinstance(left, dict):
+        return left.keys() == right.keys() and all(
+            _json_equal(left[key], right[key]) for key in left
+        )
+    return bool(left == right)
+
+
 @dataclass(frozen=True, slots=True)
 class ValidationIssue:
     """One validation problem, addressed by a JSON Pointer."""
@@ -65,6 +84,7 @@ class Field:
     pattern: str | Pattern[str] | None = None
     schema: Schema | None = None
     items: Field | None = None
+    const: Any = dataclass_field(default=_MISSING, repr=False)
 
     def __post_init__(self) -> None:
         if self.default is not _MISSING and self.required:
@@ -200,10 +220,14 @@ class Schema:
             else:
                 for index, item in enumerate(value):
                     self._validate_field(spec.items, item, path + (index,), issues)
-        if spec.choices is not None and value not in spec.choices:
+        if spec.choices is not None and not any(
+            _json_equal(value, choice) for choice in spec.choices
+        ):
             issues.append(
                 ValidationIssue(pointer, "choices", f"value must be one of {spec.choices!r}")
             )
+        if spec.const is not _MISSING and not _json_equal(value, spec.const):
+            issues.append(ValidationIssue(pointer, "const", f"value must equal {spec.const!r}"))
         if spec.minimum is not None or spec.maximum is not None:
             if isinstance(value, (int, float)) and not isinstance(value, bool):
                 if isinstance(value, float) and not math.isfinite(value):

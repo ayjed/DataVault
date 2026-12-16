@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from .schema import _MISSING, Field, Schema, _pointer
+from .schema import _MISSING, Field, Schema, _json_equal, _pointer
 
 
 @dataclass(frozen=True, slots=True)
@@ -76,16 +76,32 @@ def _compare_field(previous: Field, current: Field, path: str, changes: list[Sch
             SchemaChange(path, "choices_added", True, "allowed values are now restricted")
         )
     elif previous.choices is not None and current.choices is not None:
-        if any(value not in current.choices for value in previous.choices):
+        if any(
+            not any(_json_equal(value, item) for item in current.choices)
+            for value in previous.choices
+        ):
             changes.append(
                 SchemaChange(
                     path, "choices_removed", True, "one or more values are no longer allowed"
                 )
             )
-        elif any(value not in previous.choices for value in current.choices):
+        elif any(
+            not any(_json_equal(value, item) for item in previous.choices)
+            for value in current.choices
+        ):
             changes.append(
                 SchemaChange(path, "choices_added", False, "additional values are accepted")
             )
+    if previous.const is _MISSING and current.const is not _MISSING:
+        changes.append(
+            SchemaChange(path, "const_added", True, "the field is now restricted to one value")
+        )
+    elif previous.const is not _MISSING and current.const is _MISSING:
+        changes.append(
+            SchemaChange(path, "const_removed", False, "the single-value restriction was removed")
+        )
+    elif previous.const is not _MISSING and not _json_equal(previous.const, current.const):
+        changes.append(SchemaChange(path, "const_changed", True, "the only accepted value changed"))
     for attr, kind, direction in (
         ("minimum", "minimum_tightened", "lower"),
         ("maximum", "maximum_tightened", "upper"),
