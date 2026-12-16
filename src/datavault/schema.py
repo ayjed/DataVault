@@ -15,6 +15,8 @@ from types import MappingProxyType
 from typing import Any
 from uuid import UUID
 
+from .validators import Validator
+
 _MISSING = object()
 _SIZE_CONSTRAINTS = {
     "min_length",
@@ -104,6 +106,7 @@ class Field:
     pattern: str | Pattern[str] | None = None
     format: str | None = None
     assert_format: bool = True
+    validators: tuple[Validator, ...] = ()
     schema: Schema | None = None
     items: Field | None = None
     prefix_items: tuple[Field, ...] | None = None
@@ -157,6 +160,11 @@ class Field:
             object.__setattr__(self, "pattern", re.compile(self.pattern))
         if self.format not in (None, "date", "date-time", "time", "decimal", "base64", "uuid"):
             raise ValueError(f"unsupported format: {self.format!r}")
+        if any(not isinstance(validator, Validator) for validator in self.validators):
+            raise TypeError("validators must contain Validator instances")
+        names = [validator.name for validator in self.validators]
+        if len(names) != len(set(names)):
+            raise ValueError("field validator names must be unique")
         if self.schema is not None and self.python_type not in (None, dict):
             raise ValueError("schema can only be used with an object field")
         if self.items is not None and self.python_type not in (None, list, tuple):
@@ -384,6 +392,11 @@ class Schema:
             and not _matches_format(spec.format, value)
         ):
             issues.append(ValidationIssue(pointer, "format", f"value is not a valid {spec.format}"))
+        for validator in spec.validators:
+            if not validator.check(value):
+                issues.append(
+                    ValidationIssue(pointer, f"validator_{validator.name}", validator.message)
+                )
 
     def _validate_field_composition(
         self, spec: Field, value: Any, path: tuple[str | int, ...], issues: list[ValidationIssue]

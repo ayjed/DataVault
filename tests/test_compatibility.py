@@ -1,4 +1,4 @@
-from datavault import Field, Schema, compare_schemas
+from datavault import Field, Schema, ValidatorRegistry, compare_schemas
 
 
 def test_schema_comparison_finds_breaking_and_safe_changes() -> None:
@@ -116,4 +116,14 @@ def test_schema_comparison_treats_new_asserted_format_as_breaking() -> None:
     )
     assert [(change.kind, change.breaking) for change in changes] == [
         ("format_added_or_changed", True)
+    ]
+
+
+def test_schema_comparison_reports_custom_validator_changes() -> None:
+    registry = ValidatorRegistry()
+    validator = registry.register("positive", lambda value: value > 0, "must be positive")
+    old = Schema({"count": Field(int)})
+    new = Schema({"count": Field(int, validators=(validator,))})
+    assert [(change.kind, change.breaking) for change in compare_schemas(old, new)] == [
+        ("validator_positive_added_or_changed", True)
     ]

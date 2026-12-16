@@ -145,6 +145,27 @@ def _compare_field(previous: Field, current: Field, path: str, changes: list[Sch
         changes.append(
             SchemaChange(path, "format_added_or_changed", True, "a string format is now asserted")
         )
+    old_validators = {validator.name: validator for validator in previous.validators}
+    new_validators = {validator.name: validator for validator in current.validators}
+    for name, validator in new_validators.items():
+        if name not in old_validators or old_validators[name] != validator:
+            changes.append(
+                SchemaChange(
+                    path,
+                    f"validator_{name}_added_or_changed",
+                    True,
+                    f"validator {name!r} now restricts accepted values",
+                )
+            )
+    for name in old_validators.keys() - new_validators.keys():
+        changes.append(
+            SchemaChange(
+                path,
+                f"validator_{name}_removed",
+                False,
+                f"validator {name!r} no longer restricts accepted values",
+            )
+        )
     if previous.schema is None and current.schema is not None:
         changes.append(
             SchemaChange(path, "nested_schema_added", True, "object values are now constrained")

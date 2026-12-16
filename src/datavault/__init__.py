@@ -39,6 +39,7 @@ from .query import (
 from .references import DatasetInfo, currency, datasets, language, territory
 from .schema import Field, RecordValidationError, Schema, ValidationIssue
 from .timezones import TimeZone, timezone, timezones
+from .validators import Validator, ValidatorRegistry
 
 __all__ = [
     "Field",
@@ -60,6 +61,8 @@ __all__ = [
     "SortKey",
     "TimeZone",
     "ValidationIssue",
+    "Validator",
+    "ValidatorRegistry",
     "compare_schemas",
     "currency",
     "datasets",
