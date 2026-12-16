@@ -1,0 +1,219 @@
+from __future__ import annotations
+
+import copy
+import math
+import re
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from dataclasses import field as dataclass_field
+from re import Pattern
+from typing import Any
+
+_MISSING = object()
+
+
+def _pointer(path: tuple[str | int, ...]) -> str:
+    return "".join("/" + str(part).replace("~", "~0").replace("/", "~1") for part in path)
+
+
+@dataclass(frozen=True, slots=True)
+class ValidationIssue:
+    """One validation problem, addressed by a JSON Pointer."""
+
+    path: str
+    code: str
+    message: str
+
+    def __str__(self) -> str:
+        return f"{self.path or '/'}: {self.message}"
+
+
+class RecordValidationError(ValueError):
+    """Raised when a record contains one or more schema violations."""
+
+    def __init__(self, issues: Sequence[ValidationIssue]) -> None:
+        self.issues = tuple(issues)
+        super().__init__("; ".join(map(str, self.issues)))
+
+
+@dataclass(frozen=True, slots=True)
+class Field:
+    """A field definition. Use ``Field(int, minimum=0)`` for constraints."""
+
+    python_type: type[Any] | tuple[type[Any], ...] | None = None
+    required: bool = True
+    nullable: bool = False
+    default: Any = dataclass_field(default=_MISSING, repr=False, compare=False)
+    choices: tuple[Any, ...] | None = None
+    minimum: int | float | None = None
+    maximum: int | float | None = None
+    min_length: int | None = None
+    max_length: int | None = None
+    pattern: str | Pattern[str] | None = None
+    schema: Schema | None = None
+    items: Field | None = None
+
+    def __post_init__(self) -> None:
+        if self.default is not _MISSING and self.required:
+            object.__setattr__(self, "required", False)
+        for name in ("minimum", "maximum", "min_length", "max_length"):
+            value = getattr(self, name)
+            if value is not None and value < 0 and name in ("min_length", "max_length"):
+                raise ValueError(f"{name} must be non-negative")
+        if self.minimum is not None and self.maximum is not None and self.minimum > self.maximum:
+            raise ValueError("minimum cannot exceed maximum")
+        if (
+            self.min_length is not None
+            and self.max_length is not None
+            and self.min_length > self.max_length
+        ):
+            raise ValueError("min_length cannot exceed max_length")
+        if self.pattern is not None and isinstance(self.pattern, str):
+            object.__setattr__(self, "pattern", re.compile(self.pattern))
+        if self.schema is not None and self.python_type not in (None, dict):
+            raise ValueError("schema can only be used with an object field")
+        if self.items is not None and self.python_type not in (None, list, tuple):
+            raise ValueError("items can only be used with an array field")
+
+
+@dataclass(frozen=True, slots=True)
+class Schema:
+    """Validate mapping records, nested objects, and arrays of typed values."""
+
+    fields: Mapping[str, Field]
+    name: str = "Record"
+    additional_properties: bool = False
+
+    def __post_init__(self) -> None:
+        copied = dict(self.fields)
+        if any(not isinstance(key, str) or not key for key in copied):
+            raise ValueError("field names must be non-empty strings")
+        if any(not isinstance(value, Field) for value in copied.values()):
+            raise TypeError("schema values must be Field instances")
+        object.__setattr__(self, "fields", copied)
+
+    def validate(self, record: Any) -> tuple[ValidationIssue, ...]:
+        """Return every validation issue without changing the input."""
+        issues: list[ValidationIssue] = []
+        self._validate_object(record, (), issues)
+        return tuple(issues)
+
+    def load(self, record: Any) -> dict[str, Any]:
+        """Validate and return a new mapping with defaults materialized."""
+        issues = self.validate(record)
+        if issues:
+            raise RecordValidationError(issues)
+        result = dict(record)
+        for key, spec in self.fields.items():
+            if key not in result and spec.default is not _MISSING:
+                result[key] = copy.deepcopy(spec.default)
+            elif key in result and spec.schema is not None and result[key] is not None:
+                result[key] = _materialize(spec, result[key])
+            elif key in result and spec.items is not None and result[key] is not None:
+                result[key] = [_materialize(spec.items, item) for item in result[key]]
+        return result
+
+    def _validate_object(
+        self, value: Any, path: tuple[str | int, ...], issues: list[ValidationIssue]
+    ) -> None:
+        if not isinstance(value, Mapping):
+            issues.append(ValidationIssue(_pointer(path), "type", "expected an object"))
+            return
+        for key, spec in self.fields.items():
+            current = path + (key,)
+            if key not in value:
+                if spec.required:
+                    issues.append(
+                        ValidationIssue(_pointer(current), "required", "field is required")
+                    )
+                continue
+            self._validate_field(spec, value[key], current, issues)
+        if not self.additional_properties:
+            for key in value:
+                if key not in self.fields:
+                    issues.append(
+                        ValidationIssue(
+                            _pointer(path + (str(key),)),
+                            "additional_property",
+                            "field is not allowed",
+                        )
+                    )
+
+    def _validate_field(
+        self, spec: Field, value: Any, path: tuple[str | int, ...], issues: list[ValidationIssue]
+    ) -> None:
+        pointer = _pointer(path)
+        if value is None:
+            if not spec.nullable:
+                issues.append(ValidationIssue(pointer, "null", "null is not allowed"))
+            return
+        expected = spec.python_type
+        if expected is not None:
+            types = expected if isinstance(expected, tuple) else (expected,)
+            valid = isinstance(value, types)
+            if int in types and isinstance(value, bool):
+                valid = False
+            if float in types and isinstance(value, int) and not isinstance(value, bool):
+                valid = True
+            if not valid:
+                labels = ", ".join(t.__name__ for t in types)
+                issues.append(ValidationIssue(pointer, "type", f"expected {labels}"))
+                return
+        if spec.schema is not None:
+            spec.schema._validate_object(value, path, issues)
+        if spec.items is not None:
+            if not isinstance(value, (list, tuple)):
+                issues.append(ValidationIssue(pointer, "type", "expected an array"))
+            else:
+                for index, item in enumerate(value):
+                    self._validate_field(spec.items, item, path + (index,), issues)
+        if spec.choices is not None and value not in spec.choices:
+            issues.append(
+                ValidationIssue(pointer, "choices", f"value must be one of {spec.choices!r}")
+            )
+        if spec.minimum is not None or spec.maximum is not None:
+            if isinstance(value, (int, float)) and not isinstance(value, bool):
+                if isinstance(value, float) and not math.isfinite(value):
+                    issues.append(ValidationIssue(pointer, "finite", "number must be finite"))
+                else:
+                    if spec.minimum is not None and value < spec.minimum:
+                        issues.append(
+                            ValidationIssue(
+                                pointer, "minimum", f"value must be at least {spec.minimum}"
+                            )
+                        )
+                    if spec.maximum is not None and value > spec.maximum:
+                        issues.append(
+                            ValidationIssue(
+                                pointer, "maximum", f"value must be at most {spec.maximum}"
+                            )
+                        )
+        if spec.min_length is not None or spec.max_length is not None:
+            if isinstance(value, (str, bytes, list, tuple, dict)):
+                size = len(value)
+                if spec.min_length is not None and size < spec.min_length:
+                    issues.append(
+                        ValidationIssue(
+                            pointer, "min_length", f"length must be at least {spec.min_length}"
+                        )
+                    )
+                if spec.max_length is not None and size > spec.max_length:
+                    issues.append(
+                        ValidationIssue(
+                            pointer, "max_length", f"length must be at most {spec.max_length}"
+                        )
+                    )
+        if spec.pattern is not None and isinstance(value, str):
+            pattern = re.compile(spec.pattern) if isinstance(spec.pattern, str) else spec.pattern
+            if not pattern.search(value):
+                issues.append(
+                    ValidationIssue(pointer, "pattern", "value does not match the required pattern")
+                )
+
+
+def _materialize(spec: Field, value: Any) -> Any:
+    if spec.schema is not None:
+        return spec.schema.load(value)
+    if spec.items is not None:
+        return [_materialize(spec.items, item) for item in value]
+    return copy.deepcopy(value)

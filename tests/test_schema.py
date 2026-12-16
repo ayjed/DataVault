@@ -1,0 +1,80 @@
+from __future__ import annotations
+
+import pytest
+
+from datavault import Field, RecordValidationError, Schema
+
+
+def test_load_nested_defaults_without_mutating_input() -> None:
+    Address = Schema({"city": Field(str), "country": Field(str, default="NG")})
+    User = Schema({"address": Field(dict, schema=Address), "tags": Field(list, items=Field(str))})
+    source = {"address": {"city": "Lagos"}, "tags": ["member"]}
+    loaded = User.load(source)
+    assert loaded == {"address": {"city": "Lagos", "country": "NG"}, "tags": ["member"]}
+    assert source == {"address": {"city": "Lagos"}, "tags": ["member"]}
+
+
+def test_defaults_are_deep_copied() -> None:
+    schema = Schema({"labels": Field(list, default=[])})
+    first = schema.load({})
+    first["labels"].append("changed")
+    assert schema.load({}) == {"labels": []}
+
+
+def test_aggregates_nested_array_and_escaped_pointer_issues() -> None:
+    schema = Schema({"a/b": Field(list, items=Field(int, minimum=1))})
+    issues = schema.validate({"a/b": [0, "wrong"]})
+    assert [(issue.path, issue.code) for issue in issues] == [
+        ("/a~1b/0", "minimum"),
+        ("/a~1b/1", "type"),
+    ]
+
+
+def test_required_nullable_unknown_and_type_rules() -> None:
+    schema = Schema(
+        {"id": Field(int), "memo": Field(str, nullable=True)}, additional_properties=False
+    )
+    issues = schema.validate({"id": True, "memo": None, "extra": 1})
+    assert {(issue.path, issue.code) for issue in issues} == {
+        ("/id", "type"),
+        ("/extra", "additional_property"),
+    }
+    assert schema.validate({"id": 4, "memo": None}) == ()
+
+
+def test_load_raises_with_all_issues() -> None:
+    schema = Schema({"name": Field(str, min_length=2), "count": Field(int, minimum=0)})
+    with pytest.raises(RecordValidationError) as caught:
+        schema.load({"name": "", "count": -1})
+    assert [issue.code for issue in caught.value.issues] == ["min_length", "minimum"]
+
+
+def test_numeric_choices_lengths_and_patterns() -> None:
+    schema = Schema(
+        {
+            "score": Field(float, minimum=0, maximum=10),
+            "state": Field(str, choices=("new", "done")),
+            "token": Field(str, pattern=r"^[A-Z]+$", min_length=2, max_length=4),
+        }
+    )
+    assert schema.validate({"score": 2, "state": "new", "token": "OK"}) == ()
+    codes = {
+        issue.code
+        for issue in schema.validate({"score": float("nan"), "state": "bad", "token": "1"})
+    }
+    assert codes == {"finite", "choices", "min_length", "pattern"}
+
+
+def test_non_object_root_and_additional_properties_mode() -> None:
+    schema = Schema({"value": Field(int)}, additional_properties=True)
+    assert schema.validate([])[0].code == "type"
+    assert schema.validate({"value": 1, "extra": 2}) == ()
+
+
+def test_invalid_schema_declarations_fail_early() -> None:
+    with pytest.raises(ValueError):
+        Field(int, minimum=5, maximum=1)
+    with pytest.raises(ValueError):
+        Field(str, min_length=5, max_length=1)
+    with pytest.raises(TypeError):
+        Schema({"x": int})  # type: ignore[dict-item]
