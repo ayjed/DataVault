@@ -283,6 +283,8 @@ def to_json_schema(schema: Schema, *, title: str | None = None) -> dict[str, Any
 
 
 def _write_field(spec: Field) -> dict[str, Any]:
+    if spec.validators:
+        raise ValueError("custom validators cannot be represented in JSON Schema")
     result: dict[str, Any] = {}
     type_name = next((name for name, kind in TYPE_MAP.items() if spec.python_type is kind), None)
     if type_name is not None:
