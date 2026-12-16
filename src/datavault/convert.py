@@ -3,13 +3,24 @@
 from __future__ import annotations
 
 import base64
+import binascii
 import math
-from collections.abc import Mapping
-from dataclasses import fields, is_dataclass
+import types
+from collections.abc import Mapping, Sequence
+from dataclasses import MISSING, fields, is_dataclass
 from datetime import date, datetime, time
 from decimal import Decimal
 from enum import Enum
-from typing import Any
+from typing import (
+    Annotated,
+    Any,
+    Literal,
+    Union,
+    get_args,
+    get_origin,
+    get_type_hints,
+    is_typeddict,
+)
 from uuid import UUID
 
 from .paths import escape_token
@@ -86,3 +97,179 @@ def to_jsonable(value: Any, *, bytes_encoding: str | None = None) -> Any:
         raise ConversionError(item, path, "no registered conversion exists")
 
     return convert(value, "")
+
+
+def from_jsonable(value: Any, target_type: Any, *, bytes_encoding: str | None = None) -> Any:
+    """Construct a typed Python value from JSON data without loose coercion.
+
+    Supports dataclasses, TypedDicts, typed lists/tuples/mappings, unions,
+    enums, UUIDs, ISO date/time values, and finite ``Decimal`` strings.
+    Primitive conversions are strict (for example, booleans are not integers).
+    Bytes require the explicit ``'base64'`` mode. Unknown record keys and
+    incompatible values raise :class:`ConversionError` with their JSON Pointer.
+    """
+    if bytes_encoding not in {None, "base64"}:
+        raise ValueError("bytes_encoding must be None or 'base64'")
+
+    def fail(item: Any, path: str, reason: str) -> ConversionError:
+        return ConversionError(item, path, reason)
+
+    def convert(item: Any, expected: Any, path: str) -> Any:
+        if expected is Any or expected is object:
+            return item
+        origin, args = get_origin(expected), get_args(expected)
+        if origin is Literal:
+            if any(type(item) is type(option) and item == option for option in args):
+                return item
+            raise fail(item, path, f"value is not one of {args!r}")
+        if origin is Annotated:
+            return convert(item, args[0], path)
+        if origin in (Union, types.UnionType):
+            errors: list[ConversionError] = []
+            for choice in args:
+                try:
+                    return convert(item, choice, path)
+                except ConversionError as exc:
+                    errors.append(exc)
+            raise fail(item, path, "value does not match any declared union type") from errors[-1]
+        if item is None:
+            if expected is type(None):
+                return None
+            raise fail(item, path, f"null is not valid for {expected}")
+        if expected is type(None):
+            raise fail(item, path, "expected null")
+        if expected is bool:
+            if type(item) is bool:
+                return item
+            raise fail(item, path, "expected a boolean")
+        if expected is int:
+            if type(item) is int:
+                return item
+            raise fail(item, path, "expected an integer")
+        if expected is float:
+            if type(item) in (int, float) and math.isfinite(item):
+                return float(item)
+            raise fail(item, path, "expected a finite number")
+        if expected is str:
+            if isinstance(item, str):
+                return item
+            raise fail(item, path, "expected a string")
+        if expected is Decimal:
+            if isinstance(item, (str, int)) and type(item) is not bool:
+                try:
+                    number = Decimal(item)
+                except Exception as exc:
+                    raise fail(item, path, "invalid decimal value") from exc
+                if number.is_finite():
+                    return number
+            raise fail(item, path, "expected a finite decimal string or integer")
+        if expected is datetime:
+            if isinstance(item, str):
+                try:
+                    return datetime.fromisoformat(item)
+                except ValueError as exc:
+                    raise fail(item, path, "invalid ISO datetime") from exc
+            raise fail(item, path, "expected an ISO datetime string")
+        if expected is date:
+            if isinstance(item, str):
+                try:
+                    return date.fromisoformat(item)
+                except ValueError as exc:
+                    raise fail(item, path, "invalid ISO date") from exc
+            raise fail(item, path, "expected an ISO date string")
+        if expected is time:
+            if isinstance(item, str):
+                try:
+                    return time.fromisoformat(item)
+                except ValueError as exc:
+                    raise fail(item, path, "invalid ISO time") from exc
+            raise fail(item, path, "expected an ISO time string")
+        if expected is UUID:
+            if isinstance(item, str):
+                try:
+                    return UUID(item)
+                except ValueError as exc:
+                    raise fail(item, path, "invalid UUID") from exc
+            raise fail(item, path, "expected a UUID string")
+        if expected is bytes:
+            if isinstance(item, str) and bytes_encoding == "base64":
+                try:
+                    return base64.b64decode(item, validate=True)
+                except (ValueError, binascii.Error) as exc:
+                    raise fail(item, path, "invalid base64 bytes") from exc
+            raise fail(item, path, "expected bytes with bytes_encoding='base64'")
+        if isinstance(expected, type) and issubclass(expected, Enum):
+            try:
+                return expected(item)
+            except ValueError as exc:
+                raise fail(item, path, f"unknown {expected.__name__} value") from exc
+        if origin in (list, Sequence) or expected is list:
+            if not isinstance(item, list):
+                raise fail(item, path, "expected an array")
+            item_type = args[0] if args else Any
+            return [
+                convert(value, item_type, f"{path}/{index}") for index, value in enumerate(item)
+            ]
+        if origin is tuple or expected is tuple:
+            if not isinstance(item, list):
+                raise fail(item, path, "expected an array for a tuple")
+            if len(args) == 2 and args[1] is Ellipsis:
+                return tuple(
+                    convert(value, args[0], f"{path}/{index}") for index, value in enumerate(item)
+                )
+            if args and len(item) != len(args):
+                raise fail(item, path, "tuple length does not match its type")
+            return tuple(
+                convert(value, args[index] if args else Any, f"{path}/{index}")
+                for index, value in enumerate(item)
+            )
+        if origin in (dict, Mapping) or expected in (dict, Mapping):
+            if not isinstance(item, Mapping):
+                raise fail(item, path, "expected an object")
+            key_type, value_type = args if len(args) == 2 else (str, Any)
+            converted: dict[Any, Any] = {}
+            for key, nested in item.items():
+                parsed_key = convert(key, key_type, path)
+                if parsed_key in converted:
+                    raise fail(nested, path, f"mapping key collision at {parsed_key!r}")
+                converted[parsed_key] = convert(
+                    nested, value_type, f"{path}/{escape_token(str(key))}"
+                )
+            return converted
+        if isinstance(expected, type) and (is_dataclass(expected) or is_typeddict(expected)):
+            if not isinstance(item, Mapping):
+                raise fail(item, path, "expected an object")
+            hints = get_type_hints(expected, include_extras=True)
+            known = set(hints)
+            extra = set(item).difference(known)
+            if extra:
+                raise fail(item, path, f"unknown field(s): {sorted(map(str, extra))!r}")
+            if is_typeddict(expected):
+                required = {
+                    key
+                    for key, hint in hints.items()
+                    if getattr(get_origin(hint), "__name__", "") != "NotRequired"
+                }
+                missing = required.difference(item)
+                if missing:
+                    raise fail(item, path, f"missing required field(s): {sorted(missing)!r}")
+                typed_dict_result: dict[str, Any] = {}
+                for key, nested in item.items():
+                    hint = hints[key]
+                    hint_origin = get_origin(hint)
+                    if getattr(hint_origin, "__name__", "") in {"Required", "NotRequired"}:
+                        hint = get_args(hint)[0]
+                    typed_dict_result[key] = convert(nested, hint, f"{path}/{escape_token(key)}")
+                return typed_dict_result
+            init_fields = {field.name: field for field in fields(expected) if field.init}
+            result: dict[str, Any] = {}
+            for key, field in init_fields.items():
+                if key not in item:
+                    if field.default is MISSING and field.default_factory is MISSING:
+                        raise fail(item, path, f"missing required field {key!r}")
+                    continue
+                result[key] = convert(item[key], hints[key], f"{path}/{escape_token(key)}")
+            return expected(**result)
+        raise fail(item, path, f"no conversion is registered for target {expected!r}")
+
+    return convert(value, target_type, "")

@@ -8,6 +8,7 @@
 - Add opt-in Unicode normalization and collision-safe recursive mapping key normalization.
 - Add streaming NDJSON/CSV readers and JSON/NDJSON/CSV writers with schema checks and atomic path exports.
 - Convert dataclasses, enums, UUIDs, date/time, finite decimals, and explicitly encoded bytes to interoperable JSON values.
+- Reconstruct typed Python records from JSON-compatible values with strict conversion and JSON Pointer errors.
 - Add an opt-in streaming OurAirports CSV importer with file provenance, integrity and coordinate validation.
 
 ## 0.1.0
