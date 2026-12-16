@@ -2,5746 +2,5684 @@
   "datasets": {
     "currencies": [
       {
-        "aliases": [],
         "code": "AED",
+        "display_aliases": [],
         "name": "United Arab Emirates Dirham"
       },
       {
-        "aliases": [],
         "code": "AFN",
+        "display_aliases": [],
         "name": "Afghan Afghani"
       },
       {
-        "aliases": [],
         "code": "ALL",
+        "display_aliases": [],
         "name": "Albanian Lek"
       },
       {
-        "aliases": [],
         "code": "AMD",
+        "display_aliases": [],
         "name": "Armenian Dram"
       },
       {
-        "aliases": [],
         "code": "AOA",
+        "display_aliases": [],
         "name": "Angolan Kwanza"
       },
       {
-        "aliases": [],
         "code": "ARS",
+        "display_aliases": [],
         "name": "Argentine Peso"
       },
       {
-        "aliases": [],
         "code": "AUD",
+        "display_aliases": [],
         "name": "Australian Dollar"
       },
       {
-        "aliases": [],
         "code": "AWG",
+        "display_aliases": [],
         "name": "Aruban Florin"
       },
       {
-        "aliases": [],
         "code": "AZN",
+        "display_aliases": [],
         "name": "Azerbaijani Manat"
       },
       {
-        "aliases": [],
         "code": "BAM",
+        "display_aliases": [],
         "name": "Bosnia-Herzegovina Convertible Mark"
       },
       {
-        "aliases": [],
         "code": "BBD",
+        "display_aliases": [],
         "name": "Barbadian Dollar"
       },
       {
-        "aliases": [],
         "code": "BDT",
+        "display_aliases": [],
         "name": "Bangladeshi Taka"
       },
       {
-        "aliases": [],
         "code": "BHD",
+        "display_aliases": [],
         "name": "Bahraini Dinar"
       },
       {
-        "aliases": [],
         "code": "BIF",
+        "display_aliases": [],
         "name": "Burundian Franc"
       },
       {
-        "aliases": [],
         "code": "BMD",
+        "display_aliases": [],
         "name": "Bermudan Dollar"
       },
       {
-        "aliases": [],
         "code": "BND",
+        "display_aliases": [],
         "name": "Brunei Dollar"
       },
       {
-        "aliases": [],
         "code": "BOB",
+        "display_aliases": [],
         "name": "Bolivian Boliviano"
       },
       {
-        "aliases": [],
         "code": "BRL",
+        "display_aliases": [],
         "name": "Brazilian Real"
       },
       {
-        "aliases": [],
         "code": "BSD",
+        "display_aliases": [],
         "name": "Bahamian Dollar"
       },
       {
-        "aliases": [],
         "code": "BTN",
+        "display_aliases": [],
         "name": "Bhutanese Ngultrum"
       },
       {
-        "aliases": [],
         "code": "BWP",
+        "display_aliases": [],
         "name": "Botswanan Pula"
       },
       {
-        "aliases": [],
         "code": "BYN",
+        "display_aliases": [],
         "name": "Belarusian Ruble"
       },
       {
-        "aliases": [],
         "code": "BZD",
+        "display_aliases": [],
         "name": "Belize Dollar"
       },
       {
-        "aliases": [],
         "code": "CAD",
+        "display_aliases": [],
         "name": "Canadian Dollar"
       },
       {
-        "aliases": [],
         "code": "CDF",
+        "display_aliases": [],
         "name": "Congolese Franc"
       },
       {
-        "aliases": [],
         "code": "CHF",
+        "display_aliases": [],
         "name": "Swiss Franc"
       },
       {
-        "aliases": [],
         "code": "CLP",
+        "display_aliases": [],
         "name": "Chilean Peso"
       },
       {
-        "aliases": [],
         "code": "CNY",
+        "display_aliases": [],
         "name": "Chinese Yuan"
       },
       {
-        "aliases": [],
         "code": "COP",
+        "display_aliases": [],
         "name": "Colombian Peso"
       },
       {
-        "aliases": [],
         "code": "CRC",
+        "display_aliases": [],
         "name": "Costa Rican Colón"
       },
       {
-        "aliases": [],
         "code": "CUP",
+        "display_aliases": [],
         "name": "Cuban Peso"
       },
       {
-        "aliases": [],
         "code": "CVE",
+        "display_aliases": [],
         "name": "Cape Verdean Escudo"
       },
       {
-        "aliases": [],
         "code": "CZK",
+        "display_aliases": [],
         "name": "Czech Koruna"
       },
       {
-        "aliases": [],
         "code": "DJF",
+        "display_aliases": [],
         "name": "Djiboutian Franc"
       },
       {
-        "aliases": [],
         "code": "DKK",
+        "display_aliases": [],
         "name": "Danish Krone"
       },
       {
-        "aliases": [],
         "code": "DOP",
+        "display_aliases": [],
         "name": "Dominican Peso"
       },
       {
-        "aliases": [],
         "code": "DZD",
+        "display_aliases": [],
         "name": "Algerian Dinar"
       },
       {
-        "aliases": [],
         "code": "EGP",
+        "display_aliases": [],
         "name": "Egyptian Pound"
       },
       {
-        "aliases": [],
         "code": "ERN",
+        "display_aliases": [],
         "name": "Eritrean Nakfa"
       },
       {
-        "aliases": [],
         "code": "ETB",
+        "display_aliases": [],
         "name": "Ethiopian Birr"
       },
       {
-        "aliases": [],
         "code": "EUR",
+        "display_aliases": [],
         "name": "Euro"
       },
       {
-        "aliases": [],
         "code": "FJD",
+        "display_aliases": [],
         "name": "Fijian Dollar"
       },
       {
-        "aliases": [],
         "code": "FKP",
+        "display_aliases": [],
         "name": "Falkland Islands Pound"
       },
       {
-        "aliases": [],
         "code": "GBP",
+        "display_aliases": [],
         "name": "British Pound"
       },
       {
-        "aliases": [],
         "code": "GEL",
+        "display_aliases": [],
         "name": "Georgian Lari"
       },
       {
-        "aliases": [],
         "code": "GHS",
+        "display_aliases": [],
         "name": "Ghanaian Cedi"
       },
       {
-        "aliases": [],
         "code": "GIP",
+        "display_aliases": [],
         "name": "Gibraltar Pound"
       },
       {
-        "aliases": [],
         "code": "GMD",
+        "display_aliases": [],
         "name": "Gambian Dalasi"
       },
       {
-        "aliases": [],
         "code": "GNF",
+        "display_aliases": [],
         "name": "Guinean Franc"
       },
       {
-        "aliases": [],
         "code": "GTQ",
+        "display_aliases": [],
         "name": "Guatemalan Quetzal"
       },
       {
-        "aliases": [],
         "code": "GYD",
+        "display_aliases": [],
         "name": "Guyanaese Dollar"
       },
       {
-        "aliases": [],
         "code": "HKD",
+        "display_aliases": [],
         "name": "Hong Kong Dollar"
       },
       {
-        "aliases": [],
         "code": "HNL",
+        "display_aliases": [],
         "name": "Honduran Lempira"
       },
       {
-        "aliases": [],
         "code": "HTG",
+        "display_aliases": [],
         "name": "Haitian Gourde"
       },
       {
-        "aliases": [],
         "code": "HUF",
+        "display_aliases": [],
         "name": "Hungarian Forint"
       },
       {
-        "aliases": [],
         "code": "IDR",
+        "display_aliases": [],
         "name": "Indonesian Rupiah"
       },
       {
-        "aliases": [],
         "code": "ILS",
+        "display_aliases": [],
         "name": "Israeli New Shekel"
       },
       {
-        "aliases": [],
         "code": "INR",
+        "display_aliases": [],
         "name": "Indian Rupee"
       },
       {
-        "aliases": [],
         "code": "IQD",
+        "display_aliases": [],
         "name": "Iraqi Dinar"
       },
       {
-        "aliases": [],
         "code": "IRR",
+        "display_aliases": [],
         "name": "Iranian Rial"
       },
       {
-        "aliases": [],
         "code": "ISK",
+        "display_aliases": [],
         "name": "Icelandic Króna"
       },
       {
-        "aliases": [],
         "code": "JMD",
+        "display_aliases": [],
         "name": "Jamaican Dollar"
       },
       {
-        "aliases": [],
         "code": "JOD",
+        "display_aliases": [],
         "name": "Jordanian Dinar"
       },
       {
-        "aliases": [],
         "code": "JPY",
+        "display_aliases": [],
         "name": "Japanese Yen"
       },
       {
-        "aliases": [],
         "code": "KES",
+        "display_aliases": [],
         "name": "Kenyan Shilling"
       },
       {
-        "aliases": [],
         "code": "KGS",
+        "display_aliases": [],
         "name": "Kyrgyz Som"
       },
       {
-        "aliases": [],
         "code": "KHR",
+        "display_aliases": [],
         "name": "Cambodian Riel"
       },
       {
-        "aliases": [],
         "code": "KMF",
+        "display_aliases": [],
         "name": "Comorian Franc"
       },
       {
-        "aliases": [],
         "code": "KPW",
+        "display_aliases": [],
         "name": "North Korean Won"
       },
       {
-        "aliases": [],
         "code": "KRW",
+        "display_aliases": [],
         "name": "South Korean Won"
       },
       {
-        "aliases": [],
         "code": "KWD",
+        "display_aliases": [],
         "name": "Kuwaiti Dinar"
       },
       {
-        "aliases": [],
         "code": "KYD",
+        "display_aliases": [],
         "name": "Cayman Islands Dollar"
       },
       {
-        "aliases": [],
         "code": "KZT",
+        "display_aliases": [],
         "name": "Kazakhstani Tenge"
       },
       {
-        "aliases": [],
         "code": "LAK",
+        "display_aliases": [],
         "name": "Laotian Kip"
       },
       {
-        "aliases": [],
         "code": "LBP",
+        "display_aliases": [],
         "name": "Lebanese Pound"
       },
       {
-        "aliases": [],
         "code": "LKR",
+        "display_aliases": [],
         "name": "Sri Lankan Rupee"
       },
       {
-        "aliases": [],
         "code": "LRD",
+        "display_aliases": [],
         "name": "Liberian Dollar"
       },
       {
-        "aliases": [],
         "code": "LSL",
+        "display_aliases": [],
         "name": "Lesotho Loti"
       },
       {
-        "aliases": [],
         "code": "LYD",
+        "display_aliases": [],
         "name": "Libyan Dinar"
       },
       {
-        "aliases": [],
         "code": "MAD",
+        "display_aliases": [],
         "name": "Moroccan Dirham"
       },
       {
-        "aliases": [],
         "code": "MDL",
+        "display_aliases": [],
         "name": "Moldovan Leu"
       },
       {
-        "aliases": [],
         "code": "MGA",
+        "display_aliases": [],
         "name": "Malagasy Ariary"
       },
       {
-        "aliases": [],
         "code": "MKD",
+        "display_aliases": [],
         "name": "Macedonian Denar"
       },
       {
-        "aliases": [],
         "code": "MMK",
+        "display_aliases": [],
         "name": "Myanmar Kyat"
       },
       {
-        "aliases": [],
         "code": "MNT",
+        "display_aliases": [],
         "name": "Mongolian Tugrik"
       },
       {
-        "aliases": [],
         "code": "MOP",
+        "display_aliases": [],
         "name": "Macanese Pataca"
       },
       {
-        "aliases": [],
         "code": "MRU",
+        "display_aliases": [],
         "name": "Mauritanian Ouguiya"
       },
       {
-        "aliases": [],
         "code": "MUR",
+        "display_aliases": [],
         "name": "Mauritian Rupee"
       },
       {
-        "aliases": [],
         "code": "MVR",
+        "display_aliases": [],
         "name": "Maldivian Rufiyaa"
       },
       {
-        "aliases": [],
         "code": "MWK",
+        "display_aliases": [],
         "name": "Malawian Kwacha"
       },
       {
-        "aliases": [],
         "code": "MXN",
+        "display_aliases": [],
         "name": "Mexican Peso"
       },
       {
-        "aliases": [],
         "code": "MYR",
+        "display_aliases": [],
         "name": "Malaysian Ringgit"
       },
       {
-        "aliases": [],
         "code": "MZN",
+        "display_aliases": [],
         "name": "Mozambican Metical"
       },
       {
-        "aliases": [],
         "code": "NAD",
+        "display_aliases": [],
         "name": "Namibian Dollar"
       },
       {
-        "aliases": [],
         "code": "NGN",
+        "display_aliases": [],
         "name": "Nigerian Naira"
       },
       {
-        "aliases": [],
         "code": "NIO",
+        "display_aliases": [],
         "name": "Nicaraguan Córdoba"
       },
       {
-        "aliases": [],
         "code": "NOK",
+        "display_aliases": [],
         "name": "Norwegian Krone"
       },
       {
-        "aliases": [],
         "code": "NPR",
+        "display_aliases": [],
         "name": "Nepalese Rupee"
       },
       {
-        "aliases": [],
         "code": "NZD",
+        "display_aliases": [],
         "name": "New Zealand Dollar"
       },
       {
-        "aliases": [],
         "code": "OMR",
+        "display_aliases": [],
         "name": "Omani Rial"
       },
       {
-        "aliases": [],
         "code": "PAB",
+        "display_aliases": [],
         "name": "Panamanian Balboa"
       },
       {
-        "aliases": [],
         "code": "PEN",
+        "display_aliases": [],
         "name": "Peruvian Sol"
       },
       {
-        "aliases": [],
         "code": "PGK",
+        "display_aliases": [],
         "name": "Papua New Guinean Kina"
       },
       {
-        "aliases": [],
         "code": "PHP",
+        "display_aliases": [],
         "name": "Philippine Peso"
       },
       {
-        "aliases": [],
         "code": "PKR",
+        "display_aliases": [],
         "name": "Pakistani Rupee"
       },
       {
-        "aliases": [],
         "code": "PLN",
+        "display_aliases": [],
         "name": "Polish Zloty"
       },
       {
-        "aliases": [],
         "code": "PYG",
+        "display_aliases": [],
         "name": "Paraguayan Guarani"
       },
       {
-        "aliases": [],
         "code": "QAR",
+        "display_aliases": [],
         "name": "Qatari Riyal"
       },
       {
-        "aliases": [],
         "code": "RON",
+        "display_aliases": [],
         "name": "Romanian Leu"
       },
       {
-        "aliases": [],
         "code": "RSD",
+        "display_aliases": [],
         "name": "Serbian Dinar"
       },
       {
-        "aliases": [],
         "code": "RUB",
+        "display_aliases": [],
         "name": "Russian Ruble"
       },
       {
-        "aliases": [],
         "code": "RWF",
+        "display_aliases": [],
         "name": "Rwandan Franc"
       },
       {
-        "aliases": [],
         "code": "SAR",
+        "display_aliases": [],
         "name": "Saudi Riyal"
       },
       {
-        "aliases": [],
         "code": "SBD",
+        "display_aliases": [],
         "name": "Solomon Islands Dollar"
       },
       {
-        "aliases": [],
         "code": "SCR",
+        "display_aliases": [],
         "name": "Seychellois Rupee"
       },
       {
-        "aliases": [],
         "code": "SDG",
+        "display_aliases": [],
         "name": "Sudanese Pound"
       },
       {
-        "aliases": [],
         "code": "SEK",
+        "display_aliases": [],
         "name": "Swedish Krona"
       },
       {
-        "aliases": [],
         "code": "SGD",
+        "display_aliases": [],
         "name": "Singapore Dollar"
       },
       {
-        "aliases": [],
         "code": "SHP",
+        "display_aliases": [],
         "name": "St. Helena Pound"
       },
       {
-        "aliases": [],
         "code": "SLE",
+        "display_aliases": [],
         "name": "Sierra Leonean Leone"
       },
       {
-        "aliases": [],
         "code": "SOS",
+        "display_aliases": [],
         "name": "Somali Shilling"
       },
       {
-        "aliases": [],
         "code": "SRD",
+        "display_aliases": [],
         "name": "Surinamese Dollar"
       },
       {
-        "aliases": [],
         "code": "SSP",
+        "display_aliases": [],
         "name": "South Sudanese Pound"
       },
       {
-        "aliases": [],
         "code": "STN",
+        "display_aliases": [],
         "name": "São Tomé & Príncipe Dobra"
       },
       {
-        "aliases": [],
         "code": "SYP",
+        "display_aliases": [],
         "name": "Syrian Pound"
       },
       {
-        "aliases": [],
         "code": "SZL",
+        "display_aliases": [],
         "name": "Swazi Lilangeni"
       },
       {
-        "aliases": [],
         "code": "THB",
+        "display_aliases": [],
         "name": "Thai Baht"
       },
       {
-        "aliases": [],
         "code": "TJS",
+        "display_aliases": [],
         "name": "Tajikistani Somoni"
       },
       {
-        "aliases": [],
         "code": "TMT",
+        "display_aliases": [],
         "name": "Turkmenistani Manat"
       },
       {
-        "aliases": [],
         "code": "TND",
+        "display_aliases": [],
         "name": "Tunisian Dinar"
       },
       {
-        "aliases": [],
         "code": "TOP",
+        "display_aliases": [],
         "name": "Tongan Paʻanga"
       },
       {
-        "aliases": [],
         "code": "TRY",
+        "display_aliases": [],
         "name": "Turkish Lira"
       },
       {
-        "aliases": [],
         "code": "TTD",
+        "display_aliases": [],
         "name": "Trinidad & Tobago Dollar"
       },
       {
-        "aliases": [],
         "code": "TWD",
+        "display_aliases": [],
         "name": "New Taiwan Dollar"
       },
       {
-        "aliases": [],
         "code": "TZS",
+        "display_aliases": [],
         "name": "Tanzanian Shilling"
       },
       {
-        "aliases": [],
         "code": "UAH",
+        "display_aliases": [],
         "name": "Ukrainian Hryvnia"
       },
       {
-        "aliases": [],
         "code": "UGX",
+        "display_aliases": [],
         "name": "Ugandan Shilling"
       },
       {
-        "aliases": [],
         "code": "USD",
+        "display_aliases": [],
         "name": "US Dollar"
       },
       {
-        "aliases": [],
         "code": "UYU",
+        "display_aliases": [],
         "name": "Uruguayan Peso"
       },
       {
-        "aliases": [],
         "code": "UZS",
+        "display_aliases": [],
         "name": "Uzbekistani Som"
       },
       {
-        "aliases": [],
         "code": "VES",
+        "display_aliases": [],
         "name": "Venezuelan Bolívar"
       },
       {
-        "aliases": [],
         "code": "VND",
+        "display_aliases": [],
         "name": "Vietnamese Dong"
       },
       {
-        "aliases": [],
         "code": "VUV",
+        "display_aliases": [],
         "name": "Vanuatu Vatu"
       },
       {
-        "aliases": [],
         "code": "WST",
+        "display_aliases": [],
         "name": "Samoan Tala"
       },
       {
-        "aliases": [],
         "code": "XAF",
+        "display_aliases": [],
         "name": "Central African CFA Franc"
       },
       {
-        "aliases": [],
         "code": "XCD",
+        "display_aliases": [],
         "name": "East Caribbean Dollar"
       },
       {
-        "aliases": [],
         "code": "XCG",
+        "display_aliases": [],
         "name": "Caribbean guilder"
       },
       {
-        "aliases": [],
         "code": "XOF",
+        "display_aliases": [],
         "name": "West African CFA Franc"
       },
       {
-        "aliases": [],
         "code": "XPF",
+        "display_aliases": [],
         "name": "CFP Franc"
       },
       {
-        "aliases": [],
         "code": "YER",
+        "display_aliases": [],
         "name": "Yemeni Rial"
       },
       {
-        "aliases": [],
         "code": "ZAR",
+        "display_aliases": [],
         "name": "South African Rand"
       },
       {
-        "aliases": [],
         "code": "ZMW",
+        "display_aliases": [],
         "name": "Zambian Kwacha"
       },
       {
-        "aliases": [],
         "code": "ZWG",
+        "display_aliases": [],
         "name": "Zimbabwean Gold"
       }
     ],
     "languages": [
       {
-        "aliases": [],
         "code": "aa",
+        "display_aliases": [],
         "name": "Afar"
       },
       {
-        "aliases": [],
         "code": "ab",
+        "display_aliases": [],
         "name": "Abkhazian"
       },
       {
-        "aliases": [],
         "code": "ace",
+        "display_aliases": [],
         "name": "Acehnese"
       },
       {
-        "aliases": [],
         "code": "ach",
+        "display_aliases": [],
         "name": "Acoli"
       },
       {
-        "aliases": [],
         "code": "ada",
+        "display_aliases": [],
         "name": "Adangme"
       },
       {
-        "aliases": [],
         "code": "ady",
+        "display_aliases": [],
         "name": "Adyghe"
       },
       {
-        "aliases": [],
         "code": "ae",
+        "display_aliases": [],
         "name": "Avestan"
       },
       {
-        "aliases": [],
         "code": "aeb",
+        "display_aliases": [],
         "name": "Tunisian Arabic"
       },
       {
-        "aliases": [],
         "code": "af",
+        "display_aliases": [],
         "name": "Afrikaans"
       },
       {
-        "aliases": [],
         "code": "afh",
+        "display_aliases": [],
         "name": "Afrihili"
       },
       {
-        "aliases": [],
         "code": "agq",
+        "display_aliases": [],
         "name": "Aghem"
       },
       {
-        "aliases": [],
         "code": "ain",
+        "display_aliases": [],
         "name": "Ainu"
       },
       {
-        "aliases": [],
         "code": "ak",
+        "display_aliases": [],
         "name": "Akan"
       },
       {
-        "aliases": [],
         "code": "akk",
+        "display_aliases": [],
         "name": "Akkadian"
       },
       {
-        "aliases": [],
         "code": "akz",
+        "display_aliases": [],
         "name": "Alabama"
       },
       {
-        "aliases": [],
         "code": "ale",
+        "display_aliases": [],
         "name": "Aleut"
       },
       {
-        "aliases": [],
         "code": "aln",
+        "display_aliases": [],
         "name": "Gheg Albanian"
       },
       {
-        "aliases": [],
         "code": "alt",
+        "display_aliases": [],
         "name": "Southern Altai"
       },
       {
-        "aliases": [],
         "code": "am",
+        "display_aliases": [],
         "name": "Amharic"
       },
       {
-        "aliases": [],
         "code": "an",
+        "display_aliases": [],
         "name": "Aragonese"
       },
       {
-        "aliases": [],
         "code": "ang",
+        "display_aliases": [],
         "name": "Old English"
       },
       {
-        "aliases": [],
         "code": "ann",
+        "display_aliases": [],
         "name": "Obolo"
       },
       {
-        "aliases": [],
         "code": "anp",
+        "display_aliases": [],
         "name": "Angika"
       },
       {
-        "aliases": [],
         "code": "apw",
+        "display_aliases": [],
         "name": "Western Apache"
       },
       {
-        "aliases": [],
         "code": "ar",
+        "display_aliases": [],
         "name": "Arabic"
       },
       {
-        "aliases": [],
         "code": "ar_001",
+        "display_aliases": [],
         "name": "Modern Standard Arabic"
       },
       {
-        "aliases": [],
         "code": "arc",
+        "display_aliases": [],
         "name": "Aramaic"
       },
       {
-        "aliases": [],
         "code": "arn",
+        "display_aliases": [],
         "name": "Mapuche"
       },
       {
-        "aliases": [],
         "code": "aro",
+        "display_aliases": [],
         "name": "Araona"
       },
       {
-        "aliases": [],
         "code": "arp",
+        "display_aliases": [],
         "name": "Arapaho"
       },
       {
-        "aliases": [],
         "code": "arq",
+        "display_aliases": [],
         "name": "Algerian Arabic"
       },
       {
-        "aliases": [
-          "menu"
-        ],
         "code": "ars",
+        "display_aliases": [],
         "name": "Najdi Arabic"
       },
       {
-        "aliases": [],
         "code": "arw",
+        "display_aliases": [],
         "name": "Arawak"
       },
       {
-        "aliases": [],
         "code": "ary",
+        "display_aliases": [],
         "name": "Moroccan Arabic"
       },
       {
-        "aliases": [],
         "code": "arz",
+        "display_aliases": [],
         "name": "Egyptian Arabic"
       },
       {
-        "aliases": [],
         "code": "as",
+        "display_aliases": [],
         "name": "Assamese"
       },
       {
-        "aliases": [],
         "code": "asa",
+        "display_aliases": [],
         "name": "Asu"
       },
       {
-        "aliases": [],
         "code": "ase",
+        "display_aliases": [],
         "name": "American Sign Language"
       },
       {
-        "aliases": [],
         "code": "ast",
+        "display_aliases": [],
         "name": "Asturian"
       },
       {
-        "aliases": [],
         "code": "atj",
+        "display_aliases": [],
         "name": "Atikamekw"
       },
       {
-        "aliases": [],
         "code": "av",
+        "display_aliases": [],
         "name": "Avaric"
       },
       {
-        "aliases": [],
         "code": "avk",
+        "display_aliases": [],
         "name": "Kotava"
       },
       {
-        "aliases": [],
         "code": "awa",
+        "display_aliases": [],
         "name": "Awadhi"
       },
       {
-        "aliases": [],
         "code": "ay",
+        "display_aliases": [],
         "name": "Aymara"
       },
       {
-        "aliases": [
-          "Azeri",
-          "short"
-        ],
         "code": "az",
+        "display_aliases": [
+          "Azeri"
+        ],
         "name": "Azerbaijani"
       },
       {
-        "aliases": [],
         "code": "ba",
+        "display_aliases": [],
         "name": "Bashkir"
       },
       {
-        "aliases": [],
         "code": "bal",
+        "display_aliases": [],
         "name": "Baluchi"
       },
       {
-        "aliases": [],
         "code": "ban",
+        "display_aliases": [],
         "name": "Balinese"
       },
       {
-        "aliases": [],
         "code": "bar",
+        "display_aliases": [],
         "name": "Bavarian"
       },
       {
-        "aliases": [],
         "code": "bas",
+        "display_aliases": [],
         "name": "Basaa"
       },
       {
-        "aliases": [],
         "code": "bax",
+        "display_aliases": [],
         "name": "Bamun"
       },
       {
-        "aliases": [],
         "code": "bbc",
+        "display_aliases": [],
         "name": "Batak Toba"
       },
       {
-        "aliases": [],
         "code": "bbj",
+        "display_aliases": [],
         "name": "Ghomala"
       },
       {
-        "aliases": [],
         "code": "be",
+        "display_aliases": [],
         "name": "Belarusian"
       },
       {
-        "aliases": [],
         "code": "bej",
+        "display_aliases": [],
         "name": "Beja"
       },
       {
-        "aliases": [],
         "code": "bem",
+        "display_aliases": [],
         "name": "Bemba"
       },
       {
-        "aliases": [],
         "code": "bew",
+        "display_aliases": [],
         "name": "Betawi"
       },
       {
-        "aliases": [],
         "code": "bez",
+        "display_aliases": [],
         "name": "Bena"
       },
       {
-        "aliases": [],
         "code": "bfd",
+        "display_aliases": [],
         "name": "Bafut"
       },
       {
-        "aliases": [],
         "code": "bfq",
+        "display_aliases": [],
         "name": "Badaga"
       },
       {
-        "aliases": [],
         "code": "bg",
+        "display_aliases": [],
         "name": "Bulgarian"
       },
       {
-        "aliases": [],
         "code": "bgc",
+        "display_aliases": [],
         "name": "Haryanvi"
       },
       {
-        "aliases": [],
         "code": "bgn",
+        "display_aliases": [],
         "name": "Western Balochi"
       },
       {
-        "aliases": [],
         "code": "bho",
+        "display_aliases": [],
         "name": "Bhojpuri"
       },
       {
-        "aliases": [],
         "code": "bi",
+        "display_aliases": [],
         "name": "Bislama"
       },
       {
-        "aliases": [],
         "code": "bik",
+        "display_aliases": [],
         "name": "Bikol"
       },
       {
-        "aliases": [],
         "code": "bin",
+        "display_aliases": [],
         "name": "Bini"
       },
       {
-        "aliases": [],
         "code": "bjn",
+        "display_aliases": [],
         "name": "Banjar"
       },
       {
-        "aliases": [],
         "code": "bkm",
+        "display_aliases": [],
         "name": "Kom"
       },
       {
-        "aliases": [],
         "code": "bla",
+        "display_aliases": [],
         "name": "Siksiká"
       },
       {
-        "aliases": [],
         "code": "blo",
+        "display_aliases": [],
         "name": "Anii"
       },
       {
-        "aliases": [],
         "code": "blt",
+        "display_aliases": [],
         "name": "Tai Dam"
       },
       {
-        "aliases": [],
         "code": "bm",
+        "display_aliases": [],
         "name": "Bambara"
       },
       {
-        "aliases": [],
         "code": "bn",
+        "display_aliases": [],
         "name": "Bangla"
       },
       {
-        "aliases": [],
         "code": "bo",
+        "display_aliases": [],
         "name": "Tibetan"
       },
       {
-        "aliases": [],
         "code": "bpy",
+        "display_aliases": [],
         "name": "Bishnupriya"
       },
       {
-        "aliases": [
-          "Luri Bakhtiari",
-          "variant"
-        ],
         "code": "bqi",
+        "display_aliases": [
+          "Luri Bakhtiari"
+        ],
         "name": "Bakhtiari"
       },
       {
-        "aliases": [],
         "code": "br",
+        "display_aliases": [],
         "name": "Breton"
       },
       {
-        "aliases": [],
         "code": "bra",
+        "display_aliases": [],
         "name": "Braj"
       },
       {
-        "aliases": [],
         "code": "brh",
+        "display_aliases": [],
         "name": "Brahui"
       },
       {
-        "aliases": [],
         "code": "brx",
+        "display_aliases": [],
         "name": "Bodo"
       },
       {
-        "aliases": [],
         "code": "bs",
+        "display_aliases": [],
         "name": "Bosnian"
       },
       {
-        "aliases": [],
         "code": "bss",
+        "display_aliases": [],
         "name": "Akoose"
       },
       {
-        "aliases": [],
         "code": "bua",
+        "display_aliases": [],
         "name": "Buriat"
       },
       {
-        "aliases": [],
         "code": "bug",
+        "display_aliases": [],
         "name": "Buginese"
       },
       {
-        "aliases": [],
         "code": "bum",
+        "display_aliases": [],
         "name": "Bulu"
       },
       {
-        "aliases": [],
         "code": "byn",
+        "display_aliases": [],
         "name": "Blin"
       },
       {
-        "aliases": [],
         "code": "byv",
+        "display_aliases": [],
         "name": "Medumba"
       },
       {
-        "aliases": [],
         "code": "ca",
+        "display_aliases": [],
         "name": "Catalan"
       },
       {
-        "aliases": [],
         "code": "cad",
+        "display_aliases": [],
         "name": "Caddo"
       },
       {
-        "aliases": [],
         "code": "car",
+        "display_aliases": [],
         "name": "Carib"
       },
       {
-        "aliases": [],
         "code": "cay",
+        "display_aliases": [],
         "name": "Cayuga"
       },
       {
-        "aliases": [],
         "code": "cch",
+        "display_aliases": [],
         "name": "Atsam"
       },
       {
-        "aliases": [],
         "code": "ccp",
+        "display_aliases": [],
         "name": "Chakma"
       },
       {
-        "aliases": [],
         "code": "ce",
+        "display_aliases": [],
         "name": "Chechen"
       },
       {
-        "aliases": [],
         "code": "ceb",
+        "display_aliases": [],
         "name": "Cebuano"
       },
       {
-        "aliases": [],
         "code": "cgg",
+        "display_aliases": [],
         "name": "Chiga"
       },
       {
-        "aliases": [],
         "code": "ch",
+        "display_aliases": [],
         "name": "Chamorro"
       },
       {
-        "aliases": [],
         "code": "chb",
+        "display_aliases": [],
         "name": "Chibcha"
       },
       {
-        "aliases": [],
         "code": "chg",
+        "display_aliases": [],
         "name": "Chagatai"
       },
       {
-        "aliases": [],
         "code": "chk",
+        "display_aliases": [],
         "name": "Chuukese"
       },
       {
-        "aliases": [],
         "code": "chm",
+        "display_aliases": [],
         "name": "Mari"
       },
       {
-        "aliases": [],
         "code": "chn",
+        "display_aliases": [],
         "name": "Chinook Jargon"
       },
       {
-        "aliases": [],
         "code": "cho",
+        "display_aliases": [],
         "name": "Choctaw"
       },
       {
-        "aliases": [],
         "code": "chp",
+        "display_aliases": [],
         "name": "Chipewyan"
       },
       {
-        "aliases": [],
         "code": "chr",
+        "display_aliases": [],
         "name": "Cherokee"
       },
       {
-        "aliases": [],
         "code": "chy",
+        "display_aliases": [],
         "name": "Cheyenne"
       },
       {
-        "aliases": [],
         "code": "cic",
+        "display_aliases": [],
         "name": "Chickasaw"
       },
       {
-        "aliases": [
+        "code": "ckb",
+        "display_aliases": [
           "Central",
           "Kurdish",
-          "Kurdish, Sorani",
-          "menu",
-          "variant"
+          "Kurdish, Sorani"
         ],
-        "code": "ckb",
         "name": "Central Kurdish"
       },
       {
-        "aliases": [],
         "code": "clc",
+        "display_aliases": [],
         "name": "Chilcotin"
       },
       {
-        "aliases": [],
         "code": "co",
+        "display_aliases": [],
         "name": "Corsican"
       },
       {
-        "aliases": [],
         "code": "cop",
+        "display_aliases": [],
         "name": "Coptic"
       },
       {
-        "aliases": [],
         "code": "cps",
+        "display_aliases": [],
         "name": "Capiznon"
       },
       {
-        "aliases": [
-          "long"
-        ],
         "code": "cr",
+        "display_aliases": [],
         "name": "Cree"
       },
       {
-        "aliases": [],
         "code": "crg",
+        "display_aliases": [],
         "name": "Michif"
       },
       {
-        "aliases": [],
         "code": "crh",
+        "display_aliases": [],
         "name": "Crimean Tatar"
       },
       {
-        "aliases": [],
         "code": "crj",
+        "display_aliases": [],
         "name": "Southern East Cree"
       },
       {
-        "aliases": [],
         "code": "crk",
+        "display_aliases": [],
         "name": "Plains Cree"
       },
       {
-        "aliases": [],
         "code": "crl",
+        "display_aliases": [],
         "name": "Northern East Cree"
       },
       {
-        "aliases": [],
         "code": "crm",
+        "display_aliases": [],
         "name": "Moose Cree"
       },
       {
-        "aliases": [],
         "code": "crr",
+        "display_aliases": [],
         "name": "Carolina Algonquian"
       },
       {
-        "aliases": [],
         "code": "crs",
+        "display_aliases": [],
         "name": "Seselwa Creole French"
       },
       {
-        "aliases": [],
         "code": "cs",
+        "display_aliases": [],
         "name": "Czech"
       },
       {
-        "aliases": [],
         "code": "csb",
+        "display_aliases": [],
         "name": "Kashubian"
       },
       {
-        "aliases": [],
         "code": "csw",
+        "display_aliases": [],
         "name": "Swampy Cree"
       },
       {
-        "aliases": [],
         "code": "cu",
+        "display_aliases": [],
         "name": "Church Slavic"
       },
       {
-        "aliases": [],
         "code": "cv",
+        "display_aliases": [],
         "name": "Chuvash"
       },
       {
-        "aliases": [],
         "code": "cy",
+        "display_aliases": [],
         "name": "Welsh"
       },
       {
-        "aliases": [],
         "code": "da",
+        "display_aliases": [],
         "name": "Danish"
       },
       {
-        "aliases": [],
         "code": "dak",
+        "display_aliases": [],
         "name": "Dakota"
       },
       {
-        "aliases": [],
         "code": "dar",
+        "display_aliases": [],
         "name": "Dargwa"
       },
       {
-        "aliases": [],
         "code": "dav",
+        "display_aliases": [],
         "name": "Taita"
       },
       {
-        "aliases": [],
         "code": "de",
+        "display_aliases": [],
         "name": "German"
       },
       {
-        "aliases": [],
         "code": "de_AT",
+        "display_aliases": [],
         "name": "Austrian German"
       },
       {
-        "aliases": [],
         "code": "de_CH",
+        "display_aliases": [],
         "name": "Swiss High German"
       },
       {
-        "aliases": [],
         "code": "del",
+        "display_aliases": [],
         "name": "Delaware"
       },
       {
-        "aliases": [],
         "code": "den",
+        "display_aliases": [],
         "name": "Slave"
       },
       {
-        "aliases": [],
         "code": "dgr",
+        "display_aliases": [],
         "name": "Dogrib"
       },
       {
-        "aliases": [],
         "code": "din",
+        "display_aliases": [],
         "name": "Dinka"
       },
       {
-        "aliases": [],
         "code": "dje",
+        "display_aliases": [],
         "name": "Zarma"
       },
       {
-        "aliases": [],
         "code": "doi",
+        "display_aliases": [],
         "name": "Dogri"
       },
       {
-        "aliases": [],
         "code": "dsb",
+        "display_aliases": [],
         "name": "Lower Sorbian"
       },
       {
-        "aliases": [],
         "code": "dtp",
+        "display_aliases": [],
         "name": "Central Dusun"
       },
       {
-        "aliases": [],
         "code": "dua",
+        "display_aliases": [],
         "name": "Duala"
       },
       {
-        "aliases": [],
         "code": "dum",
+        "display_aliases": [],
         "name": "Middle Dutch"
       },
       {
-        "aliases": [],
         "code": "dv",
+        "display_aliases": [],
         "name": "Divehi"
       },
       {
-        "aliases": [],
         "code": "dyo",
+        "display_aliases": [],
         "name": "Jola-Fonyi"
       },
       {
-        "aliases": [],
         "code": "dyu",
+        "display_aliases": [],
         "name": "Dyula"
       },
       {
-        "aliases": [],
         "code": "dz",
+        "display_aliases": [],
         "name": "Dzongkha"
       },
       {
-        "aliases": [],
         "code": "dzg",
+        "display_aliases": [],
         "name": "Dazaga"
       },
       {
-        "aliases": [],
         "code": "ebu",
+        "display_aliases": [],
         "name": "Embu"
       },
       {
-        "aliases": [],
         "code": "ee",
+        "display_aliases": [],
         "name": "Ewe"
       },
       {
-        "aliases": [],
         "code": "efi",
+        "display_aliases": [],
         "name": "Efik"
       },
       {
-        "aliases": [],
         "code": "egl",
+        "display_aliases": [],
         "name": "Emilian"
       },
       {
-        "aliases": [],
         "code": "egy",
+        "display_aliases": [],
         "name": "Ancient Egyptian"
       },
       {
-        "aliases": [],
         "code": "eka",
+        "display_aliases": [],
         "name": "Ekajuk"
       },
       {
-        "aliases": [],
         "code": "el",
+        "display_aliases": [],
         "name": "Greek"
       },
       {
-        "aliases": [],
         "code": "elx",
+        "display_aliases": [],
         "name": "Elamite"
       },
       {
-        "aliases": [],
         "code": "en",
+        "display_aliases": [],
         "name": "English"
       },
       {
-        "aliases": [],
         "code": "en_AU",
+        "display_aliases": [],
         "name": "Australian English"
       },
       {
-        "aliases": [],
         "code": "en_CA",
+        "display_aliases": [],
         "name": "Canadian English"
       },
       {
-        "aliases": [
-          "UK English",
-          "short"
-        ],
         "code": "en_GB",
+        "display_aliases": [
+          "UK English"
+        ],
         "name": "British English"
       },
       {
-        "aliases": [
-          "US English",
-          "short"
-        ],
         "code": "en_US",
+        "display_aliases": [
+          "US English"
+        ],
         "name": "American English"
       },
       {
-        "aliases": [],
         "code": "enm",
+        "display_aliases": [],
         "name": "Middle English"
       },
       {
-        "aliases": [],
         "code": "eo",
+        "display_aliases": [],
         "name": "Esperanto"
       },
       {
-        "aliases": [],
         "code": "es",
+        "display_aliases": [],
         "name": "Spanish"
       },
       {
-        "aliases": [],
         "code": "es_419",
+        "display_aliases": [],
         "name": "Latin American Spanish"
       },
       {
-        "aliases": [],
         "code": "es_ES",
+        "display_aliases": [],
         "name": "European Spanish"
       },
       {
-        "aliases": [],
         "code": "es_MX",
+        "display_aliases": [],
         "name": "Mexican Spanish"
       },
       {
-        "aliases": [],
         "code": "esu",
+        "display_aliases": [],
         "name": "Central Yupik"
       },
       {
-        "aliases": [],
         "code": "et",
+        "display_aliases": [],
         "name": "Estonian"
       },
       {
-        "aliases": [],
         "code": "eu",
+        "display_aliases": [],
         "name": "Basque"
       },
       {
-        "aliases": [],
         "code": "ewo",
+        "display_aliases": [],
         "name": "Ewondo"
       },
       {
-        "aliases": [],
         "code": "ext",
+        "display_aliases": [],
         "name": "Extremaduran"
       },
       {
-        "aliases": [],
         "code": "fa",
+        "display_aliases": [],
         "name": "Persian"
       },
       {
-        "aliases": [],
         "code": "fa_AF",
+        "display_aliases": [],
         "name": "Dari"
       },
       {
-        "aliases": [],
         "code": "fan",
+        "display_aliases": [],
         "name": "Fang"
       },
       {
-        "aliases": [],
         "code": "fat",
+        "display_aliases": [],
         "name": "Fanti"
       },
       {
-        "aliases": [],
         "code": "ff",
+        "display_aliases": [],
         "name": "Fula"
       },
       {
-        "aliases": [],
         "code": "fi",
+        "display_aliases": [],
         "name": "Finnish"
       },
       {
-        "aliases": [],
         "code": "fil",
+        "display_aliases": [],
         "name": "Filipino"
       },
       {
-        "aliases": [],
         "code": "fit",
+        "display_aliases": [],
         "name": "Tornedalen Finnish"
       },
       {
-        "aliases": [],
         "code": "fj",
+        "display_aliases": [],
         "name": "Fijian"
       },
       {
-        "aliases": [],
         "code": "fo",
+        "display_aliases": [],
         "name": "Faroese"
       },
       {
-        "aliases": [],
         "code": "fon",
+        "display_aliases": [],
         "name": "Fon"
       },
       {
-        "aliases": [],
         "code": "fr",
+        "display_aliases": [],
         "name": "French"
       },
       {
-        "aliases": [],
         "code": "fr_CA",
+        "display_aliases": [],
         "name": "Canadian French"
       },
       {
-        "aliases": [],
         "code": "fr_CH",
+        "display_aliases": [],
         "name": "Swiss French"
       },
       {
-        "aliases": [],
         "code": "frc",
+        "display_aliases": [],
         "name": "Cajun French"
       },
       {
-        "aliases": [],
         "code": "frm",
+        "display_aliases": [],
         "name": "Middle French"
       },
       {
-        "aliases": [],
         "code": "fro",
+        "display_aliases": [],
         "name": "Old French"
       },
       {
-        "aliases": [],
         "code": "frp",
+        "display_aliases": [],
         "name": "Arpitan"
       },
       {
-        "aliases": [],
         "code": "frr",
+        "display_aliases": [],
         "name": "Northern Frisian"
       },
       {
-        "aliases": [],
         "code": "frs",
+        "display_aliases": [],
         "name": "Eastern Frisian"
       },
       {
-        "aliases": [],
         "code": "fur",
+        "display_aliases": [],
         "name": "Friulian"
       },
       {
-        "aliases": [],
         "code": "fy",
+        "display_aliases": [],
         "name": "Western Frisian"
       },
       {
-        "aliases": [],
         "code": "ga",
+        "display_aliases": [],
         "name": "Irish"
       },
       {
-        "aliases": [],
         "code": "gaa",
+        "display_aliases": [],
         "name": "Ga"
       },
       {
-        "aliases": [],
         "code": "gag",
+        "display_aliases": [],
         "name": "Gagauz"
       },
       {
-        "aliases": [],
         "code": "gan",
+        "display_aliases": [],
         "name": "Gan Chinese"
       },
       {
-        "aliases": [],
         "code": "gay",
+        "display_aliases": [],
         "name": "Gayo"
       },
       {
-        "aliases": [],
         "code": "gba",
+        "display_aliases": [],
         "name": "Gbaya"
       },
       {
-        "aliases": [],
         "code": "gbz",
+        "display_aliases": [],
         "name": "Zoroastrian Dari"
       },
       {
-        "aliases": [],
         "code": "gd",
+        "display_aliases": [],
         "name": "Scottish Gaelic"
       },
       {
-        "aliases": [],
         "code": "gez",
+        "display_aliases": [],
         "name": "Geez"
       },
       {
-        "aliases": [],
         "code": "gil",
+        "display_aliases": [],
         "name": "Gilbertese"
       },
       {
-        "aliases": [],
         "code": "gl",
+        "display_aliases": [],
         "name": "Galician"
       },
       {
-        "aliases": [],
         "code": "glk",
+        "display_aliases": [],
         "name": "Gilaki"
       },
       {
-        "aliases": [],
         "code": "gmh",
+        "display_aliases": [],
         "name": "Middle High German"
       },
       {
-        "aliases": [],
         "code": "gn",
+        "display_aliases": [],
         "name": "Guarani"
       },
       {
-        "aliases": [],
         "code": "goh",
+        "display_aliases": [],
         "name": "Old High German"
       },
       {
-        "aliases": [],
         "code": "gon",
+        "display_aliases": [],
         "name": "Gondi"
       },
       {
-        "aliases": [],
         "code": "gor",
+        "display_aliases": [],
         "name": "Gorontalo"
       },
       {
-        "aliases": [],
         "code": "got",
+        "display_aliases": [],
         "name": "Gothic"
       },
       {
-        "aliases": [],
         "code": "grb",
+        "display_aliases": [],
         "name": "Grebo"
       },
       {
-        "aliases": [],
         "code": "grc",
+        "display_aliases": [],
         "name": "Ancient Greek"
       },
       {
-        "aliases": [],
         "code": "gsw",
+        "display_aliases": [],
         "name": "Swiss German"
       },
       {
-        "aliases": [],
         "code": "gu",
+        "display_aliases": [],
         "name": "Gujarati"
       },
       {
-        "aliases": [],
         "code": "guc",
+        "display_aliases": [],
         "name": "Wayuu"
       },
       {
-        "aliases": [],
         "code": "gur",
+        "display_aliases": [],
         "name": "Frafra"
       },
       {
-        "aliases": [],
         "code": "guz",
+        "display_aliases": [],
         "name": "Gusii"
       },
       {
-        "aliases": [],
         "code": "gv",
+        "display_aliases": [],
         "name": "Manx"
       },
       {
-        "aliases": [],
         "code": "gwi",
+        "display_aliases": [],
         "name": "Gwichʼin"
       },
       {
-        "aliases": [],
         "code": "ha",
+        "display_aliases": [],
         "name": "Hausa"
       },
       {
-        "aliases": [],
         "code": "hai",
+        "display_aliases": [],
         "name": "Haida"
       },
       {
-        "aliases": [],
         "code": "hak",
+        "display_aliases": [],
         "name": "Hakka Chinese"
       },
       {
-        "aliases": [],
         "code": "haw",
+        "display_aliases": [],
         "name": "Hawaiian"
       },
       {
-        "aliases": [],
         "code": "hax",
+        "display_aliases": [],
         "name": "Southern Haida"
       },
       {
-        "aliases": [],
         "code": "he",
+        "display_aliases": [],
         "name": "Hebrew"
       },
       {
-        "aliases": [],
         "code": "hi",
+        "display_aliases": [],
         "name": "Hindi"
       },
       {
-        "aliases": [
-          "Hinglish",
-          "variant"
-        ],
         "code": "hi_Latn",
+        "display_aliases": [
+          "Hinglish"
+        ],
         "name": "Hindi (Latin)"
       },
       {
-        "aliases": [],
         "code": "hif",
+        "display_aliases": [],
         "name": "Fiji Hindi"
       },
       {
-        "aliases": [],
         "code": "hil",
+        "display_aliases": [],
         "name": "Hiligaynon"
       },
       {
-        "aliases": [],
         "code": "hit",
+        "display_aliases": [],
         "name": "Hittite"
       },
       {
-        "aliases": [],
         "code": "hmn",
+        "display_aliases": [],
         "name": "Hmong"
       },
       {
-        "aliases": [],
         "code": "hnj",
+        "display_aliases": [],
         "name": "Hmong Njua"
       },
       {
-        "aliases": [],
         "code": "ho",
+        "display_aliases": [],
         "name": "Hiri Motu"
       },
       {
-        "aliases": [],
         "code": "hr",
+        "display_aliases": [],
         "name": "Croatian"
       },
       {
-        "aliases": [],
         "code": "hsb",
+        "display_aliases": [],
         "name": "Upper Sorbian"
       },
       {
-        "aliases": [],
         "code": "hsn",
+        "display_aliases": [],
         "name": "Xiang Chinese"
       },
       {
-        "aliases": [],
         "code": "ht",
+        "display_aliases": [],
         "name": "Haitian Creole"
       },
       {
-        "aliases": [],
         "code": "hu",
+        "display_aliases": [],
         "name": "Hungarian"
       },
       {
-        "aliases": [],
         "code": "hup",
+        "display_aliases": [],
         "name": "Hupa"
       },
       {
-        "aliases": [],
         "code": "hur",
+        "display_aliases": [],
         "name": "Halkomelem"
       },
       {
-        "aliases": [],
         "code": "hy",
+        "display_aliases": [],
         "name": "Armenian"
       },
       {
-        "aliases": [],
         "code": "hz",
+        "display_aliases": [],
         "name": "Herero"
       },
       {
-        "aliases": [],
         "code": "ia",
+        "display_aliases": [],
         "name": "Interlingua"
       },
       {
-        "aliases": [],
         "code": "iba",
+        "display_aliases": [],
         "name": "Iban"
       },
       {
-        "aliases": [],
         "code": "ibb",
+        "display_aliases": [],
         "name": "Ibibio"
       },
       {
-        "aliases": [],
         "code": "id",
+        "display_aliases": [],
         "name": "Indonesian"
       },
       {
-        "aliases": [],
         "code": "ie",
+        "display_aliases": [],
         "name": "Interlingue"
       },
       {
-        "aliases": [],
         "code": "ig",
+        "display_aliases": [],
         "name": "Igbo"
       },
       {
-        "aliases": [],
         "code": "ii",
+        "display_aliases": [],
         "name": "Sichuan Yi"
       },
       {
-        "aliases": [],
         "code": "ik",
+        "display_aliases": [],
         "name": "Inupiaq"
       },
       {
-        "aliases": [],
         "code": "ikt",
+        "display_aliases": [],
         "name": "Western Canadian Inuktitut"
       },
       {
-        "aliases": [],
         "code": "ilo",
+        "display_aliases": [],
         "name": "Iloko"
       },
       {
-        "aliases": [],
         "code": "inh",
+        "display_aliases": [],
         "name": "Ingush"
       },
       {
-        "aliases": [],
         "code": "io",
+        "display_aliases": [],
         "name": "Ido"
       },
       {
-        "aliases": [],
         "code": "is",
+        "display_aliases": [],
         "name": "Icelandic"
       },
       {
-        "aliases": [],
         "code": "it",
+        "display_aliases": [],
         "name": "Italian"
       },
       {
-        "aliases": [],
         "code": "iu",
+        "display_aliases": [],
         "name": "Inuktitut"
       },
       {
-        "aliases": [],
         "code": "izh",
+        "display_aliases": [],
         "name": "Ingrian"
       },
       {
-        "aliases": [],
         "code": "ja",
+        "display_aliases": [],
         "name": "Japanese"
       },
       {
-        "aliases": [],
         "code": "jam",
+        "display_aliases": [],
         "name": "Jamaican Creole English"
       },
       {
-        "aliases": [],
         "code": "jbo",
+        "display_aliases": [],
         "name": "Lojban"
       },
       {
-        "aliases": [],
         "code": "jgo",
+        "display_aliases": [],
         "name": "Ngomba"
       },
       {
-        "aliases": [],
         "code": "jmc",
+        "display_aliases": [],
         "name": "Machame"
       },
       {
-        "aliases": [],
         "code": "jpr",
+        "display_aliases": [],
         "name": "Judeo-Persian"
       },
       {
-        "aliases": [],
         "code": "jrb",
+        "display_aliases": [],
         "name": "Judeo-Arabic"
       },
       {
-        "aliases": [],
         "code": "jut",
+        "display_aliases": [],
         "name": "Jutish"
       },
       {
-        "aliases": [],
         "code": "jv",
+        "display_aliases": [],
         "name": "Javanese"
       },
       {
-        "aliases": [],
         "code": "ka",
+        "display_aliases": [],
         "name": "Georgian"
       },
       {
-        "aliases": [],
         "code": "kaa",
+        "display_aliases": [],
         "name": "Kara-Kalpak"
       },
       {
-        "aliases": [],
         "code": "kab",
+        "display_aliases": [],
         "name": "Kabyle"
       },
       {
-        "aliases": [],
         "code": "kac",
+        "display_aliases": [],
         "name": "Kachin"
       },
       {
-        "aliases": [],
         "code": "kaj",
+        "display_aliases": [],
         "name": "Jju"
       },
       {
-        "aliases": [],
         "code": "kam",
+        "display_aliases": [],
         "name": "Kamba"
       },
       {
-        "aliases": [],
         "code": "kaw",
+        "display_aliases": [],
         "name": "Kawi"
       },
       {
-        "aliases": [],
         "code": "kbd",
+        "display_aliases": [],
         "name": "Kabardian"
       },
       {
-        "aliases": [],
         "code": "kbl",
+        "display_aliases": [],
         "name": "Kanembu"
       },
       {
-        "aliases": [],
         "code": "kcg",
+        "display_aliases": [],
         "name": "Tyap"
       },
       {
-        "aliases": [],
         "code": "kde",
+        "display_aliases": [],
         "name": "Makonde"
       },
       {
-        "aliases": [],
         "code": "kea",
+        "display_aliases": [],
         "name": "Kabuverdianu"
       },
       {
-        "aliases": [],
         "code": "kek",
+        "display_aliases": [],
         "name": "Qʼeqchiʼ"
       },
       {
-        "aliases": [],
         "code": "ken",
+        "display_aliases": [],
         "name": "Kenyang"
       },
       {
-        "aliases": [],
         "code": "kfo",
+        "display_aliases": [],
         "name": "Koro"
       },
       {
-        "aliases": [],
         "code": "kg",
+        "display_aliases": [],
         "name": "Kongo"
       },
       {
-        "aliases": [],
         "code": "kgp",
+        "display_aliases": [],
         "name": "Kaingang"
       },
       {
-        "aliases": [],
         "code": "kha",
+        "display_aliases": [],
         "name": "Khasi"
       },
       {
-        "aliases": [],
         "code": "kho",
+        "display_aliases": [],
         "name": "Khotanese"
       },
       {
-        "aliases": [],
         "code": "khq",
+        "display_aliases": [],
         "name": "Koyra Chiini"
       },
       {
-        "aliases": [],
         "code": "khw",
+        "display_aliases": [],
         "name": "Khowar"
       },
       {
-        "aliases": [],
         "code": "ki",
+        "display_aliases": [],
         "name": "Kikuyu"
       },
       {
-        "aliases": [],
         "code": "kiu",
+        "display_aliases": [],
         "name": "Kirmanjki"
       },
       {
-        "aliases": [],
         "code": "kj",
+        "display_aliases": [],
         "name": "Kuanyama"
       },
       {
-        "aliases": [],
         "code": "kk",
+        "display_aliases": [],
         "name": "Kazakh"
       },
       {
-        "aliases": [],
         "code": "kkj",
+        "display_aliases": [],
         "name": "Kako"
       },
       {
-        "aliases": [],
         "code": "kl",
+        "display_aliases": [],
         "name": "Kalaallisut"
       },
       {
-        "aliases": [],
         "code": "kln",
+        "display_aliases": [],
         "name": "Kalenjin"
       },
       {
-        "aliases": [],
         "code": "km",
+        "display_aliases": [],
         "name": "Khmer"
       },
       {
-        "aliases": [],
         "code": "kmb",
+        "display_aliases": [],
         "name": "Kimbundu"
       },
       {
-        "aliases": [],
         "code": "kn",
+        "display_aliases": [],
         "name": "Kannada"
       },
       {
-        "aliases": [],
         "code": "ko",
+        "display_aliases": [],
         "name": "Korean"
       },
       {
-        "aliases": [],
         "code": "koi",
+        "display_aliases": [],
         "name": "Komi-Permyak"
       },
       {
-        "aliases": [],
         "code": "kok",
+        "display_aliases": [],
         "name": "Konkani"
       },
       {
-        "aliases": [],
         "code": "kos",
+        "display_aliases": [],
         "name": "Kosraean"
       },
       {
-        "aliases": [],
         "code": "kpe",
+        "display_aliases": [],
         "name": "Kpelle"
       },
       {
-        "aliases": [],
         "code": "kr",
+        "display_aliases": [],
         "name": "Kanuri"
       },
       {
-        "aliases": [],
         "code": "krc",
+        "display_aliases": [],
         "name": "Karachay-Balkar"
       },
       {
-        "aliases": [],
         "code": "kri",
+        "display_aliases": [],
         "name": "Krio"
       },
       {
-        "aliases": [],
         "code": "krj",
+        "display_aliases": [],
         "name": "Kinaray-a"
       },
       {
-        "aliases": [],
         "code": "krl",
+        "display_aliases": [],
         "name": "Karelian"
       },
       {
-        "aliases": [],
         "code": "kru",
+        "display_aliases": [],
         "name": "Kurukh"
       },
       {
-        "aliases": [],
         "code": "ks",
+        "display_aliases": [],
         "name": "Kashmiri"
       },
       {
-        "aliases": [],
         "code": "ksb",
+        "display_aliases": [],
         "name": "Shambala"
       },
       {
-        "aliases": [],
         "code": "ksf",
+        "display_aliases": [],
         "name": "Bafia"
       },
       {
-        "aliases": [],
         "code": "ksh",
+        "display_aliases": [],
         "name": "Colognian"
       },
       {
-        "aliases": [
+        "code": "ku",
+        "display_aliases": [
           "Kurmanji"
         ],
-        "code": "ku",
         "name": "Kurdish"
       },
       {
-        "aliases": [],
         "code": "kum",
+        "display_aliases": [],
         "name": "Kumyk"
       },
       {
-        "aliases": [],
         "code": "kut",
+        "display_aliases": [],
         "name": "Kutenai"
       },
       {
-        "aliases": [],
         "code": "kv",
+        "display_aliases": [],
         "name": "Komi"
       },
       {
-        "aliases": [],
         "code": "kw",
+        "display_aliases": [],
         "name": "Cornish"
       },
       {
-        "aliases": [],
         "code": "kwk",
+        "display_aliases": [],
         "name": "Kwakʼwala"
       },
       {
-        "aliases": [],
         "code": "kxv",
+        "display_aliases": [],
         "name": "Kuvi"
       },
       {
-        "aliases": [
-          "Kirghiz",
-          "variant"
-        ],
         "code": "ky",
+        "display_aliases": [
+          "Kirghiz"
+        ],
         "name": "Kyrgyz"
       },
       {
-        "aliases": [],
         "code": "la",
+        "display_aliases": [],
         "name": "Latin"
       },
       {
-        "aliases": [],
         "code": "lad",
+        "display_aliases": [],
         "name": "Ladino"
       },
       {
-        "aliases": [],
         "code": "lag",
+        "display_aliases": [],
         "name": "Langi"
       },
       {
-        "aliases": [],
         "code": "lah",
+        "display_aliases": [],
         "name": "Western Panjabi"
       },
       {
-        "aliases": [],
         "code": "lam",
+        "display_aliases": [],
         "name": "Lamba"
       },
       {
-        "aliases": [],
         "code": "lb",
+        "display_aliases": [],
         "name": "Luxembourgish"
       },
       {
-        "aliases": [],
         "code": "lez",
+        "display_aliases": [],
         "name": "Lezghian"
       },
       {
-        "aliases": [],
         "code": "lfn",
+        "display_aliases": [],
         "name": "Lingua Franca Nova"
       },
       {
-        "aliases": [],
         "code": "lg",
+        "display_aliases": [],
         "name": "Ganda"
       },
       {
-        "aliases": [],
         "code": "li",
+        "display_aliases": [],
         "name": "Limburgish"
       },
       {
-        "aliases": [],
         "code": "lij",
+        "display_aliases": [],
         "name": "Ligurian"
       },
       {
-        "aliases": [],
         "code": "lil",
+        "display_aliases": [],
         "name": "Lillooet"
       },
       {
-        "aliases": [],
         "code": "liv",
+        "display_aliases": [],
         "name": "Livonian"
       },
       {
-        "aliases": [],
         "code": "lkt",
+        "display_aliases": [],
         "name": "Lakota"
       },
       {
-        "aliases": [],
         "code": "lld",
+        "display_aliases": [],
         "name": "Ladin"
       },
       {
-        "aliases": [],
         "code": "lmo",
+        "display_aliases": [],
         "name": "Lombard"
       },
       {
-        "aliases": [],
         "code": "ln",
+        "display_aliases": [],
         "name": "Lingala"
       },
       {
-        "aliases": [],
         "code": "lo",
+        "display_aliases": [],
         "name": "Lao"
       },
       {
-        "aliases": [],
         "code": "lol",
+        "display_aliases": [],
         "name": "Mongo"
       },
       {
-        "aliases": [],
         "code": "lou",
+        "display_aliases": [],
         "name": "Louisiana Creole"
       },
       {
-        "aliases": [],
         "code": "loz",
+        "display_aliases": [],
         "name": "Lozi"
       },
       {
-        "aliases": [],
         "code": "lrc",
+        "display_aliases": [],
         "name": "Northern Luri"
       },
       {
-        "aliases": [],
         "code": "lsm",
+        "display_aliases": [],
         "name": "Saamia"
       },
       {
-        "aliases": [],
         "code": "lt",
+        "display_aliases": [],
         "name": "Lithuanian"
       },
       {
-        "aliases": [],
         "code": "ltg",
+        "display_aliases": [],
         "name": "Latgalian"
       },
       {
-        "aliases": [],
         "code": "lu",
+        "display_aliases": [],
         "name": "Luba-Katanga"
       },
       {
-        "aliases": [],
         "code": "lua",
+        "display_aliases": [],
         "name": "Luba-Lulua"
       },
       {
-        "aliases": [],
         "code": "lui",
+        "display_aliases": [],
         "name": "Luiseno"
       },
       {
-        "aliases": [],
         "code": "lun",
+        "display_aliases": [],
         "name": "Lunda"
       },
       {
-        "aliases": [],
         "code": "luo",
+        "display_aliases": [],
         "name": "Luo"
       },
       {
-        "aliases": [],
         "code": "lus",
+        "display_aliases": [],
         "name": "Mizo"
       },
       {
-        "aliases": [],
         "code": "luy",
+        "display_aliases": [],
         "name": "Luyia"
       },
       {
-        "aliases": [],
         "code": "lv",
+        "display_aliases": [],
         "name": "Latvian"
       },
       {
-        "aliases": [],
         "code": "lzh",
+        "display_aliases": [],
         "name": "Literary Chinese"
       },
       {
-        "aliases": [],
         "code": "lzz",
+        "display_aliases": [],
         "name": "Laz"
       },
       {
-        "aliases": [],
         "code": "mad",
+        "display_aliases": [],
         "name": "Madurese"
       },
       {
-        "aliases": [],
         "code": "maf",
+        "display_aliases": [],
         "name": "Mafa"
       },
       {
-        "aliases": [],
         "code": "mag",
+        "display_aliases": [],
         "name": "Magahi"
       },
       {
-        "aliases": [],
         "code": "mai",
+        "display_aliases": [],
         "name": "Maithili"
       },
       {
-        "aliases": [],
         "code": "mak",
+        "display_aliases": [],
         "name": "Makasar"
       },
       {
-        "aliases": [],
         "code": "man",
+        "display_aliases": [],
         "name": "Mandingo"
       },
       {
-        "aliases": [],
         "code": "mas",
+        "display_aliases": [],
         "name": "Masai"
       },
       {
-        "aliases": [],
         "code": "mde",
+        "display_aliases": [],
         "name": "Maba"
       },
       {
-        "aliases": [],
         "code": "mdf",
+        "display_aliases": [],
         "name": "Moksha"
       },
       {
-        "aliases": [],
         "code": "mdr",
+        "display_aliases": [],
         "name": "Mandar"
       },
       {
-        "aliases": [],
         "code": "men",
+        "display_aliases": [],
         "name": "Mende"
       },
       {
-        "aliases": [],
         "code": "mer",
+        "display_aliases": [],
         "name": "Meru"
       },
       {
-        "aliases": [],
         "code": "mfe",
+        "display_aliases": [],
         "name": "Morisyen"
       },
       {
-        "aliases": [],
         "code": "mg",
+        "display_aliases": [],
         "name": "Malagasy"
       },
       {
-        "aliases": [],
         "code": "mga",
+        "display_aliases": [],
         "name": "Middle Irish"
       },
       {
-        "aliases": [],
         "code": "mgh",
+        "display_aliases": [],
         "name": "Makhuwa-Meetto"
       },
       {
-        "aliases": [],
         "code": "mgo",
+        "display_aliases": [],
         "name": "Metaʼ"
       },
       {
-        "aliases": [],
         "code": "mh",
+        "display_aliases": [],
         "name": "Marshallese"
       },
       {
-        "aliases": [],
         "code": "mi",
+        "display_aliases": [],
         "name": "Māori"
       },
       {
-        "aliases": [],
         "code": "mic",
+        "display_aliases": [],
         "name": "Mi'kmaw"
       },
       {
-        "aliases": [],
         "code": "mid",
+        "display_aliases": [],
         "name": "Mandaic"
       },
       {
-        "aliases": [],
         "code": "min",
+        "display_aliases": [],
         "name": "Minangkabau"
       },
       {
-        "aliases": [],
         "code": "mk",
+        "display_aliases": [],
         "name": "Macedonian"
       },
       {
-        "aliases": [],
         "code": "ml",
+        "display_aliases": [],
         "name": "Malayalam"
       },
       {
-        "aliases": [],
         "code": "mn",
+        "display_aliases": [],
         "name": "Mongolian"
       },
       {
-        "aliases": [],
         "code": "mnc",
+        "display_aliases": [],
         "name": "Manchu"
       },
       {
-        "aliases": [],
         "code": "mni",
+        "display_aliases": [],
         "name": "Manipuri"
       },
       {
-        "aliases": [],
         "code": "moe",
+        "display_aliases": [],
         "name": "Innu-aimun"
       },
       {
-        "aliases": [],
         "code": "moh",
+        "display_aliases": [],
         "name": "Mohawk"
       },
       {
-        "aliases": [],
         "code": "mos",
+        "display_aliases": [],
         "name": "Mossi"
       },
       {
-        "aliases": [],
         "code": "mr",
+        "display_aliases": [],
         "name": "Marathi"
       },
       {
-        "aliases": [],
         "code": "mrj",
+        "display_aliases": [],
         "name": "Western Mari"
       },
       {
-        "aliases": [],
         "code": "ms",
+        "display_aliases": [],
         "name": "Malay"
       },
       {
-        "aliases": [],
         "code": "mt",
+        "display_aliases": [],
         "name": "Maltese"
       },
       {
-        "aliases": [],
         "code": "mua",
+        "display_aliases": [],
         "name": "Mundang"
       },
       {
-        "aliases": [],
         "code": "mul",
+        "display_aliases": [],
         "name": "Multiple languages"
       },
       {
-        "aliases": [
-          "Muscogee",
-          "official",
-          "variant"
-        ],
         "code": "mus",
+        "display_aliases": [
+          "Muscogee"
+        ],
         "name": "Muscogee"
       },
       {
-        "aliases": [],
         "code": "mwl",
+        "display_aliases": [],
         "name": "Mirandese"
       },
       {
-        "aliases": [],
         "code": "mwr",
+        "display_aliases": [],
         "name": "Marwari"
       },
       {
-        "aliases": [],
         "code": "mwv",
+        "display_aliases": [],
         "name": "Mentawai"
       },
       {
-        "aliases": [
-          "Myanmar Language",
-          "variant"
-        ],
         "code": "my",
+        "display_aliases": [
+          "Myanmar Language"
+        ],
         "name": "Burmese"
       },
       {
-        "aliases": [],
         "code": "mye",
+        "display_aliases": [],
         "name": "Myene"
       },
       {
-        "aliases": [],
         "code": "myv",
+        "display_aliases": [],
         "name": "Erzya"
       },
       {
-        "aliases": [],
         "code": "mzn",
+        "display_aliases": [],
         "name": "Mazanderani"
       },
       {
-        "aliases": [],
         "code": "na",
+        "display_aliases": [],
         "name": "Nauru"
       },
       {
-        "aliases": [],
         "code": "nan",
+        "display_aliases": [],
         "name": "Min Nan Chinese"
       },
       {
-        "aliases": [],
         "code": "nap",
+        "display_aliases": [],
         "name": "Neapolitan"
       },
       {
-        "aliases": [],
         "code": "naq",
+        "display_aliases": [],
         "name": "Nama"
       },
       {
-        "aliases": [],
         "code": "nb",
+        "display_aliases": [],
         "name": "Norwegian Bokmål"
       },
       {
-        "aliases": [],
         "code": "nd",
+        "display_aliases": [],
         "name": "North Ndebele"
       },
       {
-        "aliases": [],
         "code": "nds",
+        "display_aliases": [],
         "name": "Low German"
       },
       {
-        "aliases": [],
         "code": "nds_NL",
+        "display_aliases": [],
         "name": "Low Saxon"
       },
       {
-        "aliases": [],
         "code": "ne",
+        "display_aliases": [],
         "name": "Nepali"
       },
       {
-        "aliases": [],
         "code": "new",
+        "display_aliases": [],
         "name": "Newari"
       },
       {
-        "aliases": [],
         "code": "ng",
+        "display_aliases": [],
         "name": "Ndonga"
       },
       {
-        "aliases": [],
         "code": "nia",
+        "display_aliases": [],
         "name": "Nias"
       },
       {
-        "aliases": [],
         "code": "niu",
+        "display_aliases": [],
         "name": "Niuean"
       },
       {
-        "aliases": [],
         "code": "njo",
+        "display_aliases": [],
         "name": "Ao Naga"
       },
       {
-        "aliases": [],
         "code": "nl",
+        "display_aliases": [],
         "name": "Dutch"
       },
       {
-        "aliases": [],
         "code": "nl_BE",
+        "display_aliases": [],
         "name": "Flemish"
       },
       {
-        "aliases": [],
         "code": "nmg",
+        "display_aliases": [],
         "name": "Kwasio"
       },
       {
-        "aliases": [],
         "code": "nn",
+        "display_aliases": [],
         "name": "Norwegian Nynorsk"
       },
       {
-        "aliases": [],
         "code": "nnh",
+        "display_aliases": [],
         "name": "Ngiemboon"
       },
       {
-        "aliases": [],
         "code": "nnp",
+        "display_aliases": [],
         "name": "Wancho"
       },
       {
-        "aliases": [],
         "code": "no",
+        "display_aliases": [],
         "name": "Norwegian"
       },
       {
-        "aliases": [],
         "code": "nog",
+        "display_aliases": [],
         "name": "Nogai"
       },
       {
-        "aliases": [],
         "code": "non",
+        "display_aliases": [],
         "name": "Old Norse"
       },
       {
-        "aliases": [],
         "code": "nov",
+        "display_aliases": [],
         "name": "Novial"
       },
       {
-        "aliases": [],
         "code": "nqo",
+        "display_aliases": [],
         "name": "N’Ko"
       },
       {
-        "aliases": [],
         "code": "nr",
+        "display_aliases": [],
         "name": "South Ndebele"
       },
       {
-        "aliases": [],
         "code": "nso",
+        "display_aliases": [],
         "name": "Northern Sotho"
       },
       {
-        "aliases": [],
         "code": "nus",
+        "display_aliases": [],
         "name": "Nuer"
       },
       {
-        "aliases": [],
         "code": "nv",
+        "display_aliases": [],
         "name": "Navajo"
       },
       {
-        "aliases": [],
         "code": "nwc",
+        "display_aliases": [],
         "name": "Classical Newari"
       },
       {
-        "aliases": [],
         "code": "ny",
+        "display_aliases": [],
         "name": "Nyanja"
       },
       {
-        "aliases": [],
         "code": "nym",
+        "display_aliases": [],
         "name": "Nyamwezi"
       },
       {
-        "aliases": [],
         "code": "nyn",
+        "display_aliases": [],
         "name": "Nyankole"
       },
       {
-        "aliases": [],
         "code": "nyo",
+        "display_aliases": [],
         "name": "Nyoro"
       },
       {
-        "aliases": [],
         "code": "nzi",
+        "display_aliases": [],
         "name": "Nzima"
       },
       {
-        "aliases": [],
         "code": "oc",
+        "display_aliases": [],
         "name": "Occitan"
       },
       {
-        "aliases": [],
         "code": "oj",
+        "display_aliases": [],
         "name": "Ojibwa"
       },
       {
-        "aliases": [],
         "code": "ojb",
+        "display_aliases": [],
         "name": "Northwestern Ojibwa"
       },
       {
-        "aliases": [],
         "code": "ojc",
+        "display_aliases": [],
         "name": "Central Ojibwa"
       },
       {
-        "aliases": [],
         "code": "ojs",
+        "display_aliases": [],
         "name": "Oji-Cree"
       },
       {
-        "aliases": [],
         "code": "ojw",
+        "display_aliases": [],
         "name": "Western Ojibwa"
       },
       {
-        "aliases": [
-          "Colville Salish",
-          "variant"
-        ],
         "code": "oka",
+        "display_aliases": [
+          "Colville Salish"
+        ],
         "name": "Okanagan"
       },
       {
-        "aliases": [],
         "code": "om",
+        "display_aliases": [],
         "name": "Oromo"
       },
       {
-        "aliases": [],
         "code": "or",
+        "display_aliases": [],
         "name": "Odia"
       },
       {
-        "aliases": [],
         "code": "os",
+        "display_aliases": [],
         "name": "Ossetic"
       },
       {
-        "aliases": [],
         "code": "osa",
+        "display_aliases": [],
         "name": "Osage"
       },
       {
-        "aliases": [],
         "code": "ota",
+        "display_aliases": [],
         "name": "Ottoman Turkish"
       },
       {
-        "aliases": [],
         "code": "pa",
+        "display_aliases": [],
         "name": "Punjabi"
       },
       {
-        "aliases": [],
         "code": "pag",
+        "display_aliases": [],
         "name": "Pangasinan"
       },
       {
-        "aliases": [],
         "code": "pal",
+        "display_aliases": [],
         "name": "Pahlavi"
       },
       {
-        "aliases": [],
         "code": "pam",
+        "display_aliases": [],
         "name": "Pampanga"
       },
       {
-        "aliases": [],
         "code": "pap",
+        "display_aliases": [],
         "name": "Papiamento"
       },
       {
-        "aliases": [],
         "code": "pau",
+        "display_aliases": [],
         "name": "Palauan"
       },
       {
-        "aliases": [],
         "code": "pcd",
+        "display_aliases": [],
         "name": "Picard"
       },
       {
-        "aliases": [],
         "code": "pcm",
+        "display_aliases": [],
         "name": "Nigerian Pidgin"
       },
       {
-        "aliases": [],
         "code": "pdc",
+        "display_aliases": [],
         "name": "Pennsylvania German"
       },
       {
-        "aliases": [],
         "code": "pdt",
+        "display_aliases": [],
         "name": "Plautdietsch"
       },
       {
-        "aliases": [],
         "code": "peo",
+        "display_aliases": [],
         "name": "Old Persian"
       },
       {
-        "aliases": [],
         "code": "pfl",
+        "display_aliases": [],
         "name": "Palatine German"
       },
       {
-        "aliases": [],
         "code": "phn",
+        "display_aliases": [],
         "name": "Phoenician"
       },
       {
-        "aliases": [
-          "Pāli",
-          "variant"
-        ],
         "code": "pi",
+        "display_aliases": [
+          "Pāli"
+        ],
         "name": "Pali"
       },
       {
-        "aliases": [],
         "code": "pis",
+        "display_aliases": [],
         "name": "Pijin"
       },
       {
-        "aliases": [],
         "code": "pl",
+        "display_aliases": [],
         "name": "Polish"
       },
       {
-        "aliases": [],
         "code": "pms",
+        "display_aliases": [],
         "name": "Piedmontese"
       },
       {
-        "aliases": [],
         "code": "pnt",
+        "display_aliases": [],
         "name": "Pontic"
       },
       {
-        "aliases": [],
         "code": "pon",
+        "display_aliases": [],
         "name": "Pohnpeian"
       },
       {
-        "aliases": [],
         "code": "pqm",
+        "display_aliases": [],
         "name": "Maliseet-Passamaquoddy"
       },
       {
-        "aliases": [],
         "code": "prg",
+        "display_aliases": [],
         "name": "Prussian"
       },
       {
-        "aliases": [],
         "code": "pro",
+        "display_aliases": [],
         "name": "Old Provençal"
       },
       {
-        "aliases": [
-          "Pushto",
-          "variant"
-        ],
         "code": "ps",
+        "display_aliases": [
+          "Pushto"
+        ],
         "name": "Pashto"
       },
       {
-        "aliases": [],
         "code": "pt",
+        "display_aliases": [],
         "name": "Portuguese"
       },
       {
-        "aliases": [],
         "code": "pt_BR",
+        "display_aliases": [],
         "name": "Brazilian Portuguese"
       },
       {
-        "aliases": [],
         "code": "pt_PT",
+        "display_aliases": [],
         "name": "European Portuguese"
       },
       {
-        "aliases": [],
         "code": "qu",
+        "display_aliases": [],
         "name": "Quechua"
       },
       {
-        "aliases": [],
         "code": "quc",
+        "display_aliases": [],
         "name": "Kʼicheʼ"
       },
       {
-        "aliases": [],
         "code": "qug",
+        "display_aliases": [],
         "name": "Chimborazo Highland Quichua"
       },
       {
-        "aliases": [],
         "code": "raj",
+        "display_aliases": [],
         "name": "Rajasthani"
       },
       {
-        "aliases": [],
         "code": "rap",
+        "display_aliases": [],
         "name": "Rapanui"
       },
       {
-        "aliases": [],
         "code": "rar",
+        "display_aliases": [],
         "name": "Rarotongan"
       },
       {
-        "aliases": [],
         "code": "rej",
+        "display_aliases": [],
         "name": "Rejang"
       },
       {
-        "aliases": [],
         "code": "rgn",
+        "display_aliases": [],
         "name": "Romagnol"
       },
       {
-        "aliases": [],
         "code": "rhg",
+        "display_aliases": [],
         "name": "Rohingya"
       },
       {
-        "aliases": [],
         "code": "rif",
+        "display_aliases": [],
         "name": "Riffian"
       },
       {
-        "aliases": [],
         "code": "rm",
+        "display_aliases": [],
         "name": "Romansh"
       },
       {
-        "aliases": [],
         "code": "rn",
+        "display_aliases": [],
         "name": "Rundi"
       },
       {
-        "aliases": [],
         "code": "ro",
+        "display_aliases": [],
         "name": "Romanian"
       },
       {
-        "aliases": [],
         "code": "ro_MD",
+        "display_aliases": [],
         "name": "Moldavian"
       },
       {
-        "aliases": [],
         "code": "rof",
+        "display_aliases": [],
         "name": "Rombo"
       },
       {
-        "aliases": [],
         "code": "rom",
+        "display_aliases": [],
         "name": "Romany"
       },
       {
-        "aliases": [],
         "code": "rtm",
+        "display_aliases": [],
         "name": "Rotuman"
       },
       {
-        "aliases": [],
         "code": "ru",
+        "display_aliases": [],
         "name": "Russian"
       },
       {
-        "aliases": [],
         "code": "rue",
+        "display_aliases": [],
         "name": "Rusyn"
       },
       {
-        "aliases": [],
         "code": "rug",
+        "display_aliases": [],
         "name": "Roviana"
       },
       {
-        "aliases": [],
         "code": "rup",
+        "display_aliases": [],
         "name": "Aromanian"
       },
       {
-        "aliases": [],
         "code": "rw",
+        "display_aliases": [],
         "name": "Kinyarwanda"
       },
       {
-        "aliases": [],
         "code": "rwk",
+        "display_aliases": [],
         "name": "Rwa"
       },
       {
-        "aliases": [],
         "code": "sa",
+        "display_aliases": [],
         "name": "Sanskrit"
       },
       {
-        "aliases": [],
         "code": "sad",
+        "display_aliases": [],
         "name": "Sandawe"
       },
       {
-        "aliases": [],
         "code": "sah",
+        "display_aliases": [],
         "name": "Yakut"
       },
       {
-        "aliases": [],
         "code": "sam",
+        "display_aliases": [],
         "name": "Samaritan Aramaic"
       },
       {
-        "aliases": [],
         "code": "saq",
+        "display_aliases": [],
         "name": "Samburu"
       },
       {
-        "aliases": [],
         "code": "sas",
+        "display_aliases": [],
         "name": "Sasak"
       },
       {
-        "aliases": [],
         "code": "sat",
+        "display_aliases": [],
         "name": "Santali"
       },
       {
-        "aliases": [
-          "Saurashtra",
-          "variant"
-        ],
         "code": "saz",
+        "display_aliases": [
+          "Saurashtra"
+        ],
         "name": "Sourashtra"
       },
       {
-        "aliases": [],
         "code": "sba",
+        "display_aliases": [],
         "name": "Ngambay"
       },
       {
-        "aliases": [],
         "code": "sbp",
+        "display_aliases": [],
         "name": "Sangu"
       },
       {
-        "aliases": [],
         "code": "sc",
+        "display_aliases": [],
         "name": "Sardinian"
       },
       {
-        "aliases": [],
         "code": "scn",
+        "display_aliases": [],
         "name": "Sicilian"
       },
       {
-        "aliases": [],
         "code": "sco",
+        "display_aliases": [],
         "name": "Scots"
       },
       {
-        "aliases": [],
         "code": "sd",
+        "display_aliases": [],
         "name": "Sindhi"
       },
       {
-        "aliases": [],
         "code": "sdc",
+        "display_aliases": [],
         "name": "Sassarese Sardinian"
       },
       {
-        "aliases": [
+        "code": "sdh",
+        "display_aliases": [
           "Kurdish",
           "Southern"
         ],
-        "code": "sdh",
         "name": "Southern Kurdish"
       },
       {
-        "aliases": [
-          "menu"
-        ],
         "code": "se",
+        "display_aliases": [],
         "name": "Northern Sami"
       },
       {
-        "aliases": [],
         "code": "see",
+        "display_aliases": [],
         "name": "Seneca"
       },
       {
-        "aliases": [],
         "code": "seh",
+        "display_aliases": [],
         "name": "Sena"
       },
       {
-        "aliases": [],
         "code": "sei",
+        "display_aliases": [],
         "name": "Seri"
       },
       {
-        "aliases": [],
         "code": "sel",
+        "display_aliases": [],
         "name": "Selkup"
       },
       {
-        "aliases": [],
         "code": "ses",
+        "display_aliases": [],
         "name": "Koyraboro Senni"
       },
       {
-        "aliases": [],
         "code": "sg",
+        "display_aliases": [],
         "name": "Sango"
       },
       {
-        "aliases": [],
         "code": "sga",
+        "display_aliases": [],
         "name": "Old Irish"
       },
       {
-        "aliases": [],
         "code": "sgs",
+        "display_aliases": [],
         "name": "Samogitian"
       },
       {
-        "aliases": [],
         "code": "sh",
+        "display_aliases": [],
         "name": "Serbo-Croatian"
       },
       {
-        "aliases": [],
         "code": "shi",
+        "display_aliases": [],
         "name": "Tachelhit"
       },
       {
-        "aliases": [],
         "code": "shn",
+        "display_aliases": [],
         "name": "Shan"
       },
       {
-        "aliases": [],
         "code": "shu",
+        "display_aliases": [],
         "name": "Chadian Arabic"
       },
       {
-        "aliases": [],
         "code": "si",
+        "display_aliases": [],
         "name": "Sinhala"
       },
       {
-        "aliases": [],
         "code": "sid",
+        "display_aliases": [],
         "name": "Sidamo"
       },
       {
-        "aliases": [],
         "code": "sjd",
+        "display_aliases": [],
         "name": "Kildin Sami"
       },
       {
-        "aliases": [],
         "code": "sje",
+        "display_aliases": [],
         "name": "Pite Sami"
       },
       {
-        "aliases": [],
         "code": "sju",
+        "display_aliases": [],
         "name": "Ume Sami"
       },
       {
-        "aliases": [],
         "code": "sk",
+        "display_aliases": [],
         "name": "Slovak"
       },
       {
-        "aliases": [],
         "code": "sl",
+        "display_aliases": [],
         "name": "Slovenian"
       },
       {
-        "aliases": [],
         "code": "slh",
+        "display_aliases": [],
         "name": "Southern Lushootseed"
       },
       {
-        "aliases": [],
         "code": "sli",
+        "display_aliases": [],
         "name": "Lower Silesian"
       },
       {
-        "aliases": [],
         "code": "sly",
+        "display_aliases": [],
         "name": "Selayar"
       },
       {
-        "aliases": [],
         "code": "sm",
+        "display_aliases": [],
         "name": "Samoan"
       },
       {
-        "aliases": [
-          "menu"
-        ],
         "code": "sma",
+        "display_aliases": [],
         "name": "Southern Sami"
       },
       {
-        "aliases": [
-          "menu"
-        ],
         "code": "smj",
+        "display_aliases": [],
         "name": "Lule Sami"
       },
       {
-        "aliases": [
-          "menu"
-        ],
         "code": "smn",
+        "display_aliases": [],
         "name": "Inari Sami"
       },
       {
-        "aliases": [
-          "menu"
-        ],
         "code": "sms",
+        "display_aliases": [],
         "name": "Skolt Sami"
       },
       {
-        "aliases": [],
         "code": "sn",
+        "display_aliases": [],
         "name": "Shona"
       },
       {
-        "aliases": [],
         "code": "snk",
+        "display_aliases": [],
         "name": "Soninke"
       },
       {
-        "aliases": [],
         "code": "so",
+        "display_aliases": [],
         "name": "Somali"
       },
       {
-        "aliases": [],
         "code": "sog",
+        "display_aliases": [],
         "name": "Sogdien"
       },
       {
-        "aliases": [],
         "code": "sq",
+        "display_aliases": [],
         "name": "Albanian"
       },
       {
-        "aliases": [],
         "code": "sr",
+        "display_aliases": [],
         "name": "Serbian"
       },
       {
-        "aliases": [],
         "code": "sr_ME",
+        "display_aliases": [],
         "name": "Montenegrin"
       },
       {
-        "aliases": [],
         "code": "srn",
+        "display_aliases": [],
         "name": "Sranan Tongo"
       },
       {
-        "aliases": [],
         "code": "srr",
+        "display_aliases": [],
         "name": "Serer"
       },
       {
-        "aliases": [],
         "code": "ss",
+        "display_aliases": [],
         "name": "Swati"
       },
       {
-        "aliases": [],
         "code": "ssy",
+        "display_aliases": [],
         "name": "Saho"
       },
       {
-        "aliases": [],
         "code": "st",
+        "display_aliases": [],
         "name": "Southern Sotho"
       },
       {
-        "aliases": [],
         "code": "stq",
+        "display_aliases": [],
         "name": "Saterland Frisian"
       },
       {
-        "aliases": [],
         "code": "str",
+        "display_aliases": [],
         "name": "Straits Salish"
       },
       {
-        "aliases": [],
         "code": "su",
+        "display_aliases": [],
         "name": "Sundanese"
       },
       {
-        "aliases": [],
         "code": "suk",
+        "display_aliases": [],
         "name": "Sukuma"
       },
       {
-        "aliases": [],
         "code": "sus",
+        "display_aliases": [],
         "name": "Susu"
       },
       {
-        "aliases": [],
         "code": "sux",
+        "display_aliases": [],
         "name": "Sumerian"
       },
       {
-        "aliases": [],
         "code": "sv",
+        "display_aliases": [],
         "name": "Swedish"
       },
       {
-        "aliases": [],
         "code": "sw",
+        "display_aliases": [],
         "name": "Swahili"
       },
       {
-        "aliases": [],
         "code": "sw_CD",
+        "display_aliases": [],
         "name": "Congo Swahili"
       },
       {
-        "aliases": [],
         "code": "swb",
+        "display_aliases": [],
         "name": "Comorian"
       },
       {
-        "aliases": [],
         "code": "syc",
+        "display_aliases": [],
         "name": "Classical Syriac"
       },
       {
-        "aliases": [],
         "code": "syr",
+        "display_aliases": [],
         "name": "Syriac"
       },
       {
-        "aliases": [],
         "code": "szl",
+        "display_aliases": [],
         "name": "Silesian"
       },
       {
-        "aliases": [],
         "code": "ta",
+        "display_aliases": [],
         "name": "Tamil"
       },
       {
-        "aliases": [],
         "code": "tce",
+        "display_aliases": [],
         "name": "Southern Tutchone"
       },
       {
-        "aliases": [],
         "code": "tcy",
+        "display_aliases": [],
         "name": "Tulu"
       },
       {
-        "aliases": [],
         "code": "te",
+        "display_aliases": [],
         "name": "Telugu"
       },
       {
-        "aliases": [],
         "code": "tem",
+        "display_aliases": [],
         "name": "Timne"
       },
       {
-        "aliases": [],
         "code": "teo",
+        "display_aliases": [],
         "name": "Teso"
       },
       {
-        "aliases": [],
         "code": "ter",
+        "display_aliases": [],
         "name": "Tereno"
       },
       {
-        "aliases": [],
         "code": "tet",
+        "display_aliases": [],
         "name": "Tetum"
       },
       {
-        "aliases": [],
         "code": "tg",
+        "display_aliases": [],
         "name": "Tajik"
       },
       {
-        "aliases": [],
         "code": "tgx",
+        "display_aliases": [],
         "name": "Tagish"
       },
       {
-        "aliases": [],
         "code": "th",
+        "display_aliases": [],
         "name": "Thai"
       },
       {
-        "aliases": [],
         "code": "tht",
+        "display_aliases": [],
         "name": "Tahltan"
       },
       {
-        "aliases": [],
         "code": "ti",
+        "display_aliases": [],
         "name": "Tigrinya"
       },
       {
-        "aliases": [],
         "code": "tig",
+        "display_aliases": [],
         "name": "Tigre"
       },
       {
-        "aliases": [],
         "code": "tiv",
+        "display_aliases": [],
         "name": "Tiv"
       },
       {
-        "aliases": [],
         "code": "tk",
+        "display_aliases": [],
         "name": "Turkmen"
       },
       {
-        "aliases": [],
         "code": "tkl",
+        "display_aliases": [],
         "name": "Tokelauan"
       },
       {
-        "aliases": [],
         "code": "tkr",
+        "display_aliases": [],
         "name": "Tsakhur"
       },
       {
-        "aliases": [],
         "code": "tl",
+        "display_aliases": [],
         "name": "Tagalog"
       },
       {
-        "aliases": [],
         "code": "tlh",
+        "display_aliases": [],
         "name": "Klingon"
       },
       {
-        "aliases": [],
         "code": "tli",
+        "display_aliases": [],
         "name": "Tlingit"
       },
       {
-        "aliases": [],
         "code": "tly",
+        "display_aliases": [],
         "name": "Talysh"
       },
       {
-        "aliases": [],
         "code": "tmh",
+        "display_aliases": [],
         "name": "Tamashek"
       },
       {
-        "aliases": [],
         "code": "tn",
+        "display_aliases": [],
         "name": "Tswana"
       },
       {
-        "aliases": [],
         "code": "to",
+        "display_aliases": [],
         "name": "Tongan"
       },
       {
-        "aliases": [],
         "code": "tog",
+        "display_aliases": [],
         "name": "Nyasa Tonga"
       },
       {
-        "aliases": [],
         "code": "tok",
+        "display_aliases": [],
         "name": "Toki Pona"
       },
       {
-        "aliases": [],
         "code": "tpi",
+        "display_aliases": [],
         "name": "Tok Pisin"
       },
       {
-        "aliases": [],
         "code": "tr",
+        "display_aliases": [],
         "name": "Turkish"
       },
       {
-        "aliases": [],
         "code": "tru",
+        "display_aliases": [],
         "name": "Turoyo"
       },
       {
-        "aliases": [],
         "code": "trv",
+        "display_aliases": [],
         "name": "Taroko"
       },
       {
-        "aliases": [],
         "code": "trw",
+        "display_aliases": [],
         "name": "Torwali"
       },
       {
-        "aliases": [],
         "code": "ts",
+        "display_aliases": [],
         "name": "Tsonga"
       },
       {
-        "aliases": [],
         "code": "tsd",
+        "display_aliases": [],
         "name": "Tsakonian"
       },
       {
-        "aliases": [],
         "code": "tsi",
+        "display_aliases": [],
         "name": "Tsimshian"
       },
       {
-        "aliases": [],
         "code": "tt",
+        "display_aliases": [],
         "name": "Tatar"
       },
       {
-        "aliases": [],
         "code": "ttm",
+        "display_aliases": [],
         "name": "Northern Tutchone"
       },
       {
-        "aliases": [],
         "code": "ttt",
+        "display_aliases": [],
         "name": "Muslim Tat"
       },
       {
-        "aliases": [],
         "code": "tum",
+        "display_aliases": [],
         "name": "Tumbuka"
       },
       {
-        "aliases": [],
         "code": "tvl",
+        "display_aliases": [],
         "name": "Tuvalu"
       },
       {
-        "aliases": [],
         "code": "tw",
+        "display_aliases": [],
         "name": "Twi"
       },
       {
-        "aliases": [],
         "code": "twq",
+        "display_aliases": [],
         "name": "Tasawaq"
       },
       {
-        "aliases": [],
         "code": "ty",
+        "display_aliases": [],
         "name": "Tahitian"
       },
       {
-        "aliases": [],
         "code": "tyv",
+        "display_aliases": [],
         "name": "Tuvinian"
       },
       {
-        "aliases": [],
         "code": "tzm",
+        "display_aliases": [],
         "name": "Central Atlas Tamazight"
       },
       {
-        "aliases": [],
         "code": "udm",
+        "display_aliases": [],
         "name": "Udmurt"
       },
       {
-        "aliases": [
-          "Uighur",
-          "variant"
-        ],
         "code": "ug",
+        "display_aliases": [
+          "Uighur"
+        ],
         "name": "Uyghur"
       },
       {
-        "aliases": [],
         "code": "uga",
+        "display_aliases": [],
         "name": "Ugaritic"
       },
       {
-        "aliases": [],
         "code": "uk",
+        "display_aliases": [],
         "name": "Ukrainian"
       },
       {
-        "aliases": [],
         "code": "umb",
+        "display_aliases": [],
         "name": "Umbundu"
       },
       {
-        "aliases": [],
         "code": "und",
+        "display_aliases": [],
         "name": "Unknown language"
       },
       {
-        "aliases": [],
         "code": "ur",
+        "display_aliases": [],
         "name": "Urdu"
       },
       {
-        "aliases": [],
         "code": "uz",
+        "display_aliases": [],
         "name": "Uzbek"
       },
       {
-        "aliases": [],
         "code": "vai",
+        "display_aliases": [],
         "name": "Vai"
       },
       {
-        "aliases": [],
         "code": "ve",
+        "display_aliases": [],
         "name": "Venda"
       },
       {
-        "aliases": [],
         "code": "vec",
+        "display_aliases": [],
         "name": "Venetian"
       },
       {
-        "aliases": [],
         "code": "vep",
+        "display_aliases": [],
         "name": "Veps"
       },
       {
-        "aliases": [],
         "code": "vi",
+        "display_aliases": [],
         "name": "Vietnamese"
       },
       {
-        "aliases": [],
         "code": "vls",
+        "display_aliases": [],
         "name": "West Flemish"
       },
       {
-        "aliases": [],
         "code": "vmf",
+        "display_aliases": [],
         "name": "Main-Franconian"
       },
       {
-        "aliases": [],
         "code": "vmw",
+        "display_aliases": [],
         "name": "Makhuwa"
       },
       {
-        "aliases": [],
         "code": "vo",
+        "display_aliases": [],
         "name": "Volapük"
       },
       {
-        "aliases": [],
         "code": "vot",
+        "display_aliases": [],
         "name": "Votic"
       },
       {
-        "aliases": [],
         "code": "vro",
+        "display_aliases": [],
         "name": "Võro"
       },
       {
-        "aliases": [],
         "code": "vun",
+        "display_aliases": [],
         "name": "Vunjo"
       },
       {
-        "aliases": [],
         "code": "wa",
+        "display_aliases": [],
         "name": "Walloon"
       },
       {
-        "aliases": [],
         "code": "wae",
+        "display_aliases": [],
         "name": "Walser"
       },
       {
-        "aliases": [],
         "code": "wal",
+        "display_aliases": [],
         "name": "Wolaytta"
       },
       {
-        "aliases": [],
         "code": "war",
+        "display_aliases": [],
         "name": "Waray"
       },
       {
-        "aliases": [],
         "code": "was",
+        "display_aliases": [],
         "name": "Washo"
       },
       {
-        "aliases": [],
         "code": "wbp",
+        "display_aliases": [],
         "name": "Warlpiri"
       },
       {
-        "aliases": [],
         "code": "wo",
+        "display_aliases": [],
         "name": "Wolof"
       },
       {
-        "aliases": [],
         "code": "wuu",
+        "display_aliases": [],
         "name": "Wu Chinese"
       },
       {
-        "aliases": [],
         "code": "xal",
+        "display_aliases": [],
         "name": "Kalmyk"
       },
       {
-        "aliases": [],
         "code": "xh",
+        "display_aliases": [],
         "name": "Xhosa"
       },
       {
-        "aliases": [],
         "code": "xmf",
+        "display_aliases": [],
         "name": "Mingrelian"
       },
       {
-        "aliases": [],
         "code": "xnr",
+        "display_aliases": [],
         "name": "Kangri"
       },
       {
-        "aliases": [],
         "code": "xog",
+        "display_aliases": [],
         "name": "Soga"
       },
       {
-        "aliases": [],
         "code": "yao",
+        "display_aliases": [],
         "name": "Yao"
       },
       {
-        "aliases": [],
         "code": "yap",
+        "display_aliases": [],
         "name": "Yapese"
       },
       {
-        "aliases": [],
         "code": "yav",
+        "display_aliases": [],
         "name": "Yangben"
       },
       {
-        "aliases": [],
         "code": "ybb",
+        "display_aliases": [],
         "name": "Yemba"
       },
       {
-        "aliases": [],
         "code": "yi",
+        "display_aliases": [],
         "name": "Yiddish"
       },
       {
-        "aliases": [],
         "code": "yo",
+        "display_aliases": [],
         "name": "Yoruba"
       },
       {
-        "aliases": [],
         "code": "yrl",
+        "display_aliases": [],
         "name": "Nheengatu"
       },
       {
-        "aliases": [
-          "menu"
-        ],
         "code": "yue",
+        "display_aliases": [],
         "name": "Cantonese"
       },
       {
-        "aliases": [],
         "code": "za",
+        "display_aliases": [],
         "name": "Zhuang"
       },
       {
-        "aliases": [],
         "code": "zap",
+        "display_aliases": [],
         "name": "Zapotec"
       },
       {
-        "aliases": [],
         "code": "zbl",
+        "display_aliases": [],
         "name": "Blissymbols"
       },
       {
-        "aliases": [],
         "code": "zea",
+        "display_aliases": [],
         "name": "Zeelandic"
       },
       {
-        "aliases": [],
         "code": "zen",
+        "display_aliases": [],
         "name": "Zenaga"
       },
       {
-        "aliases": [],
         "code": "zgh",
+        "display_aliases": [],
         "name": "Standard Moroccan Tamazight"
       },
       {
-        "aliases": [
-          "long",
-          "menu"
-        ],
         "code": "zh",
+        "display_aliases": [],
         "name": "Chinese"
       },
       {
-        "aliases": [
-          "long"
-        ],
         "code": "zh_Hans",
+        "display_aliases": [],
         "name": "Simplified Chinese"
       },
       {
-        "aliases": [
-          "long"
-        ],
         "code": "zh_Hant",
+        "display_aliases": [],
         "name": "Traditional Chinese"
       },
       {
-        "aliases": [],
         "code": "zu",
+        "display_aliases": [],
         "name": "Zulu"
       },
       {
-        "aliases": [],
         "code": "zun",
+        "display_aliases": [],
         "name": "Zuni"
       },
       {
-        "aliases": [],
         "code": "zxx",
+        "display_aliases": [],
         "name": "No linguistic content"
       },
       {
-        "aliases": [],
         "code": "zza",
+        "display_aliases": [],
         "name": "Zaza"
       }
     ],
     "territories": [
       {
-        "aliases": [],
         "code": "001",
+        "display_aliases": [],
         "name": "world"
       },
       {
-        "aliases": [],
         "code": "002",
+        "display_aliases": [],
         "name": "Africa"
       },
       {
-        "aliases": [],
         "code": "003",
+        "display_aliases": [],
         "name": "North America"
       },
       {
-        "aliases": [],
         "code": "005",
+        "display_aliases": [],
         "name": "South America"
       },
       {
-        "aliases": [],
         "code": "009",
+        "display_aliases": [],
         "name": "Oceania"
       },
       {
-        "aliases": [],
         "code": "011",
+        "display_aliases": [],
         "name": "Western Africa"
       },
       {
-        "aliases": [],
         "code": "013",
+        "display_aliases": [],
         "name": "Central America"
       },
       {
-        "aliases": [],
         "code": "014",
+        "display_aliases": [],
         "name": "Eastern Africa"
       },
       {
-        "aliases": [],
         "code": "015",
+        "display_aliases": [],
         "name": "Northern Africa"
       },
       {
-        "aliases": [],
         "code": "017",
+        "display_aliases": [],
         "name": "Middle Africa"
       },
       {
-        "aliases": [],
         "code": "018",
+        "display_aliases": [],
         "name": "Southern Africa"
       },
       {
-        "aliases": [],
         "code": "019",
+        "display_aliases": [],
         "name": "Americas"
       },
       {
-        "aliases": [],
         "code": "021",
+        "display_aliases": [],
         "name": "Northern America"
       },
       {
-        "aliases": [],
         "code": "029",
+        "display_aliases": [],
         "name": "Caribbean"
       },
       {
-        "aliases": [],
         "code": "030",
+        "display_aliases": [],
         "name": "Eastern Asia"
       },
       {
-        "aliases": [],
         "code": "034",
+        "display_aliases": [],
         "name": "Southern Asia"
       },
       {
-        "aliases": [],
         "code": "035",
+        "display_aliases": [],
         "name": "Southeast Asia"
       },
       {
-        "aliases": [],
         "code": "039",
+        "display_aliases": [],
         "name": "Southern Europe"
       },
       {
-        "aliases": [],
         "code": "053",
+        "display_aliases": [],
         "name": "Australasia"
       },
       {
-        "aliases": [],
         "code": "054",
+        "display_aliases": [],
         "name": "Melanesia"
       },
       {
-        "aliases": [],
         "code": "057",
+        "display_aliases": [],
         "name": "Micronesian Region"
       },
       {
-        "aliases": [],
         "code": "061",
+        "display_aliases": [],
         "name": "Polynesia"
       },
       {
-        "aliases": [],
         "code": "142",
+        "display_aliases": [],
         "name": "Asia"
       },
       {
-        "aliases": [],
         "code": "143",
+        "display_aliases": [],
         "name": "Central Asia"
       },
       {
-        "aliases": [],
         "code": "145",
+        "display_aliases": [],
         "name": "Western Asia"
       },
       {
-        "aliases": [],
         "code": "150",
+        "display_aliases": [],
         "name": "Europe"
       },
       {
-        "aliases": [],
         "code": "151",
+        "display_aliases": [],
         "name": "Eastern Europe"
       },
       {
-        "aliases": [],
         "code": "154",
+        "display_aliases": [],
         "name": "Northern Europe"
       },
       {
-        "aliases": [],
         "code": "155",
+        "display_aliases": [],
         "name": "Western Europe"
       },
       {
-        "aliases": [],
         "code": "202",
+        "display_aliases": [],
         "name": "Sub-Saharan Africa"
       },
       {
-        "aliases": [],
         "code": "419",
+        "display_aliases": [],
         "name": "Latin America"
       },
       {
-        "aliases": [],
         "code": "AC",
+        "display_aliases": [],
         "name": "Ascension Island"
       },
       {
-        "aliases": [],
         "code": "AD",
+        "display_aliases": [],
         "name": "Andorra"
       },
       {
-        "aliases": [],
         "code": "AE",
+        "display_aliases": [],
         "name": "United Arab Emirates"
       },
       {
-        "aliases": [],
         "code": "AF",
+        "display_aliases": [],
         "name": "Afghanistan"
       },
       {
-        "aliases": [],
         "code": "AG",
+        "display_aliases": [],
         "name": "Antigua & Barbuda"
       },
       {
-        "aliases": [],
         "code": "AI",
+        "display_aliases": [],
         "name": "Anguilla"
       },
       {
-        "aliases": [],
         "code": "AL",
+        "display_aliases": [],
         "name": "Albania"
       },
       {
-        "aliases": [],
         "code": "AM",
+        "display_aliases": [],
         "name": "Armenia"
       },
       {
-        "aliases": [],
         "code": "AO",
+        "display_aliases": [],
         "name": "Angola"
       },
       {
-        "aliases": [],
         "code": "AQ",
+        "display_aliases": [],
         "name": "Antarctica"
       },
       {
-        "aliases": [],
         "code": "AR",
+        "display_aliases": [],
         "name": "Argentina"
       },
       {
-        "aliases": [],
         "code": "AS",
+        "display_aliases": [],
         "name": "American Samoa"
       },
       {
-        "aliases": [],
         "code": "AT",
+        "display_aliases": [],
         "name": "Austria"
       },
       {
-        "aliases": [],
         "code": "AU",
+        "display_aliases": [],
         "name": "Australia"
       },
       {
-        "aliases": [],
         "code": "AW",
+        "display_aliases": [],
         "name": "Aruba"
       },
       {
-        "aliases": [],
         "code": "AX",
+        "display_aliases": [],
         "name": "Åland Islands"
       },
       {
-        "aliases": [],
         "code": "AZ",
+        "display_aliases": [],
         "name": "Azerbaijan"
       },
       {
-        "aliases": [
-          "Bosnia",
-          "short"
-        ],
         "code": "BA",
+        "display_aliases": [
+          "Bosnia"
+        ],
         "name": "Bosnia & Herzegovina"
       },
       {
-        "aliases": [],
         "code": "BB",
+        "display_aliases": [],
         "name": "Barbados"
       },
       {
-        "aliases": [],
         "code": "BD",
+        "display_aliases": [],
         "name": "Bangladesh"
       },
       {
-        "aliases": [],
         "code": "BE",
+        "display_aliases": [],
         "name": "Belgium"
       },
       {
-        "aliases": [],
         "code": "BF",
+        "display_aliases": [],
         "name": "Burkina Faso"
       },
       {
-        "aliases": [],
         "code": "BG",
+        "display_aliases": [],
         "name": "Bulgaria"
       },
       {
-        "aliases": [],
         "code": "BH",
+        "display_aliases": [],
         "name": "Bahrain"
       },
       {
-        "aliases": [],
         "code": "BI",
+        "display_aliases": [],
         "name": "Burundi"
       },
       {
-        "aliases": [],
         "code": "BJ",
+        "display_aliases": [],
         "name": "Benin"
       },
       {
-        "aliases": [],
         "code": "BL",
+        "display_aliases": [],
         "name": "St. Barthélemy"
       },
       {
-        "aliases": [],
         "code": "BM",
+        "display_aliases": [],
         "name": "Bermuda"
       },
       {
-        "aliases": [],
         "code": "BN",
+        "display_aliases": [],
         "name": "Brunei"
       },
       {
-        "aliases": [],
         "code": "BO",
+        "display_aliases": [],
         "name": "Bolivia"
       },
       {
-        "aliases": [],
         "code": "BQ",
+        "display_aliases": [],
         "name": "Caribbean Netherlands"
       },
       {
-        "aliases": [],
         "code": "BR",
+        "display_aliases": [],
         "name": "Brazil"
       },
       {
-        "aliases": [],
         "code": "BS",
+        "display_aliases": [],
         "name": "Bahamas"
       },
       {
-        "aliases": [],
         "code": "BT",
+        "display_aliases": [],
         "name": "Bhutan"
       },
       {
-        "aliases": [],
         "code": "BV",
+        "display_aliases": [],
         "name": "Bouvet Island"
       },
       {
-        "aliases": [],
         "code": "BW",
+        "display_aliases": [],
         "name": "Botswana"
       },
       {
-        "aliases": [],
         "code": "BY",
+        "display_aliases": [],
         "name": "Belarus"
       },
       {
-        "aliases": [],
         "code": "BZ",
+        "display_aliases": [],
         "name": "Belize"
       },
       {
-        "aliases": [],
         "code": "CA",
+        "display_aliases": [],
         "name": "Canada"
       },
       {
-        "aliases": [
-          "Cocos Islands",
-          "short"
-        ],
         "code": "CC",
+        "display_aliases": [
+          "Cocos Islands"
+        ],
         "name": "Cocos (Keeling) Islands"
       },
       {
-        "aliases": [
-          "Congo (DRC)",
-          "variant"
-        ],
         "code": "CD",
+        "display_aliases": [
+          "Congo (DRC)"
+        ],
         "name": "Congo - Kinshasa"
       },
       {
-        "aliases": [],
         "code": "CF",
+        "display_aliases": [],
         "name": "Central African Republic"
       },
       {
-        "aliases": [
-          "Congo (Republic)",
-          "variant"
-        ],
         "code": "CG",
+        "display_aliases": [
+          "Congo (Republic)"
+        ],
         "name": "Congo - Brazzaville"
       },
       {
-        "aliases": [],
         "code": "CH",
+        "display_aliases": [],
         "name": "Switzerland"
       },
       {
-        "aliases": [
-          "Ivory Coast",
-          "variant"
-        ],
         "code": "CI",
+        "display_aliases": [
+          "Ivory Coast"
+        ],
         "name": "Côte d’Ivoire"
       },
       {
-        "aliases": [],
         "code": "CK",
+        "display_aliases": [],
         "name": "Cook Islands"
       },
       {
-        "aliases": [],
         "code": "CL",
+        "display_aliases": [],
         "name": "Chile"
       },
       {
-        "aliases": [],
         "code": "CM",
+        "display_aliases": [],
         "name": "Cameroon"
       },
       {
-        "aliases": [],
         "code": "CN",
+        "display_aliases": [],
         "name": "China"
       },
       {
-        "aliases": [],
         "code": "CO",
+        "display_aliases": [],
         "name": "Colombia"
       },
       {
-        "aliases": [],
         "code": "CP",
+        "display_aliases": [],
         "name": "Clipperton Island"
       },
       {
-        "aliases": [],
         "code": "CQ",
+        "display_aliases": [],
         "name": "Sark"
       },
       {
-        "aliases": [],
         "code": "CR",
+        "display_aliases": [],
         "name": "Costa Rica"
       },
       {
-        "aliases": [],
         "code": "CU",
+        "display_aliases": [],
         "name": "Cuba"
       },
       {
-        "aliases": [
-          "Cabo Verde",
-          "variant"
-        ],
         "code": "CV",
+        "display_aliases": [
+          "Cabo Verde"
+        ],
         "name": "Cape Verde"
       },
       {
-        "aliases": [],
         "code": "CW",
+        "display_aliases": [],
         "name": "Curaçao"
       },
       {
-        "aliases": [],
         "code": "CX",
+        "display_aliases": [],
         "name": "Christmas Island"
       },
       {
-        "aliases": [],
         "code": "CY",
+        "display_aliases": [],
         "name": "Cyprus"
       },
       {
-        "aliases": [
-          "Czech Republic",
-          "variant"
-        ],
         "code": "CZ",
+        "display_aliases": [
+          "Czech Republic"
+        ],
         "name": "Czechia"
       },
       {
-        "aliases": [],
         "code": "DE",
+        "display_aliases": [],
         "name": "Germany"
       },
       {
-        "aliases": [],
         "code": "DG",
+        "display_aliases": [],
         "name": "Diego Garcia"
       },
       {
-        "aliases": [],
         "code": "DJ",
+        "display_aliases": [],
         "name": "Djibouti"
       },
       {
-        "aliases": [],
         "code": "DK",
+        "display_aliases": [],
         "name": "Denmark"
       },
       {
-        "aliases": [],
         "code": "DM",
+        "display_aliases": [],
         "name": "Dominica"
       },
       {
-        "aliases": [],
         "code": "DO",
+        "display_aliases": [],
         "name": "Dominican Republic"
       },
       {
-        "aliases": [],
         "code": "DZ",
+        "display_aliases": [],
         "name": "Algeria"
       },
       {
-        "aliases": [],
         "code": "EA",
+        "display_aliases": [],
         "name": "Ceuta & Melilla"
       },
       {
-        "aliases": [],
         "code": "EC",
+        "display_aliases": [],
         "name": "Ecuador"
       },
       {
-        "aliases": [],
         "code": "EE",
+        "display_aliases": [],
         "name": "Estonia"
       },
       {
-        "aliases": [],
         "code": "EG",
+        "display_aliases": [],
         "name": "Egypt"
       },
       {
-        "aliases": [],
         "code": "EH",
+        "display_aliases": [],
         "name": "Western Sahara"
       },
       {
-        "aliases": [],
         "code": "ER",
+        "display_aliases": [],
         "name": "Eritrea"
       },
       {
-        "aliases": [],
         "code": "ES",
+        "display_aliases": [],
         "name": "Spain"
       },
       {
-        "aliases": [],
         "code": "ET",
+        "display_aliases": [],
         "name": "Ethiopia"
       },
       {
-        "aliases": [],
         "code": "EU",
+        "display_aliases": [],
         "name": "European Union"
       },
       {
-        "aliases": [],
         "code": "EZ",
+        "display_aliases": [],
         "name": "Eurozone"
       },
       {
-        "aliases": [],
         "code": "FI",
+        "display_aliases": [],
         "name": "Finland"
       },
       {
-        "aliases": [],
         "code": "FJ",
+        "display_aliases": [],
         "name": "Fiji"
       },
       {
-        "aliases": [
-          "Falkland Islands (Islas Malvinas)",
-          "variant"
-        ],
         "code": "FK",
+        "display_aliases": [
+          "Falkland Islands (Islas Malvinas)"
+        ],
         "name": "Falkland Islands"
       },
       {
-        "aliases": [],
         "code": "FM",
+        "display_aliases": [],
         "name": "Micronesia"
       },
       {
-        "aliases": [],
         "code": "FO",
+        "display_aliases": [],
         "name": "Faroe Islands"
       },
       {
-        "aliases": [],
         "code": "FR",
+        "display_aliases": [],
         "name": "France"
       },
       {
-        "aliases": [],
         "code": "GA",
+        "display_aliases": [],
         "name": "Gabon"
       },
       {
-        "aliases": [
-          "UK",
-          "short"
-        ],
         "code": "GB",
+        "display_aliases": [
+          "UK"
+        ],
         "name": "United Kingdom"
       },
       {
-        "aliases": [],
         "code": "GD",
+        "display_aliases": [],
         "name": "Grenada"
       },
       {
-        "aliases": [],
         "code": "GE",
+        "display_aliases": [],
         "name": "Georgia"
       },
       {
-        "aliases": [],
         "code": "GF",
+        "display_aliases": [],
         "name": "French Guiana"
       },
       {
-        "aliases": [],
         "code": "GG",
+        "display_aliases": [],
         "name": "Guernsey"
       },
       {
-        "aliases": [],
         "code": "GH",
+        "display_aliases": [],
         "name": "Ghana"
       },
       {
-        "aliases": [],
         "code": "GI",
+        "display_aliases": [],
         "name": "Gibraltar"
       },
       {
-        "aliases": [],
         "code": "GL",
+        "display_aliases": [],
         "name": "Greenland"
       },
       {
-        "aliases": [],
         "code": "GM",
+        "display_aliases": [],
         "name": "Gambia"
       },
       {
-        "aliases": [],
         "code": "GN",
+        "display_aliases": [],
         "name": "Guinea"
       },
       {
-        "aliases": [],
         "code": "GP",
+        "display_aliases": [],
         "name": "Guadeloupe"
       },
       {
-        "aliases": [],
         "code": "GQ",
+        "display_aliases": [],
         "name": "Equatorial Guinea"
       },
       {
-        "aliases": [],
         "code": "GR",
+        "display_aliases": [],
         "name": "Greece"
       },
       {
-        "aliases": [],
         "code": "GS",
+        "display_aliases": [],
         "name": "South Georgia & South Sandwich Islands"
       },
       {
-        "aliases": [],
         "code": "GT",
+        "display_aliases": [],
         "name": "Guatemala"
       },
       {
-        "aliases": [],
         "code": "GU",
+        "display_aliases": [],
         "name": "Guam"
       },
       {
-        "aliases": [],
         "code": "GW",
+        "display_aliases": [],
         "name": "Guinea-Bissau"
       },
       {
-        "aliases": [],
         "code": "GY",
+        "display_aliases": [],
         "name": "Guyana"
       },
       {
-        "aliases": [
-          "Hong Kong",
-          "short"
-        ],
         "code": "HK",
+        "display_aliases": [
+          "Hong Kong"
+        ],
         "name": "Hong Kong SAR China"
       },
       {
-        "aliases": [
-          "Heard & McDonald Islands",
-          "short"
-        ],
         "code": "HM",
+        "display_aliases": [
+          "Heard & McDonald Islands"
+        ],
         "name": "Heard Island & McDonald Islands"
       },
       {
-        "aliases": [],
         "code": "HN",
+        "display_aliases": [],
         "name": "Honduras"
       },
       {
-        "aliases": [],
         "code": "HR",
+        "display_aliases": [],
         "name": "Croatia"
       },
       {
-        "aliases": [],
         "code": "HT",
+        "display_aliases": [],
         "name": "Haiti"
       },
       {
-        "aliases": [],
         "code": "HU",
+        "display_aliases": [],
         "name": "Hungary"
       },
       {
-        "aliases": [],
         "code": "IC",
+        "display_aliases": [],
         "name": "Canary Islands"
       },
       {
-        "aliases": [],
         "code": "ID",
+        "display_aliases": [],
         "name": "Indonesia"
       },
       {
-        "aliases": [],
         "code": "IE",
+        "display_aliases": [],
         "name": "Ireland"
       },
       {
-        "aliases": [],
         "code": "IL",
+        "display_aliases": [],
         "name": "Israel"
       },
       {
-        "aliases": [],
         "code": "IM",
+        "display_aliases": [],
         "name": "Isle of Man"
       },
       {
-        "aliases": [],
         "code": "IN",
+        "display_aliases": [],
         "name": "India"
       },
       {
-        "aliases": [
-          "biot",
-          "chagos"
-        ],
         "code": "IO",
+        "display_aliases": [],
         "name": "British Indian Ocean Territory"
       },
       {
-        "aliases": [],
         "code": "IQ",
+        "display_aliases": [],
         "name": "Iraq"
       },
       {
-        "aliases": [],
         "code": "IR",
+        "display_aliases": [],
         "name": "Iran"
       },
       {
-        "aliases": [],
         "code": "IS",
+        "display_aliases": [],
         "name": "Iceland"
       },
       {
-        "aliases": [],
         "code": "IT",
+        "display_aliases": [],
         "name": "Italy"
       },
       {
-        "aliases": [],
         "code": "JE",
+        "display_aliases": [],
         "name": "Jersey"
       },
       {
-        "aliases": [],
         "code": "JM",
+        "display_aliases": [],
         "name": "Jamaica"
       },
       {
-        "aliases": [],
         "code": "JO",
+        "display_aliases": [],
         "name": "Jordan"
       },
       {
-        "aliases": [],
         "code": "JP",
+        "display_aliases": [],
         "name": "Japan"
       },
       {
-        "aliases": [],
         "code": "KE",
+        "display_aliases": [],
         "name": "Kenya"
       },
       {
-        "aliases": [],
         "code": "KG",
+        "display_aliases": [],
         "name": "Kyrgyzstan"
       },
       {
-        "aliases": [],
         "code": "KH",
+        "display_aliases": [],
         "name": "Cambodia"
       },
       {
-        "aliases": [],
         "code": "KI",
+        "display_aliases": [],
         "name": "Kiribati"
       },
       {
-        "aliases": [],
         "code": "KM",
+        "display_aliases": [],
         "name": "Comoros"
       },
       {
-        "aliases": [],
         "code": "KN",
+        "display_aliases": [],
         "name": "St. Kitts & Nevis"
       },
       {
-        "aliases": [],
         "code": "KP",
+        "display_aliases": [],
         "name": "North Korea"
       },
       {
-        "aliases": [],
         "code": "KR",
+        "display_aliases": [],
         "name": "South Korea"
       },
       {
-        "aliases": [],
         "code": "KW",
+        "display_aliases": [],
         "name": "Kuwait"
       },
       {
-        "aliases": [],
         "code": "KY",
+        "display_aliases": [],
         "name": "Cayman Islands"
       },
       {
-        "aliases": [],
         "code": "KZ",
+        "display_aliases": [],
         "name": "Kazakhstan"
       },
       {
-        "aliases": [],
         "code": "LA",
+        "display_aliases": [],
         "name": "Laos"
       },
       {
-        "aliases": [],
         "code": "LB",
+        "display_aliases": [],
         "name": "Lebanon"
       },
       {
-        "aliases": [],
         "code": "LC",
+        "display_aliases": [],
         "name": "St. Lucia"
       },
       {
-        "aliases": [],
         "code": "LI",
+        "display_aliases": [],
         "name": "Liechtenstein"
       },
       {
-        "aliases": [],
         "code": "LK",
+        "display_aliases": [],
         "name": "Sri Lanka"
       },
       {
-        "aliases": [],
         "code": "LR",
+        "display_aliases": [],
         "name": "Liberia"
       },
       {
-        "aliases": [],
         "code": "LS",
+        "display_aliases": [],
         "name": "Lesotho"
       },
       {
-        "aliases": [],
         "code": "LT",
+        "display_aliases": [],
         "name": "Lithuania"
       },
       {
-        "aliases": [],
         "code": "LU",
+        "display_aliases": [],
         "name": "Luxembourg"
       },
       {
-        "aliases": [],
         "code": "LV",
+        "display_aliases": [],
         "name": "Latvia"
       },
       {
-        "aliases": [],
         "code": "LY",
+        "display_aliases": [],
         "name": "Libya"
       },
       {
-        "aliases": [],
         "code": "MA",
+        "display_aliases": [],
         "name": "Morocco"
       },
       {
-        "aliases": [],
         "code": "MC",
+        "display_aliases": [],
         "name": "Monaco"
       },
       {
-        "aliases": [],
         "code": "MD",
+        "display_aliases": [],
         "name": "Moldova"
       },
       {
-        "aliases": [],
         "code": "ME",
+        "display_aliases": [],
         "name": "Montenegro"
       },
       {
-        "aliases": [],
         "code": "MF",
+        "display_aliases": [],
         "name": "St. Martin"
       },
       {
-        "aliases": [],
         "code": "MG",
+        "display_aliases": [],
         "name": "Madagascar"
       },
       {
-        "aliases": [],
         "code": "MH",
+        "display_aliases": [],
         "name": "Marshall Islands"
       },
       {
-        "aliases": [],
         "code": "MK",
+        "display_aliases": [],
         "name": "North Macedonia"
       },
       {
-        "aliases": [],
         "code": "ML",
+        "display_aliases": [],
         "name": "Mali"
       },
       {
-        "aliases": [
-          "Myanmar",
-          "short"
-        ],
         "code": "MM",
+        "display_aliases": [
+          "Myanmar"
+        ],
         "name": "Myanmar (Burma)"
       },
       {
-        "aliases": [],
         "code": "MN",
+        "display_aliases": [],
         "name": "Mongolia"
       },
       {
-        "aliases": [
-          "Macao",
-          "short"
-        ],
         "code": "MO",
+        "display_aliases": [
+          "Macao"
+        ],
         "name": "Macao SAR China"
       },
       {
-        "aliases": [],
         "code": "MP",
+        "display_aliases": [],
         "name": "Northern Mariana Islands"
       },
       {
-        "aliases": [],
         "code": "MQ",
+        "display_aliases": [],
         "name": "Martinique"
       },
       {
-        "aliases": [],
         "code": "MR",
+        "display_aliases": [],
         "name": "Mauritania"
       },
       {
-        "aliases": [],
         "code": "MS",
+        "display_aliases": [],
         "name": "Montserrat"
       },
       {
-        "aliases": [],
         "code": "MT",
+        "display_aliases": [],
         "name": "Malta"
       },
       {
-        "aliases": [],
         "code": "MU",
+        "display_aliases": [],
         "name": "Mauritius"
       },
       {
-        "aliases": [],
         "code": "MV",
+        "display_aliases": [],
         "name": "Maldives"
       },
       {
-        "aliases": [],
         "code": "MW",
+        "display_aliases": [],
         "name": "Malawi"
       },
       {
-        "aliases": [],
         "code": "MX",
+        "display_aliases": [],
         "name": "Mexico"
       },
       {
-        "aliases": [],
         "code": "MY",
+        "display_aliases": [],
         "name": "Malaysia"
       },
       {
-        "aliases": [],
         "code": "MZ",
+        "display_aliases": [],
         "name": "Mozambique"
       },
       {
-        "aliases": [],
         "code": "NA",
+        "display_aliases": [],
         "name": "Namibia"
       },
       {
-        "aliases": [],
         "code": "NC",
+        "display_aliases": [],
         "name": "New Caledonia"
       },
       {
-        "aliases": [],
         "code": "NE",
+        "display_aliases": [],
         "name": "Niger"
       },
       {
-        "aliases": [],
         "code": "NF",
+        "display_aliases": [],
         "name": "Norfolk Island"
       },
       {
-        "aliases": [],
         "code": "NG",
+        "display_aliases": [],
         "name": "Nigeria"
       },
       {
-        "aliases": [],
         "code": "NI",
+        "display_aliases": [],
         "name": "Nicaragua"
       },
       {
-        "aliases": [],
         "code": "NL",
+        "display_aliases": [],
         "name": "Netherlands"
       },
       {
-        "aliases": [],
         "code": "NO",
+        "display_aliases": [],
         "name": "Norway"
       },
       {
-        "aliases": [],
         "code": "NP",
+        "display_aliases": [],
         "name": "Nepal"
       },
       {
-        "aliases": [
-          "Naoero",
-          "variant"
-        ],
         "code": "NR",
+        "display_aliases": [
+          "Naoero"
+        ],
         "name": "Nauru"
       },
       {
-        "aliases": [],
         "code": "NU",
+        "display_aliases": [],
         "name": "Niue"
       },
       {
-        "aliases": [
-          "Aotearoa New Zealand",
-          "variant"
-        ],
         "code": "NZ",
+        "display_aliases": [
+          "Aotearoa New Zealand"
+        ],
         "name": "New Zealand"
       },
       {
-        "aliases": [],
         "code": "OM",
+        "display_aliases": [],
         "name": "Oman"
       },
       {
-        "aliases": [],
         "code": "PA",
+        "display_aliases": [],
         "name": "Panama"
       },
       {
-        "aliases": [],
         "code": "PE",
+        "display_aliases": [],
         "name": "Peru"
       },
       {
-        "aliases": [],
         "code": "PF",
+        "display_aliases": [],
         "name": "French Polynesia"
       },
       {
-        "aliases": [],
         "code": "PG",
+        "display_aliases": [],
         "name": "Papua New Guinea"
       },
       {
-        "aliases": [],
         "code": "PH",
+        "display_aliases": [],
         "name": "Philippines"
       },
       {
-        "aliases": [],
         "code": "PK",
+        "display_aliases": [],
         "name": "Pakistan"
       },
       {
-        "aliases": [],
         "code": "PL",
+        "display_aliases": [],
         "name": "Poland"
       },
       {
-        "aliases": [],
         "code": "PM",
+        "display_aliases": [],
         "name": "St. Pierre & Miquelon"
       },
       {
-        "aliases": [
-          "Pitcairn",
-          "short"
-        ],
         "code": "PN",
+        "display_aliases": [
+          "Pitcairn"
+        ],
         "name": "Pitcairn Islands"
       },
       {
-        "aliases": [],
         "code": "PR",
+        "display_aliases": [],
         "name": "Puerto Rico"
       },
       {
-        "aliases": [
-          "Palestine",
-          "short"
-        ],
         "code": "PS",
+        "display_aliases": [
+          "Palestine"
+        ],
         "name": "Palestinian Territories"
       },
       {
-        "aliases": [],
         "code": "PT",
+        "display_aliases": [],
         "name": "Portugal"
       },
       {
-        "aliases": [],
         "code": "PW",
+        "display_aliases": [],
         "name": "Palau"
       },
       {
-        "aliases": [],
         "code": "PY",
+        "display_aliases": [],
         "name": "Paraguay"
       },
       {
-        "aliases": [],
         "code": "QA",
+        "display_aliases": [],
         "name": "Qatar"
       },
       {
-        "aliases": [],
         "code": "QO",
+        "display_aliases": [],
         "name": "Outlying Oceania"
       },
       {
-        "aliases": [],
         "code": "RE",
+        "display_aliases": [],
         "name": "Réunion"
       },
       {
-        "aliases": [],
         "code": "RO",
+        "display_aliases": [],
         "name": "Romania"
       },
       {
-        "aliases": [],
         "code": "RS",
+        "display_aliases": [],
         "name": "Serbia"
       },
       {
-        "aliases": [],
         "code": "RU",
+        "display_aliases": [],
         "name": "Russia"
       },
       {
-        "aliases": [],
         "code": "RW",
+        "display_aliases": [],
         "name": "Rwanda"
       },
       {
-        "aliases": [],
         "code": "SA",
+        "display_aliases": [],
         "name": "Saudi Arabia"
       },
       {
-        "aliases": [],
         "code": "SB",
+        "display_aliases": [],
         "name": "Solomon Islands"
       },
       {
-        "aliases": [],
         "code": "SC",
+        "display_aliases": [],
         "name": "Seychelles"
       },
       {
-        "aliases": [],
         "code": "SD",
+        "display_aliases": [],
         "name": "Sudan"
       },
       {
-        "aliases": [],
         "code": "SE",
+        "display_aliases": [],
         "name": "Sweden"
       },
       {
-        "aliases": [],
         "code": "SG",
+        "display_aliases": [],
         "name": "Singapore"
       },
       {
-        "aliases": [
-          "St. Helena",
-          "short"
-        ],
         "code": "SH",
+        "display_aliases": [
+          "St. Helena"
+        ],
         "name": "St. Helena, Ascension & Tristan da Cunha"
       },
       {
-        "aliases": [],
         "code": "SI",
+        "display_aliases": [],
         "name": "Slovenia"
       },
       {
-        "aliases": [],
         "code": "SJ",
+        "display_aliases": [],
         "name": "Svalbard & Jan Mayen"
       },
       {
-        "aliases": [],
         "code": "SK",
+        "display_aliases": [],
         "name": "Slovakia"
       },
       {
-        "aliases": [],
         "code": "SL",
+        "display_aliases": [],
         "name": "Sierra Leone"
       },
       {
-        "aliases": [],
         "code": "SM",
+        "display_aliases": [],
         "name": "San Marino"
       },
       {
-        "aliases": [],
         "code": "SN",
+        "display_aliases": [],
         "name": "Senegal"
       },
       {
-        "aliases": [],
         "code": "SO",
+        "display_aliases": [],
         "name": "Somalia"
       },
       {
-        "aliases": [],
         "code": "SR",
+        "display_aliases": [],
         "name": "Suriname"
       },
       {
-        "aliases": [],
         "code": "SS",
+        "display_aliases": [],
         "name": "South Sudan"
       },
       {
-        "aliases": [],
         "code": "ST",
+        "display_aliases": [],
         "name": "São Tomé & Príncipe"
       },
       {
-        "aliases": [],
         "code": "SV",
+        "display_aliases": [],
         "name": "El Salvador"
       },
       {
-        "aliases": [],
         "code": "SX",
+        "display_aliases": [],
         "name": "Sint Maarten"
       },
       {
-        "aliases": [],
         "code": "SY",
+        "display_aliases": [],
         "name": "Syria"
       },
       {
-        "aliases": [
-          "Swaziland",
-          "variant"
-        ],
         "code": "SZ",
+        "display_aliases": [
+          "Swaziland"
+        ],
         "name": "Eswatini"
       },
       {
-        "aliases": [],
         "code": "TA",
+        "display_aliases": [],
         "name": "Tristan da Cunha"
       },
       {
-        "aliases": [],
         "code": "TC",
+        "display_aliases": [],
         "name": "Turks & Caicos Islands"
       },
       {
-        "aliases": [],
         "code": "TD",
+        "display_aliases": [],
         "name": "Chad"
       },
       {
-        "aliases": [
-          "French Southern Territories",
-          "short"
-        ],
         "code": "TF",
+        "display_aliases": [
+          "French Southern Territories"
+        ],
         "name": "French Southern and Antarctic Lands"
       },
       {
-        "aliases": [],
         "code": "TG",
+        "display_aliases": [],
         "name": "Togo"
       },
       {
-        "aliases": [],
         "code": "TH",
+        "display_aliases": [],
         "name": "Thailand"
       },
       {
-        "aliases": [],
         "code": "TJ",
+        "display_aliases": [],
         "name": "Tajikistan"
       },
       {
-        "aliases": [],
         "code": "TK",
+        "display_aliases": [],
         "name": "Tokelau"
       },
       {
-        "aliases": [
-          "East Timor",
-          "variant"
-        ],
         "code": "TL",
+        "display_aliases": [
+          "East Timor"
+        ],
         "name": "Timor-Leste"
       },
       {
-        "aliases": [],
         "code": "TM",
+        "display_aliases": [],
         "name": "Turkmenistan"
       },
       {
-        "aliases": [],
         "code": "TN",
+        "display_aliases": [],
         "name": "Tunisia"
       },
       {
-        "aliases": [],
         "code": "TO",
+        "display_aliases": [],
         "name": "Tonga"
       },
       {
-        "aliases": [
-          "Turkey",
-          "variant"
-        ],
         "code": "TR",
+        "display_aliases": [
+          "Turkey"
+        ],
         "name": "Türkiye"
       },
       {
-        "aliases": [],
         "code": "TT",
+        "display_aliases": [],
         "name": "Trinidad & Tobago"
       },
       {
-        "aliases": [],
         "code": "TV",
+        "display_aliases": [],
         "name": "Tuvalu"
       },
       {
-        "aliases": [],
         "code": "TW",
+        "display_aliases": [],
         "name": "Taiwan"
       },
       {
-        "aliases": [],
         "code": "TZ",
+        "display_aliases": [],
         "name": "Tanzania"
       },
       {
-        "aliases": [],
         "code": "UA",
+        "display_aliases": [],
         "name": "Ukraine"
       },
       {
-        "aliases": [],
         "code": "UG",
+        "display_aliases": [],
         "name": "Uganda"
       },
       {
-        "aliases": [],
         "code": "UM",
+        "display_aliases": [],
         "name": "U.S. Outlying Islands"
       },
       {
-        "aliases": [
-          "UN",
-          "short"
-        ],
         "code": "UN",
+        "display_aliases": [
+          "UN"
+        ],
         "name": "United Nations"
       },
       {
-        "aliases": [
-          "US",
-          "short"
-        ],
         "code": "US",
+        "display_aliases": [
+          "US"
+        ],
         "name": "United States"
       },
       {
-        "aliases": [],
         "code": "UY",
+        "display_aliases": [],
         "name": "Uruguay"
       },
       {
-        "aliases": [],
         "code": "UZ",
+        "display_aliases": [],
         "name": "Uzbekistan"
       },
       {
-        "aliases": [],
         "code": "VA",
+        "display_aliases": [],
         "name": "Vatican City"
       },
       {
-        "aliases": [],
         "code": "VC",
+        "display_aliases": [],
         "name": "St. Vincent & Grenadines"
       },
       {
-        "aliases": [],
         "code": "VE",
+        "display_aliases": [],
         "name": "Venezuela"
       },
       {
-        "aliases": [],
         "code": "VG",
+        "display_aliases": [],
         "name": "British Virgin Islands"
       },
       {
-        "aliases": [],
         "code": "VI",
+        "display_aliases": [],
         "name": "U.S. Virgin Islands"
       },
       {
-        "aliases": [],
         "code": "VN",
+        "display_aliases": [],
         "name": "Vietnam"
       },
       {
-        "aliases": [],
         "code": "VU",
+        "display_aliases": [],
         "name": "Vanuatu"
       },
       {
-        "aliases": [],
         "code": "WF",
+        "display_aliases": [],
         "name": "Wallis & Futuna"
       },
       {
-        "aliases": [],
         "code": "WS",
+        "display_aliases": [],
         "name": "Samoa"
       },
       {
-        "aliases": [],
         "code": "XA",
+        "display_aliases": [],
         "name": "Pseudo-Accents"
       },
       {
-        "aliases": [],
         "code": "XB",
+        "display_aliases": [],
         "name": "Pseudo-Bidi"
       },
       {
-        "aliases": [],
         "code": "XK",
+        "display_aliases": [],
         "name": "Kosovo"
       },
       {
-        "aliases": [],
         "code": "YE",
+        "display_aliases": [],
         "name": "Yemen"
       },
       {
-        "aliases": [],
         "code": "YT",
+        "display_aliases": [],
         "name": "Mayotte"
       },
       {
-        "aliases": [],
         "code": "ZA",
+        "display_aliases": [],
         "name": "South Africa"
       },
       {
-        "aliases": [],
         "code": "ZM",
+        "display_aliases": [],
         "name": "Zambia"
       },
       {
-        "aliases": [],
         "code": "ZW",
+        "display_aliases": [],
         "name": "Zimbabwe"
       },
       {
-        "aliases": [],
         "code": "ZZ",
+        "display_aliases": [],
         "name": "Unknown Region"
       }
     ]
   },
   "license": "Unicode-3.0",
   "sha256": {
-    "currencies": "29cf4eb9c0ec3d4c96c3d5d0b287773790d2a502bfb5b77c417b1d6b3aee2d4b",
-    "languages": "adbfaf455cd76f429cc20303dd2072276ac3ce57199b4585eafe288a73ff8523",
-    "territories": "a093e3bb9dc571dd2bcb4decdc6838c8d69955a02d594b2d23e900cdcf2fedb2"
+    "currencies": "ee8e2c4826975c1cab91676f13a2eb4c8da4093d42adae8d525ef4e40f23f64d",
+    "languages": "67bc4d4b9e6979117ffe0670670b6a95f97242bb363dca439bd896c417502f5f",
+    "territories": "996d3b5f829b76b1e58f5e09fffb3c6e4be963c781622ad88e518c6dec2e5741"
   },
   "source": "https://github.com/unicode-org/cldr/tree/release-49/common",
+  "source_sha256": {
+    "en.xml": "f8cbf26964d0e349fc96d9e5a56292edcbaab25c8e64177ca4f111773dfb79cf",
+    "supplementalData.xml": "745150ec1408d50e1a272b65654a5dd645f3e60f5cc2898b576f725b28538d1a"
+  },
   "version": "49"
 }

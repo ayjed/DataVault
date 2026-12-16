@@ -25,6 +25,10 @@ record = User.load({"name": "Ada", "age": 37, "address": {"city": "Lagos"}, "tag
 
 `territory("NG")`, `language("en")`, and `currency("USD")` provide offline CLDR 49 English names for 295 territories, 668 language identifiers, and 153 current tender currencies. `datasets()` reports each table's version, source, Unicode-3.0 license, row count, and content digest. This English-only snapshot rejects other locales instead of silently inventing a fallback. CLDR identifiers and names are useful reference metadata; they are not a claim of ISO certification. The upstream license notice is included in the package. See `tools/generate_cldr_snapshot.py` for pinned inputs and integrity checks.
 
+## Query and normalization
+
+`get_path(record, "/items/0/name")` reads JSON Pointer paths and returns the `MISSING` sentinel for an absent value, keeping it distinct from JSON `null`. `filter_records`, explicit `Predicate` operators, stable `sort_records`, `project_record`, and lazy `paginate` work on ordinary mappings and iterables without evaluating query text. `normalize_text` exposes Unicode NFC/NFKC, trimming, whitespace folding, and case folding as opt-in choices. `normalize_keys` applies key normalization recursively and raises on collisions rather than losing data. CLDR display-name variants are preserved as display aliases; only stable record codes are used for identifier lookup.
+
 Supported constraints include required/nullable fields, defaults, types, choices, numeric bounds, string lengths, array item counts, object property counts, regular-expression patterns, nested schemas, and typed arrays. Python `bool` is never accepted as an integer. Numeric bounds reject non-finite floats. Defaults are validated and deep-copied before use.
 
 ## Development

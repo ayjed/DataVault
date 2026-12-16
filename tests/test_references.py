@@ -32,6 +32,7 @@ def test_global_reference_lookup_is_canonical_and_case_insensitive() -> None:
     assert language("en")["name"] == "English"
     assert currency("usd")["name"] == "US Dollar"
     assert territory("not-a-territory") is None
+    assert territory("Turkey") is None  # display-name variants are not identifier aliases
 
 
 def test_reference_lookup_does_not_silently_fallback_locales() -> None:

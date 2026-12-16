@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Preserve typed JSON Schema size bounds and report nested schema compatibility changes.
+- Add offline CLDR 49 territory, language, and currency lookups with bundled licensing and integrity metadata.
+- Add JSON Pointer access, explicit in-memory predicates, stable sorting, projection, and lazy pagination.
+- Add opt-in Unicode normalization and collision-safe recursive mapping key normalization.
+
 ## 0.1.0
 
 - Add typed field and schema definitions for mapping records.
