@@ -93,3 +93,17 @@ def test_schema_comparison_reports_new_constraints_only_for_their_instance_type(
     old = Schema({"label": Field(str, min_length=1)})
     new = Schema({"label": Field(str, min_length=2)})
     assert compare_schemas(old, new)[0].kind == "min_length_tightened"
+
+
+def test_schema_comparison_tracks_const_changes_and_json_enum_types() -> None:
+    added = compare_schemas(Schema({"value": Field()}), Schema({"value": Field(const=True)}))
+    assert [(change.kind, change.breaking) for change in added] == [("const_added", True)]
+    changed = compare_schemas(
+        Schema({"value": Field(const=1)}), Schema({"value": Field(const=True)})
+    )
+    assert [(change.kind, change.breaking) for change in changed] == [("const_changed", True)]
+    enum_change = compare_schemas(
+        Schema({"value": Field(choices=(True,))}),
+        Schema({"value": Field(choices=(1,))}),
+    )
+    assert [(change.kind, change.breaking) for change in enum_change] == [("choices_removed", True)]

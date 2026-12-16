@@ -4,6 +4,7 @@
 
 - Preserve typed JSON Schema size bounds and report nested schema compatibility changes.
 - Resolve local acyclic JSON Schema `$defs` references and reject unsupported reference forms explicitly.
+- Import/export JSON Schema property `const` constraints and compare enum values using JSON type semantics.
 - Add offline CLDR 49 territory, language, and currency lookups with bundled licensing and integrity metadata.
 - Add JSON Pointer access, explicit in-memory predicates, stable sorting, projection, and lazy pagination.
 - Add opt-in Unicode normalization and collision-safe recursive mapping key normalization.

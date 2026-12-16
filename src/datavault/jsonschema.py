@@ -21,6 +21,7 @@ SUPPORTED = {
     "additionalProperties",
     "items",
     "enum",
+    "const",
     "minimum",
     "maximum",
     "minLength",
@@ -94,6 +95,8 @@ def _read_object(
     _check_keywords(document)
     if document.get("type", "object") != "object":
         raise ValueError("the root JSON Schema type must be object")
+    if "const" in document or "enum" in document:
+        raise ValueError("root const and enum assertions are not supported")
     properties = document.get("properties", {})
     required = document.get("required", [])
     if not isinstance(properties, Mapping) or not isinstance(required, list):
@@ -159,6 +162,7 @@ def _read_field(
         "min_properties": document.get("minProperties"),
         "max_properties": document.get("maxProperties"),
         "pattern": document.get("pattern"),
+        "const": document.get("const", _MISSING),
         "schema": nested,
         "items": item_spec,
     }
@@ -202,6 +206,8 @@ def _write_field(spec: Field) -> dict[str, Any]:
         result["items"] = _write_field(spec.items)
     if spec.choices is not None:
         result["enum"] = list(spec.choices)
+    if spec.const is not _MISSING:
+        result["const"] = spec.const
     for source, target in (
         ("minimum", "minimum"),
         ("maximum", "maximum"),
