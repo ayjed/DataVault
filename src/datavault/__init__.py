@@ -20,6 +20,7 @@ from .interchange import (
     write_tsv,
 )
 from .jsonschema import from_json_schema, to_json_schema
+from .locales import normalize_locale_tag
 from .normalize import (
     NormalizationCollisionError,
     NormalizationLossError,
@@ -84,6 +85,7 @@ __all__ = [
     "iter_ndjson",
     "iter_tsv",
     "normalize_keys",
+    "normalize_locale_tag",
     "normalize_date",
     "normalize_datetime",
     "normalize_decimal",

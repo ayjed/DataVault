@@ -12,6 +12,7 @@ from datavault import (
     normalize_datetime,
     normalize_decimal,
     normalize_keys,
+    normalize_locale_tag,
     normalize_text,
 )
 
@@ -23,6 +24,33 @@ def test_text_normalization_is_explicit_and_composable() -> None:
         normalize_text("x", form="NFKC_CF")
     with pytest.raises(TypeError):
         normalize_text(7)  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize(
+    ("source", "expected"),
+    [
+        ("EN-latn-us", "en-Latn-US"),
+        ("zh-hant-tw-u-ca-gregory", "zh-Hant-TW-u-ca-gregory"),
+        ("de-1901-x-phonebk", "de-1901-x-phonebk"),
+        ("x-PRIVATE", "x-private"),
+        ("EN-gb-OED", "en-GB-oed"),
+    ],
+)
+def test_locale_tag_normalization_changes_syntax_casing_only(source: str, expected: str) -> None:
+    assert normalize_locale_tag(source) == expected
+
+
+@pytest.mark.parametrize(
+    "source",
+    ["", "en_US", "e", "en--US", "en-abcde-abcde", "en-u", "en-a-foo-a-bar", "x"],
+)
+def test_locale_tag_normalization_rejects_malformed_tags(source: str) -> None:
+    with pytest.raises(ValueError, match="locale tag"):
+        normalize_locale_tag(source)
+
+
+def test_locale_tag_normalization_does_not_resolve_deprecated_aliases() -> None:
+    assert normalize_locale_tag("iw-IL") == "iw-IL"
 
 
 def test_key_normalization_recurses_and_rejects_collisions() -> None:
