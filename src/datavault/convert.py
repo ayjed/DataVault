@@ -245,11 +245,13 @@ def from_jsonable(value: Any, target_type: Any, *, bytes_encoding: str | None = 
             if extra:
                 raise fail(item, path, f"unknown field(s): {sorted(map(str, extra))!r}")
             if is_typeddict(expected):
-                required = {
-                    key
-                    for key, hint in hints.items()
-                    if getattr(get_origin(hint), "__name__", "") != "NotRequired"
-                }
+                required = set(getattr(expected, "__required_keys__", set()))
+                for key, hint in hints.items():
+                    wrapper = getattr(get_origin(hint), "__name__", "")
+                    if wrapper == "NotRequired":
+                        required.discard(key)
+                    elif wrapper == "Required":
+                        required.add(key)
                 missing = required.difference(item)
                 if missing:
                     raise fail(item, path, f"missing required field(s): {sorted(missing)!r}")
