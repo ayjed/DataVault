@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Any
 
+from .paths import split_pointer
 from .schema import _MISSING, Field, Schema
 
 TYPE_MAP: dict[str, type[Any]] = {
@@ -33,15 +34,63 @@ SUPPORTED = {
     "title",
     "description",
     "$schema",
+    "$comment",
+    "$defs",
+    "$ref",
 }
 
 
 def from_json_schema(document: Mapping[str, Any], *, name: str = "Record") -> Schema:
-    """Build a schema from the supported JSON Schema object subset."""
-    return _read_object(document, name)
+    """Build a schema from the supported JSON Schema object subset.
+
+    Local acyclic references into the root ``$defs`` object are expanded.
+    External references, recursive references, and validation siblings of
+    ``$ref`` are rejected rather than being silently ignored.
+    """
+    definitions = document.get("$defs", {})
+    if not isinstance(definitions, Mapping):
+        raise ValueError("$defs must be an object")
+    return _read_object(document, name, document, frozenset())
 
 
-def _read_object(document: Mapping[str, Any], name: str) -> Schema:
+def _resolve_ref(
+    document: Mapping[str, Any],
+    registry: Mapping[str, Any],
+    active: frozenset[str],
+) -> tuple[Mapping[str, Any], frozenset[str]]:
+    if "$ref" not in document:
+        return document, active
+    ref = document["$ref"]
+    if not isinstance(ref, str) or not ref.startswith("#/"):
+        raise ValueError("only local JSON Schema references are supported")
+    try:
+        parts = split_pointer(ref[1:])
+    except ValueError as exc:
+        raise ValueError(f"invalid local JSON Schema reference: {ref!r}") from exc
+    if len(parts) < 2 or parts[0] != "$defs":
+        raise ValueError("$ref must point into the root $defs object")
+    siblings = set(document).difference({"$ref", "$comment", "title", "description"})
+    if siblings:
+        raise ValueError("$ref validation siblings are unsupported: " + ", ".join(sorted(siblings)))
+    if ref in active:
+        raise ValueError(f"recursive JSON Schema reference is unsupported: {ref}")
+    target: Any = registry
+    for part in parts:
+        if not isinstance(target, Mapping) or part not in target:
+            raise ValueError(f"unresolved local JSON Schema reference: {ref}")
+        target = target[part]
+    if not isinstance(target, Mapping):
+        raise ValueError(f"referenced schema must be an object: {ref}")
+    return _resolve_ref(target, registry, active | {ref})
+
+
+def _read_object(
+    document: Mapping[str, Any],
+    name: str,
+    registry: Mapping[str, Any],
+    active_refs: frozenset[str],
+) -> Schema:
+    document, active_refs = _resolve_ref(document, registry, active_refs)
     _check_keywords(document)
     if document.get("type", "object") != "object":
         raise ValueError("the root JSON Schema type must be object")
@@ -55,7 +104,10 @@ def _read_object(document: Mapping[str, Any], name: str) -> Schema:
     unknown = required_set.difference(properties)
     if unknown:
         raise ValueError(f"required properties are not defined: {sorted(unknown)!r}")
-    fields = {key: _read_field(spec, key in required_set) for key, spec in properties.items()}
+    fields = {
+        key: _read_field(spec, key in required_set, registry, active_refs)
+        for key, spec in properties.items()
+    }
     additional = document.get("additionalProperties", False)
     if not isinstance(additional, bool):
         raise ValueError("additionalProperties must be a boolean")
@@ -65,9 +117,15 @@ def _read_object(document: Mapping[str, Any], name: str) -> Schema:
     return Schema(fields, name=actual_name, additional_properties=additional)
 
 
-def _read_field(document: Any, required: bool) -> Field:
+def _read_field(
+    document: Any,
+    required: bool,
+    registry: Mapping[str, Any],
+    active_refs: frozenset[str],
+) -> Field:
     if not isinstance(document, Mapping):
         raise ValueError("each property schema must be an object")
+    document, active_refs = _resolve_ref(document, registry, active_refs)
     _check_keywords(document)
     type_name = document.get("type")
     nullable = False
@@ -80,9 +138,11 @@ def _read_field(document: Any, required: bool) -> Field:
     if type_name is not None and type_name not in TYPE_MAP:
         raise ValueError(f"unsupported JSON Schema type: {type_name!r}")
     python_type = TYPE_MAP.get(type_name) if isinstance(type_name, str) else None
-    nested = _read_object(document, "Nested") if type_name == "object" else None
+    nested = (
+        _read_object(document, "Nested", registry, active_refs) if type_name == "object" else None
+    )
     item_spec = (
-        _read_field(document["items"], True)
+        _read_field(document["items"], True, registry, active_refs)
         if type_name == "array" and "items" in document
         else None
     )
