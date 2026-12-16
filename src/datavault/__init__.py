@@ -23,6 +23,7 @@ from .paths import MISSING, escape_token, get_path, split_pointer
 from .query import Predicate, SortKey, filter_records, paginate, project_record, sort_records
 from .references import DatasetInfo, currency, datasets, language, territory
 from .schema import Field, RecordValidationError, Schema, ValidationIssue
+from .timezones import TimeZone, timezone, timezones
 
 __all__ = [
     "Field",
@@ -40,6 +41,7 @@ __all__ = [
     "Schema",
     "SchemaChange",
     "SortKey",
+    "TimeZone",
     "ValidationIssue",
     "compare_schemas",
     "currency",
@@ -61,6 +63,8 @@ __all__ = [
     "sort_records",
     "split_pointer",
     "territory",
+    "timezone",
+    "timezones",
     "write_csv",
     "write_json",
     "write_ndjson",

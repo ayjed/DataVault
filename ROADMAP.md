@@ -37,7 +37,7 @@ DataVault is a structured-data library, not a bundled copy of every public datas
 - [ ] Bundle compact CLDR territory/currency/language identifiers and names with aliases; distinguish canonical codes, deprecated aliases and localized display names.
 - [ ] Validate uniqueness, parent links, alpha/numeric code shapes, stable keys, expected record counts and upstream release metadata during generation.
 - [ ] Add locale-aware lookup without silently guessing locale fallback; expose deterministic fallback chains explicitly.
-- [ ] Add an IANA time-zone name/link index, and clearly delegate offset/DST computation to the platform `zoneinfo` database.
+- [x] Add an IANA time-zone name/link index, and clearly delegate offset/DST computation to the platform `zoneinfo` database.
 - [ ] Add optional OurAirports import for countries, regions and airports with provenance on every export, stable identifiers, and the non-authoritative-data warning.
 - [ ] Add dataset update automation that creates a reviewable diff, never updates from a floating URL without recording the resolved version/hash.
 

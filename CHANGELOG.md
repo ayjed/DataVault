@@ -9,6 +9,7 @@
 - Add streaming NDJSON/CSV readers and JSON/NDJSON/CSV writers with schema checks and atomic path exports.
 - Convert dataclasses, enums, UUIDs, date/time, finite decimals, and explicitly encoded bytes to interoperable JSON values.
 - Reconstruct typed Python records from JSON-compatible values with strict conversion and JSON Pointer errors.
+- Add a pinned IANA tzdb time-zone identifier index with canonical link resolution and license/provenance metadata.
 - Add an opt-in streaming OurAirports CSV importer with file provenance, integrity and coordinate validation.
 
 ## 0.1.0
