@@ -5,12 +5,39 @@ from __future__ import annotations
 import unicodedata
 from collections.abc import Mapping
 from dataclasses import dataclass
+from datetime import date, datetime, timedelta, timezone, tzinfo
+from decimal import (
+    ROUND_05UP,
+    ROUND_CEILING,
+    ROUND_DOWN,
+    ROUND_FLOOR,
+    ROUND_HALF_DOWN,
+    ROUND_HALF_EVEN,
+    ROUND_HALF_UP,
+    ROUND_UP,
+    Decimal,
+    InvalidOperation,
+)
 from types import MappingProxyType
 from typing import Any, Literal, overload
 
 from .paths import escape_token
 
 NormalizationForm = Literal["NFC", "NFD", "NFKC", "NFKD"]
+_ROUNDING_MODES = {
+    "ROUND_05UP": ROUND_05UP,
+    "ROUND_CEILING": ROUND_CEILING,
+    "ROUND_DOWN": ROUND_DOWN,
+    "ROUND_FLOOR": ROUND_FLOOR,
+    "ROUND_HALF_DOWN": ROUND_HALF_DOWN,
+    "ROUND_HALF_EVEN": ROUND_HALF_EVEN,
+    "ROUND_HALF_UP": ROUND_HALF_UP,
+    "ROUND_UP": ROUND_UP,
+}
+
+
+class NormalizationLossError(ValueError):
+    """A requested normalization would lose information without opt-in."""
 
 
 class NormalizationCollisionError(ValueError):
@@ -55,6 +82,116 @@ def normalize_text(
     if casefold:
         result = result.casefold()
     return result
+
+
+def normalize_decimal(
+    value: int | float | str | Decimal,
+    *,
+    scale: int | None = None,
+    rounding: str | None = None,
+    allow_lossy: bool = False,
+) -> Decimal:
+    """Convert to finite ``Decimal`` and optionally quantize under explicit policy.
+
+    Binary floats and scale changes are rejected unless ``allow_lossy=True``.
+    Rounding modes use the standard ``decimal`` names such as ``ROUND_HALF_UP``.
+    """
+    if isinstance(value, bool) or not isinstance(value, (int, float, str, Decimal)):
+        raise TypeError("normalize_decimal requires int, float, str, or Decimal")
+    if isinstance(value, float) and not allow_lossy:
+        raise NormalizationLossError("float conversion requires allow_lossy=True")
+    if isinstance(value, str) and value != value.strip():
+        raise ValueError("decimal strings must not contain surrounding whitespace")
+    try:
+        result = Decimal(str(value))
+    except InvalidOperation as exc:
+        raise ValueError(f"invalid decimal value: {value!r}") from exc
+    if not result.is_finite():
+        raise ValueError("decimal value must be finite")
+    if scale is None:
+        if rounding is not None:
+            raise ValueError("rounding requires an explicit scale")
+        return result
+    if isinstance(scale, bool):
+        raise ValueError("scale must be a non-negative integer")
+    if not isinstance(scale, int):
+        raise TypeError("scale must be an integer")
+    if scale < 0:
+        raise ValueError("scale must be a non-negative integer")
+    if rounding is not None and rounding not in _ROUNDING_MODES:
+        raise ValueError(f"unsupported rounding mode: {rounding!r}")
+    rounding_mode = ROUND_HALF_EVEN if rounding is None else _ROUNDING_MODES[rounding]
+    try:
+        quantized = result.quantize(Decimal(1).scaleb(-scale), rounding=rounding_mode)
+    except InvalidOperation as exc:
+        raise ValueError("decimal cannot be represented at the requested scale") from exc
+    if quantized != result:
+        if rounding is None:
+            raise ValueError("a rounding mode is required when reducing decimal scale")
+        if not allow_lossy:
+            raise NormalizationLossError(
+                f"scale {scale} would change {result}; pass allow_lossy=True to round"
+            )
+    return quantized
+
+
+def normalize_date(value: date | str) -> date:
+    """Return a date from a date object or canonical ``YYYY-MM-DD`` string."""
+    if isinstance(value, datetime):
+        raise TypeError("datetime-to-date conversion is lossy; choose the date explicitly")
+    if isinstance(value, date):
+        return value
+    if not isinstance(value, str):
+        raise TypeError("normalize_date requires a date or ISO date string")
+    try:
+        result = date.fromisoformat(value)
+    except ValueError as exc:
+        raise ValueError(f"invalid ISO date: {value!r}") from exc
+    if result.isoformat() != value:
+        raise ValueError("date strings must use canonical YYYY-MM-DD form")
+    return result
+
+
+def normalize_datetime(
+    value: datetime | str,
+    *,
+    assume_timezone: tzinfo | None = None,
+    target_timezone: tzinfo = timezone.utc,
+) -> datetime:
+    """Parse an ISO datetime and convert it to a timezone-aware target.
+
+    Naive values require an explicit timezone. Ambiguous or nonexistent local
+    times are rejected; callers can provide an aware datetime with an explicit
+    ``fold`` choice when their timezone has a repeated wall-clock interval.
+    """
+    if isinstance(value, str):
+        try:
+            value = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError as exc:
+            raise ValueError(f"invalid ISO datetime: {value!r}") from exc
+    if not isinstance(value, datetime):
+        raise TypeError("normalize_datetime requires a datetime or ISO datetime string")
+    if not isinstance(target_timezone, tzinfo):
+        raise TypeError("target_timezone must be a tzinfo instance")
+    if value.utcoffset() is None:
+        if assume_timezone is None:
+            raise ValueError("naive datetimes require assume_timezone")
+        if not isinstance(assume_timezone, tzinfo):
+            raise TypeError("assume_timezone must be a tzinfo instance")
+        if value.replace(tzinfo=assume_timezone).utcoffset() is None:
+            raise ValueError("assume_timezone must provide a UTC offset")
+        candidates: dict[timedelta | None, datetime] = {}
+        for fold in (0, 1):
+            candidate = value.replace(tzinfo=assume_timezone, fold=fold)
+            round_trip = candidate.astimezone(timezone.utc).astimezone(assume_timezone)
+            if round_trip.replace(tzinfo=None) == value:
+                candidates[candidate.utcoffset()] = candidate
+        if not candidates:
+            raise ValueError("naive datetime falls in a nonexistent local time")
+        if len(candidates) > 1:
+            raise ValueError("naive datetime is ambiguous; provide an aware datetime with fold")
+        value = next(iter(candidates.values()))
+    return value.astimezone(target_timezone)
 
 
 @overload

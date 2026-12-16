@@ -1,8 +1,19 @@
 from __future__ import annotations
 
+from datetime import date, datetime, timedelta, timezone
+from decimal import Decimal
+
 import pytest
 
-from datavault import NormalizationCollisionError, normalize_keys, normalize_text
+from datavault import (
+    NormalizationCollisionError,
+    NormalizationLossError,
+    normalize_date,
+    normalize_datetime,
+    normalize_decimal,
+    normalize_keys,
+    normalize_text,
+)
 
 
 def test_text_normalization_is_explicit_and_composable() -> None:
@@ -38,3 +49,40 @@ def test_key_normalization_can_retain_original_names_by_pointer() -> None:
         normalize_keys({"Name": 1, "name": 2}, casefold=True)
     assert error.value.original_keys == ("Name", "name")
     assert error.value.normalized_key == "name"
+
+
+def test_decimal_normalization_requires_opt_in_for_binary_float_and_rounding() -> None:
+    assert normalize_decimal("123.400") == Decimal("123.400")
+    assert normalize_decimal(12, scale=2) == Decimal("12.00")
+    with pytest.raises(NormalizationLossError, match="float conversion"):
+        normalize_decimal(0.1)
+    with pytest.raises(NormalizationLossError, match="would change"):
+        normalize_decimal("1.235", scale=2, rounding="ROUND_HALF_UP")
+    with pytest.raises(ValueError, match="rounding mode is required"):
+        normalize_decimal("1.235", scale=2, allow_lossy=True)
+    assert normalize_decimal(
+        "1.235", scale=2, rounding="ROUND_HALF_UP", allow_lossy=True
+    ) == Decimal("1.24")
+    with pytest.raises(ValueError, match="finite"):
+        normalize_decimal("NaN")
+
+
+def test_date_and_datetime_normalization_are_explicit_about_zone_and_loss() -> None:
+    assert normalize_date("2024-02-29") == date(2024, 2, 29)
+    with pytest.raises(ValueError, match="canonical"):
+        normalize_date("20240229")
+    with pytest.raises(TypeError, match="lossy"):
+        normalize_date(datetime(2024, 1, 1, 12))
+
+    with pytest.raises(ValueError, match="assume_timezone"):
+        normalize_datetime(datetime(2024, 1, 1, 12))
+    assert normalize_datetime(datetime(2024, 1, 1, 12), assume_timezone=timezone.utc) == datetime(
+        2024, 1, 1, 12, tzinfo=timezone.utc
+    )
+    assert normalize_datetime("2024-01-01T12:00:00+02:00") == datetime(
+        2024, 1, 1, 10, tzinfo=timezone.utc
+    )
+    assert normalize_datetime(
+        datetime(2024, 1, 1, 12, tzinfo=timezone(timedelta(hours=-5))),
+        target_timezone=timezone(timedelta(hours=2)),
+    ) == datetime(2024, 1, 1, 19, tzinfo=timezone(timedelta(hours=2)))
