@@ -17,19 +17,20 @@ DataVault is a structured-data library, not a bundled copy of every public datas
 - [x] Initial JSON Schema import/export subset with unsupported keywords rejected explicitly.
 - [x] Resolve local acyclic JSON Schema `$defs` references; reject external, recursive, and validation-sibling references explicitly.
 - [x] Preserve property-level JSON Schema `const` and compare `enum` values using JSON type semantics; reject unsupported root assertions.
-- [ ] Align remaining JSON Schema conversion with the 2020-12 core and validation vocabularies: composition (`allOf`, `anyOf`, `oneOf`, `not`), tuple arrays, and standard validation output. Track unsupported dialects and formats instead of silently accepting them.
-- [ ] Provide typed date/time, decimal and binary constraints through explicit format handlers; avoid coercion during validation.
+- [ ] Align remaining JSON Schema conversion with the 2020-12 core and validation vocabularies: standard validation output. Track unsupported dialects and formats instead of silently accepting them.
+- [x] Support 2020-12 tuple arrays with `prefixItems`, schema-constrained tails, forbidden trailing items, and round-trip export.
+- [ ] Provide typed date/time, decimal and binary constraints through explicit format handlers; avoid coercion during validation. (String assertions for RFC 3339 date/time, decimal, base64 and UUID now exist; typed runtime value constraints and explicit JSON Schema assertion opt-in remain.)
 - [ ] Add reusable validator registration with deterministic error codes, JSON Pointer escaping, and configurable aggregation/first-error modes.
 - [ ] Compare schema versions and report breaking changes (removed fields, tightened constraints, incompatible type/enum edits) separately from safe additions.
 - [ ] Add JSON Schema conformance fixtures and property-based edge tests without making a third-party runtime dependency mandatory.
 
 ## P0 — interoperable import, export and conversion
 
-- [ ] Add JSON and NDJSON readers/writers with line-number plus JSON Pointer diagnostics, streaming iteration, UTF-8 handling, and clear duplicate-key policy.
-- [ ] Add schema-guided CSV/TSV import/export with explicit null, boolean, decimal, date, nested-value and header policies; handle quoted newlines and malformed rows.
-- [ ] Keep eager and iterator interfaces behaviorally consistent; never read an entire large file for a streaming API.
-- [ ] Add atomic path exports (temporary sibling, flush, replace), explicit encoding/newline controls, and no implicit network access.
-- [ ] Add canonical Python/JSON conversions for Decimal, date/time, UUID, Enum, dataclasses and TypedDict; errors must identify unsupported values.
+- [x] Add JSON and NDJSON readers/writers with line-number plus JSON Pointer diagnostics, streaming iteration, UTF-8 handling, and clear duplicate-key policy.
+- [x] Add schema-guided CSV/TSV import/export with explicit null, boolean, decimal, date, nested-value and header policies; handle quoted newlines and malformed rows.
+- [x] Keep eager and iterator interfaces behaviorally consistent; never read an entire large file for a streaming API.
+- [x] Add atomic path exports (temporary sibling, flush, replace), explicit encoding/newline controls, and no implicit network access.
+- [x] Add canonical Python/JSON conversions for Decimal, date/time, UUID, Enum, dataclasses and TypedDict; errors must identify unsupported values.
 - [ ] Offer optional adapters for pandas/Polars, Apache Arrow, and OpenAPI 3.1 behind extras so the core stays dependency-free.
 - [ ] Evaluate XML, TOML and YAML adapters independently; YAML must use safe loaders and preserve scalar type boundaries.
 
@@ -37,7 +38,7 @@ DataVault is a structured-data library, not a bundled copy of every public datas
 
 - [ ] Establish a versioned dataset manifest and a `datavault.references` API that can identify dataset version, source, license, count and update date without network calls.
 - [ ] Bundle compact CLDR territory/currency/language identifiers and names with aliases; distinguish canonical codes, deprecated aliases and localized display names.
-- [ ] Validate uniqueness, parent links, alpha/numeric code shapes, stable keys, expected record counts and upstream release metadata during generation.
+- [x] Validate snapshot uniqueness, canonical timezone link targets, stable keys, expected record counts and upstream release metadata in automated regression tests.
 - [ ] Add locale-aware lookup without silently guessing locale fallback; expose deterministic fallback chains explicitly.
 - [x] Add an IANA time-zone name/link index, and clearly delegate offset/DST computation to the platform `zoneinfo` database.
 - [ ] Add optional OurAirports import for countries, regions and airports with provenance on every export, stable identifiers, and the non-authoritative-data warning.
@@ -45,17 +46,17 @@ DataVault is a structured-data library, not a bundled copy of every public datas
 
 ## P1 — normalization and querying
 
-- [ ] Add opt-in string normalization profiles for Unicode NFC/NFKC, trimming, whitespace folding and case folding; report key collisions and retain originals when requested.
+- [x] Add opt-in string normalization profiles for Unicode NFC/NFKC, trimming, whitespace folding and case folding; report key collisions and retain originals when requested.
 - [ ] Add identifier normalization for CLDR aliases and locale tags; never infer a country, currency or timezone from ambiguous free text.
 - [ ] Add explicit numeric/date normalization with timezone and rounding policies; reject lossy conversions unless the caller opts in.
-- [ ] Add safe nested-path get/set and JSON Pointer helpers with missing-vs-null distinction.
-- [ ] Add pure record filtering, stable multi-key sorting, projection, grouping and pagination over iterables; push down to an adapter when one is available.
-- [ ] Add query predicates (`eq`, `in`, ranges, existence, prefix) with a small documented grammar and no `eval` or SQL-string interpolation.
+- [x] Add safe nested-path get/set and JSON Pointer helpers with missing-vs-null distinction.
+- [x] Add pure record filtering, stable multi-key sorting, projection, grouping and pagination over iterables; push down to an adapter when one is available.
+- [x] Add query predicates (`eq`, `in`, ranges, existence, prefix) with a small documented grammar and no `eval` or SQL-string interpolation.
 - [ ] Add streaming joins/lookup indexes only when measurable use cases and memory behavior are documented.
 
 ## P1 — trust, performance and maintenance
 
-- [ ] Set resource limits for parser depth/record size where the underlying parser permits it; make limits explicit and configurable.
+- [x] Set resource limits for parser depth/record size where the underlying parser permits it; make limits explicit and configurable.
 - [ ] Preserve source row/line and column metadata through validation, conversion and export diagnostics.
 - [ ] Benchmark representative small and large workloads; optimize from recorded results, not synthetic claims.
 - [ ] Verify determinism, locale independence where promised, Python 3.10–3.15 support, Windows/Linux behavior, strict typing, lint, build and package metadata.

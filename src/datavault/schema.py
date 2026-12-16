@@ -1,14 +1,19 @@
 from __future__ import annotations
 
+import base64
+import binascii
 import copy
 import math
 import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from dataclasses import field as dataclass_field
+from datetime import date, datetime, time
+from decimal import Decimal, InvalidOperation
 from re import Pattern
 from types import MappingProxyType
 from typing import Any
+from uuid import UUID
 
 _MISSING = object()
 _SIZE_CONSTRAINTS = {
@@ -82,9 +87,16 @@ class Field:
     min_properties: int | None = None
     max_properties: int | None = None
     pattern: str | Pattern[str] | None = None
+    format: str | None = None
     schema: Schema | None = None
     items: Field | None = None
+    prefix_items: tuple[Field, ...] | None = None
+    items_allowed: bool = True
     const: Any = dataclass_field(default=_MISSING, repr=False)
+    all_of: tuple[Field, ...] | None = None
+    any_of: tuple[Field, ...] | None = None
+    one_of: tuple[Field, ...] | None = None
+    not_schema: Field | None = None
 
     def __post_init__(self) -> None:
         if self.default is not _MISSING and self.required:
@@ -121,10 +133,14 @@ class Field:
                 raise ValueError(f"{minimum_name} cannot exceed {maximum_name}")
         if self.pattern is not None and isinstance(self.pattern, str):
             object.__setattr__(self, "pattern", re.compile(self.pattern))
+        if self.format not in (None, "date", "date-time", "time", "decimal", "base64", "uuid"):
+            raise ValueError(f"unsupported format: {self.format!r}")
         if self.schema is not None and self.python_type not in (None, dict):
             raise ValueError("schema can only be used with an object field")
         if self.items is not None and self.python_type not in (None, list, tuple):
             raise ValueError("items can only be used with an array field")
+        if self.prefix_items is not None and self.python_type not in (None, list, tuple):
+            raise ValueError("prefix_items can only be used with an array field")
 
 
 @dataclass(frozen=True, slots=True)
@@ -134,6 +150,10 @@ class Schema:
     fields: Mapping[str, Field]
     name: str = "Record"
     additional_properties: bool = False
+    all_of: tuple[Schema, ...] | None = None
+    any_of: tuple[Schema, ...] | None = None
+    one_of: tuple[Schema, ...] | None = None
+    not_schema: Schema | None = None
 
     def __post_init__(self) -> None:
         copied = dict(self.fields)
@@ -161,12 +181,24 @@ class Schema:
             elif key in result and spec.schema is not None and result[key] is not None:
                 result[key] = _materialize(spec, result[key])
             elif key in result and spec.items is not None and result[key] is not None:
-                result[key] = [_materialize(spec.items, item) for item in result[key]]
+                start = len(spec.prefix_items or ())
+                result[key] = [
+                    _materialize(spec.prefix_items[index], item)
+                    if spec.prefix_items is not None and index < start
+                    else _materialize(spec.items, item)
+                    for index, item in enumerate(result[key])
+                ]
+            elif key in result and spec.prefix_items is not None and result[key] is not None:
+                result[key] = [
+                    _materialize(item_spec, item)
+                    for item_spec, item in zip(spec.prefix_items, result[key], strict=False)
+                ] + [copy.deepcopy(item) for item in result[key][len(spec.prefix_items) :]]
         return result
 
     def _validate_object(
         self, value: Any, path: tuple[str | int, ...], issues: list[ValidationIssue]
     ) -> None:
+        self._validate_object_composition(value, path, issues)
         if not isinstance(value, Mapping):
             issues.append(ValidationIssue(_pointer(path), "type", "expected an object"))
             return
@@ -192,9 +224,30 @@ class Schema:
                         )
                     )
 
+    def _validate_object_composition(
+        self, value: Any, path: tuple[str | int, ...], issues: list[ValidationIssue]
+    ) -> None:
+        pointer = _pointer(path)
+        for schema in self.all_of or ():
+            schema._validate_object(value, path, issues)
+        for branches, code, message, exact in (
+            (self.any_of, "any_of", "value must match at least one schema", False),
+            (self.one_of, "one_of", "value must match exactly one schema", True),
+        ):
+            if branches is None:
+                continue
+            matches = sum(not schema.validate(value) for schema in branches)
+            if matches == 0 or (exact and matches != 1):
+                issues.append(ValidationIssue(pointer, code, message))
+        if self.not_schema is not None and not self.not_schema.validate(value):
+            issues.append(
+                ValidationIssue(pointer, "not", "value must not match the excluded schema")
+            )
+
     def _validate_field(
         self, spec: Field, value: Any, path: tuple[str | int, ...], issues: list[ValidationIssue]
     ) -> None:
+        self._validate_field_composition(spec, value, path, issues)
         pointer = _pointer(path)
         if value is None:
             if not spec.nullable:
@@ -214,12 +267,24 @@ class Schema:
                 return
         if spec.schema is not None:
             spec.schema._validate_object(value, path, issues)
-        if spec.items is not None:
+        if spec.items is not None or spec.prefix_items is not None or not spec.items_allowed:
             if not isinstance(value, (list, tuple)):
                 issues.append(ValidationIssue(pointer, "type", "expected an array"))
             else:
+                prefix = spec.prefix_items or ()
                 for index, item in enumerate(value):
-                    self._validate_field(spec.items, item, path + (index,), issues)
+                    if index < len(prefix):
+                        self._validate_field(prefix[index], item, path + (index,), issues)
+                    elif spec.items is not None:
+                        self._validate_field(spec.items, item, path + (index,), issues)
+                    elif not spec.items_allowed:
+                        issues.append(
+                            ValidationIssue(
+                                _pointer(path + (index,)),
+                                "items",
+                                "additional array item is not allowed",
+                            )
+                        )
         if spec.choices is not None and not any(
             _json_equal(value, choice) for choice in spec.choices
         ):
@@ -271,11 +336,88 @@ class Schema:
                 issues.append(
                     ValidationIssue(pointer, "pattern", "value does not match the required pattern")
                 )
+        if (
+            spec.format is not None
+            and isinstance(value, str)
+            and not _matches_format(spec.format, value)
+        ):
+            issues.append(ValidationIssue(pointer, "format", f"value is not a valid {spec.format}"))
+
+    def _validate_field_composition(
+        self, spec: Field, value: Any, path: tuple[str | int, ...], issues: list[ValidationIssue]
+    ) -> None:
+        pointer = _pointer(path)
+        for branch in spec.all_of or ():
+            self._validate_field(branch, value, path, issues)
+        for branches, code, message, exact in (
+            (spec.any_of, "any_of", "value must match at least one schema", False),
+            (spec.one_of, "one_of", "value must match exactly one schema", True),
+        ):
+            if branches is None:
+                continue
+            matches = 0
+            for branch in branches:
+                branch_issues: list[ValidationIssue] = []
+                self._validate_field(branch, value, path, branch_issues)
+                matches += not branch_issues
+            if matches == 0 or (exact and matches != 1):
+                issues.append(ValidationIssue(pointer, code, message))
+        if spec.not_schema is not None:
+            branch_issues = []
+            self._validate_field(spec.not_schema, value, path, branch_issues)
+            if not branch_issues:
+                issues.append(
+                    ValidationIssue(pointer, "not", "value must not match the excluded schema")
+                )
 
 
 def _materialize(spec: Field, value: Any) -> Any:
     if spec.schema is not None:
         return spec.schema.load(value)
     if spec.items is not None:
-        return [_materialize(spec.items, item) for item in value]
+        start = len(spec.prefix_items or ())
+        return [
+            _materialize(spec.prefix_items[index], item)
+            if spec.prefix_items is not None and index < start
+            else _materialize(spec.items, item)
+            for index, item in enumerate(value)
+        ]
+    if spec.prefix_items is not None:
+        return [
+            _materialize(item_spec, item)
+            for item_spec, item in zip(spec.prefix_items, value, strict=False)
+        ] + [copy.deepcopy(item) for item in value[len(spec.prefix_items) :]]
     return copy.deepcopy(value)
+
+
+def _matches_format(format_name: str, value: str) -> bool:
+    """Assert supported string formats without converting or normalizing values."""
+    try:
+        if format_name == "date":
+            return (
+                bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", value))
+                and date.fromisoformat(value).isoformat() == value
+            )
+        if format_name in ("date-time", "time"):
+            if not re.fullmatch(
+                r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})"
+                if format_name == "date-time"
+                else r"\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})",
+                value,
+            ):
+                return False
+            parser = datetime.fromisoformat if format_name == "date-time" else time.fromisoformat
+            parser(value.replace("Z", "+00:00"))
+            return True
+        if format_name == "decimal":
+            if not re.fullmatch(r"-?(?:0|[1-9]\d*)(?:\.\d+)?", value):
+                return False
+            return Decimal(value).is_finite()
+        if format_name == "base64":
+            base64.b64decode(value, validate=True)
+            return True
+        if format_name == "uuid":
+            return str(UUID(value)) == value.lower()
+    except (ValueError, InvalidOperation, binascii.Error):
+        return False
+    return False

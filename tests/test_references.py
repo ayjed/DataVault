@@ -66,3 +66,25 @@ def test_iana_timezone_snapshot_has_versioned_integrity_and_license() -> None:
     assert info.records == catalog["zones"] + catalog["links"]
     assert info.sha256 == hashlib.sha256(encoded).hexdigest()
     assert len(catalog["source_sha256"]) == 11
+
+
+def test_reference_snapshots_have_unique_keys_and_resolvable_timezone_links() -> None:
+    cldr = json.loads(files("datavault").joinpath("data/cldr-49.json").read_text(encoding="utf-8"))
+    assert cldr["license"] == "Unicode-3.0"
+    assert cldr["version"] == "49"
+    for records in cldr["datasets"].values():
+        codes = [record["code"] for record in records]
+        assert len(codes) == len(set(codes))
+        assert all(
+            record["name"] and isinstance(record["display_aliases"], list) for record in records
+        )
+
+    from datavault.timezones import _catalog
+
+    timezone_catalog = _catalog()
+    rows = timezone_catalog["records"]
+    links = {record["id"]: record["canonical"] for record in rows}
+    identifiers = set(links)
+    assert len(identifiers) == len(rows)
+    assert all(canonical in identifiers for canonical in links.values())
+    assert all(links[canonical] == canonical for canonical in links.values())

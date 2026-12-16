@@ -13,9 +13,11 @@ from datavault import (
     iter_csv,
     iter_json,
     iter_ndjson,
+    iter_tsv,
     write_csv,
     write_json,
     write_ndjson,
+    write_tsv,
 )
 
 PERSON = Schema(
@@ -128,3 +130,48 @@ def test_csv_writer_formats_decimal_cells_without_float_loss() -> None:
     assert list(iter_csv(io.StringIO(stream.getvalue()))) == [
         {"amount": "12345678901234567890.123"}
     ]
+
+
+def test_tsv_round_trip_preserves_quotes_newlines_and_schema_types() -> None:
+    record = {"name": "Ada\tLovelace\nAnalyst", "age": 37, "active": True}
+    stream = io.StringIO()
+    write_tsv([record], stream, columns=["name", "age", "active"], atomic=False)
+    assert list(
+        iter_tsv(
+            io.StringIO(stream.getvalue()),
+            schema=Schema({"name": Field(str), "age": Field(int), "active": Field(bool)}),
+        )
+    ) == [record]
+    with pytest.raises(DataFormatError) as error:
+        list(iter_tsv(io.StringIO("x\tx\n1\t2\n")))
+    assert error.value.format == "TSV"
+
+
+def test_streaming_readers_enforce_input_record_and_depth_limits() -> None:
+    with pytest.raises(DataFormatError, match="input byte limit"):
+        list(iter_json(io.StringIO('[{"x":1},{"x":2}]'), max_bytes=8))
+    with pytest.raises(DataFormatError, match="record byte limit"):
+        list(iter_json(io.StringIO('[{"value":"long"}]'), max_record_bytes=8))
+    with pytest.raises(DataFormatError, match="nesting depth"):
+        list(iter_json(io.StringIO('[{"a":{"b":1}}]'), max_depth=1))
+    with pytest.raises(DataFormatError, match="record byte limit"):
+        list(iter_ndjson(io.StringIO('{"value":"long"}\n'), max_record_bytes=8))
+    with pytest.raises(DataFormatError, match="record byte limit"):
+        list(iter_csv(io.StringIO("a\nlong\n"), max_record_bytes=4))
+
+
+def test_json_array_iteration_yields_before_reading_the_entire_stream() -> None:
+    class GuardedStream(io.StringIO):
+        def __init__(self, value: str) -> None:
+            super().__init__(value)
+            self.characters_read = 0
+
+        def read(self, size: int = -1) -> str:
+            result = super().read(size)
+            self.characters_read += len(result)
+            return result
+
+    stream = GuardedStream('[{"id":1},' + ('{"padding":true},' * 40) + '{"id":2}]')
+    records = iter_json(stream)
+    assert next(records) == {"id": 1}
+    assert stream.characters_read < 40

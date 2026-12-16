@@ -102,3 +102,33 @@ def test_schema_field_mapping_is_immutable() -> None:
     assert tuple(schema.fields) == ("value",)
     with pytest.raises(TypeError):
         schema.fields["other"] = Field(str)  # type: ignore[index]
+
+
+def test_explicit_date_decimal_base64_and_uuid_formats_are_asserted_without_coercion() -> None:
+    schema = Schema(
+        {
+            "date": Field(str, format="date"),
+            "amount": Field(str, format="decimal"),
+            "payload": Field(str, format="base64"),
+            "id": Field(str, format="uuid"),
+        }
+    )
+    valid = {
+        "date": "2024-02-29",
+        "amount": "-12345678901234567890.0001",
+        "payload": "SGVsbG8=",
+        "id": "550e8400-e29b-41d4-a716-446655440000",
+    }
+    assert schema.validate(valid) == ()
+    assert schema.load(valid) == valid
+    issues = schema.validate(
+        {"date": "2023-02-29", "amount": "1e3", "payload": "%%%", "id": "nope"}
+    )
+    assert {(issue.path, issue.code) for issue in issues} == {
+        ("/date", "format"),
+        ("/amount", "format"),
+        ("/payload", "format"),
+        ("/id", "format"),
+    }
+    with pytest.raises(ValueError, match="unsupported format"):
+        Field(str, format="guessed")
