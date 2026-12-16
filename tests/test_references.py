@@ -10,7 +10,7 @@ from datavault import currency, datasets, language, territory
 
 
 def test_bundled_cldr_tables_have_versioned_provenance_and_integrity() -> None:
-    metadata = datasets()
+    metadata = tuple(item for item in datasets() if item.name != "timezones")
     assert {item.name for item in metadata} == {"territories", "languages", "currencies"}
     assert all(item.version == "49" and item.license == "Unicode-3.0" for item in metadata)
     assert all(len(item.sha256) == 64 and item.records > 100 for item in metadata)
@@ -38,3 +38,31 @@ def test_global_reference_lookup_is_canonical_and_case_insensitive() -> None:
 def test_reference_lookup_does_not_silently_fallback_locales() -> None:
     with pytest.raises(ValueError, match="English display names"):
         territory("NG", locale="fr")
+
+
+def test_iana_timezones_resolve_canonical_names_and_links() -> None:
+    from datavault import TimeZone, timezone, timezones
+
+    assert timezone("Africa/Lagos") == TimeZone("Africa/Lagos", "Africa/Lagos")
+    assert timezone("US/Eastern") == TimeZone("US/Eastern", "America/New_York")
+    assert timezone("us/eastern") is None
+    assert timezone("Mars/Olympus") is None
+    identifiers = timezones()
+    assert len(identifiers) == 597
+    assert sum(zone.is_link for zone in identifiers) == 253
+
+
+def test_iana_timezone_snapshot_has_versioned_integrity_and_license() -> None:
+    catalog = json.loads(
+        files("datavault").joinpath("data/iana-tzdb-2026f.json").read_text(encoding="utf-8")
+    )
+    encoded = json.dumps(
+        catalog["records"], ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode()
+    info = next(item for item in datasets() if item.name == "timezones")
+    assert info.version == "2026f"
+    assert info.license == "Public domain"
+    assert info.source == "https://data.iana.org/time-zones/releases/tzdata2026f.tar.gz"
+    assert info.records == catalog["zones"] + catalog["links"]
+    assert info.sha256 == hashlib.sha256(encoded).hexdigest()
+    assert len(catalog["source_sha256"]) == 11

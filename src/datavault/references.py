@@ -30,7 +30,7 @@ def _catalog() -> dict[str, Any]:
 def datasets() -> tuple[DatasetInfo, ...]:
     """Return metadata for all included datasets without making network calls."""
     catalog = _catalog()
-    return tuple(
+    cldr = tuple(
         DatasetInfo(
             name,
             catalog["version"],
@@ -40,6 +40,19 @@ def datasets() -> tuple[DatasetInfo, ...]:
             catalog["sha256"][name],
         )
         for name, records in catalog["datasets"].items()
+    )
+    from .timezones import _catalog as timezone_catalog
+
+    tzdb = timezone_catalog()
+    return cldr + (
+        DatasetInfo(
+            "timezones",
+            tzdb["version"],
+            tzdb["license"],
+            tzdb["source"],
+            len(tzdb["records"]),
+            tzdb["sha256"],
+        ),
     )
 
 

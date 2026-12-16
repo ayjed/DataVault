@@ -1,0 +1,2411 @@
+{
+  "license": "Public domain",
+  "links": 253,
+  "records": [
+    {
+      "canonical": "Africa/Abidjan",
+      "id": "Africa/Abidjan"
+    },
+    {
+      "canonical": "Africa/Algiers",
+      "id": "Africa/Algiers"
+    },
+    {
+      "canonical": "Africa/Bissau",
+      "id": "Africa/Bissau"
+    },
+    {
+      "canonical": "Africa/Cairo",
+      "id": "Africa/Cairo"
+    },
+    {
+      "canonical": "Africa/Casablanca",
+      "id": "Africa/Casablanca"
+    },
+    {
+      "canonical": "Africa/Ceuta",
+      "id": "Africa/Ceuta"
+    },
+    {
+      "canonical": "Africa/El_Aaiun",
+      "id": "Africa/El_Aaiun"
+    },
+    {
+      "canonical": "Africa/Johannesburg",
+      "id": "Africa/Johannesburg"
+    },
+    {
+      "canonical": "Africa/Juba",
+      "id": "Africa/Juba"
+    },
+    {
+      "canonical": "Africa/Khartoum",
+      "id": "Africa/Khartoum"
+    },
+    {
+      "canonical": "Africa/Lagos",
+      "id": "Africa/Lagos"
+    },
+    {
+      "canonical": "Africa/Maputo",
+      "id": "Africa/Maputo"
+    },
+    {
+      "canonical": "Africa/Monrovia",
+      "id": "Africa/Monrovia"
+    },
+    {
+      "canonical": "Africa/Nairobi",
+      "id": "Africa/Nairobi"
+    },
+    {
+      "canonical": "Africa/Ndjamena",
+      "id": "Africa/Ndjamena"
+    },
+    {
+      "canonical": "Africa/Sao_Tome",
+      "id": "Africa/Sao_Tome"
+    },
+    {
+      "canonical": "Africa/Tripoli",
+      "id": "Africa/Tripoli"
+    },
+    {
+      "canonical": "Africa/Tunis",
+      "id": "Africa/Tunis"
+    },
+    {
+      "canonical": "Africa/Windhoek",
+      "id": "Africa/Windhoek"
+    },
+    {
+      "canonical": "America/Adak",
+      "id": "America/Adak"
+    },
+    {
+      "canonical": "America/Anchorage",
+      "id": "America/Anchorage"
+    },
+    {
+      "canonical": "America/Araguaina",
+      "id": "America/Araguaina"
+    },
+    {
+      "canonical": "America/Argentina/Buenos_Aires",
+      "id": "America/Argentina/Buenos_Aires"
+    },
+    {
+      "canonical": "America/Argentina/Catamarca",
+      "id": "America/Argentina/Catamarca"
+    },
+    {
+      "canonical": "America/Argentina/Cordoba",
+      "id": "America/Argentina/Cordoba"
+    },
+    {
+      "canonical": "America/Argentina/Jujuy",
+      "id": "America/Argentina/Jujuy"
+    },
+    {
+      "canonical": "America/Argentina/La_Rioja",
+      "id": "America/Argentina/La_Rioja"
+    },
+    {
+      "canonical": "America/Argentina/Mendoza",
+      "id": "America/Argentina/Mendoza"
+    },
+    {
+      "canonical": "America/Argentina/Rio_Gallegos",
+      "id": "America/Argentina/Rio_Gallegos"
+    },
+    {
+      "canonical": "America/Argentina/Salta",
+      "id": "America/Argentina/Salta"
+    },
+    {
+      "canonical": "America/Argentina/San_Juan",
+      "id": "America/Argentina/San_Juan"
+    },
+    {
+      "canonical": "America/Argentina/San_Luis",
+      "id": "America/Argentina/San_Luis"
+    },
+    {
+      "canonical": "America/Argentina/Tucuman",
+      "id": "America/Argentina/Tucuman"
+    },
+    {
+      "canonical": "America/Argentina/Ushuaia",
+      "id": "America/Argentina/Ushuaia"
+    },
+    {
+      "canonical": "America/Asuncion",
+      "id": "America/Asuncion"
+    },
+    {
+      "canonical": "America/Bahia",
+      "id": "America/Bahia"
+    },
+    {
+      "canonical": "America/Bahia_Banderas",
+      "id": "America/Bahia_Banderas"
+    },
+    {
+      "canonical": "America/Barbados",
+      "id": "America/Barbados"
+    },
+    {
+      "canonical": "America/Belem",
+      "id": "America/Belem"
+    },
+    {
+      "canonical": "America/Belize",
+      "id": "America/Belize"
+    },
+    {
+      "canonical": "America/Boa_Vista",
+      "id": "America/Boa_Vista"
+    },
+    {
+      "canonical": "America/Bogota",
+      "id": "America/Bogota"
+    },
+    {
+      "canonical": "America/Boise",
+      "id": "America/Boise"
+    },
+    {
+      "canonical": "America/Cambridge_Bay",
+      "id": "America/Cambridge_Bay"
+    },
+    {
+      "canonical": "America/Campo_Grande",
+      "id": "America/Campo_Grande"
+    },
+    {
+      "canonical": "America/Cancun",
+      "id": "America/Cancun"
+    },
+    {
+      "canonical": "America/Caracas",
+      "id": "America/Caracas"
+    },
+    {
+      "canonical": "America/Cayenne",
+      "id": "America/Cayenne"
+    },
+    {
+      "canonical": "America/Chicago",
+      "id": "America/Chicago"
+    },
+    {
+      "canonical": "America/Chihuahua",
+      "id": "America/Chihuahua"
+    },
+    {
+      "canonical": "America/Ciudad_Juarez",
+      "id": "America/Ciudad_Juarez"
+    },
+    {
+      "canonical": "America/Costa_Rica",
+      "id": "America/Costa_Rica"
+    },
+    {
+      "canonical": "America/Coyhaique",
+      "id": "America/Coyhaique"
+    },
+    {
+      "canonical": "America/Cuiaba",
+      "id": "America/Cuiaba"
+    },
+    {
+      "canonical": "America/Danmarkshavn",
+      "id": "America/Danmarkshavn"
+    },
+    {
+      "canonical": "America/Dawson",
+      "id": "America/Dawson"
+    },
+    {
+      "canonical": "America/Dawson_Creek",
+      "id": "America/Dawson_Creek"
+    },
+    {
+      "canonical": "America/Denver",
+      "id": "America/Denver"
+    },
+    {
+      "canonical": "America/Detroit",
+      "id": "America/Detroit"
+    },
+    {
+      "canonical": "America/Edmonton",
+      "id": "America/Edmonton"
+    },
+    {
+      "canonical": "America/Eirunepe",
+      "id": "America/Eirunepe"
+    },
+    {
+      "canonical": "America/El_Salvador",
+      "id": "America/El_Salvador"
+    },
+    {
+      "canonical": "America/Fort_Nelson",
+      "id": "America/Fort_Nelson"
+    },
+    {
+      "canonical": "America/Fortaleza",
+      "id": "America/Fortaleza"
+    },
+    {
+      "canonical": "America/Glace_Bay",
+      "id": "America/Glace_Bay"
+    },
+    {
+      "canonical": "America/Goose_Bay",
+      "id": "America/Goose_Bay"
+    },
+    {
+      "canonical": "America/Grand_Turk",
+      "id": "America/Grand_Turk"
+    },
+    {
+      "canonical": "America/Guatemala",
+      "id": "America/Guatemala"
+    },
+    {
+      "canonical": "America/Guayaquil",
+      "id": "America/Guayaquil"
+    },
+    {
+      "canonical": "America/Guyana",
+      "id": "America/Guyana"
+    },
+    {
+      "canonical": "America/Halifax",
+      "id": "America/Halifax"
+    },
+    {
+      "canonical": "America/Havana",
+      "id": "America/Havana"
+    },
+    {
+      "canonical": "America/Hermosillo",
+      "id": "America/Hermosillo"
+    },
+    {
+      "canonical": "America/Indiana/Indianapolis",
+      "id": "America/Indiana/Indianapolis"
+    },
+    {
+      "canonical": "America/Indiana/Knox",
+      "id": "America/Indiana/Knox"
+    },
+    {
+      "canonical": "America/Indiana/Marengo",
+      "id": "America/Indiana/Marengo"
+    },
+    {
+      "canonical": "America/Indiana/Petersburg",
+      "id": "America/Indiana/Petersburg"
+    },
+    {
+      "canonical": "America/Indiana/Tell_City",
+      "id": "America/Indiana/Tell_City"
+    },
+    {
+      "canonical": "America/Indiana/Vevay",
+      "id": "America/Indiana/Vevay"
+    },
+    {
+      "canonical": "America/Indiana/Vincennes",
+      "id": "America/Indiana/Vincennes"
+    },
+    {
+      "canonical": "America/Indiana/Winamac",
+      "id": "America/Indiana/Winamac"
+    },
+    {
+      "canonical": "America/Inuvik",
+      "id": "America/Inuvik"
+    },
+    {
+      "canonical": "America/Iqaluit",
+      "id": "America/Iqaluit"
+    },
+    {
+      "canonical": "America/Jamaica",
+      "id": "America/Jamaica"
+    },
+    {
+      "canonical": "America/Juneau",
+      "id": "America/Juneau"
+    },
+    {
+      "canonical": "America/Kentucky/Louisville",
+      "id": "America/Kentucky/Louisville"
+    },
+    {
+      "canonical": "America/Kentucky/Monticello",
+      "id": "America/Kentucky/Monticello"
+    },
+    {
+      "canonical": "America/La_Paz",
+      "id": "America/La_Paz"
+    },
+    {
+      "canonical": "America/Lima",
+      "id": "America/Lima"
+    },
+    {
+      "canonical": "America/Los_Angeles",
+      "id": "America/Los_Angeles"
+    },
+    {
+      "canonical": "America/Maceio",
+      "id": "America/Maceio"
+    },
+    {
+      "canonical": "America/Managua",
+      "id": "America/Managua"
+    },
+    {
+      "canonical": "America/Manaus",
+      "id": "America/Manaus"
+    },
+    {
+      "canonical": "America/Martinique",
+      "id": "America/Martinique"
+    },
+    {
+      "canonical": "America/Matamoros",
+      "id": "America/Matamoros"
+    },
+    {
+      "canonical": "America/Mazatlan",
+      "id": "America/Mazatlan"
+    },
+    {
+      "canonical": "America/Menominee",
+      "id": "America/Menominee"
+    },
+    {
+      "canonical": "America/Merida",
+      "id": "America/Merida"
+    },
+    {
+      "canonical": "America/Metlakatla",
+      "id": "America/Metlakatla"
+    },
+    {
+      "canonical": "America/Mexico_City",
+      "id": "America/Mexico_City"
+    },
+    {
+      "canonical": "America/Miquelon",
+      "id": "America/Miquelon"
+    },
+    {
+      "canonical": "America/Moncton",
+      "id": "America/Moncton"
+    },
+    {
+      "canonical": "America/Monterrey",
+      "id": "America/Monterrey"
+    },
+    {
+      "canonical": "America/Montevideo",
+      "id": "America/Montevideo"
+    },
+    {
+      "canonical": "America/New_York",
+      "id": "America/New_York"
+    },
+    {
+      "canonical": "America/Nome",
+      "id": "America/Nome"
+    },
+    {
+      "canonical": "America/Noronha",
+      "id": "America/Noronha"
+    },
+    {
+      "canonical": "America/North_Dakota/Beulah",
+      "id": "America/North_Dakota/Beulah"
+    },
+    {
+      "canonical": "America/North_Dakota/Center",
+      "id": "America/North_Dakota/Center"
+    },
+    {
+      "canonical": "America/North_Dakota/New_Salem",
+      "id": "America/North_Dakota/New_Salem"
+    },
+    {
+      "canonical": "America/Nuuk",
+      "id": "America/Nuuk"
+    },
+    {
+      "canonical": "America/Ojinaga",
+      "id": "America/Ojinaga"
+    },
+    {
+      "canonical": "America/Panama",
+      "id": "America/Panama"
+    },
+    {
+      "canonical": "America/Paramaribo",
+      "id": "America/Paramaribo"
+    },
+    {
+      "canonical": "America/Phoenix",
+      "id": "America/Phoenix"
+    },
+    {
+      "canonical": "America/Port-au-Prince",
+      "id": "America/Port-au-Prince"
+    },
+    {
+      "canonical": "America/Porto_Velho",
+      "id": "America/Porto_Velho"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/Puerto_Rico"
+    },
+    {
+      "canonical": "America/Punta_Arenas",
+      "id": "America/Punta_Arenas"
+    },
+    {
+      "canonical": "America/Rankin_Inlet",
+      "id": "America/Rankin_Inlet"
+    },
+    {
+      "canonical": "America/Recife",
+      "id": "America/Recife"
+    },
+    {
+      "canonical": "America/Regina",
+      "id": "America/Regina"
+    },
+    {
+      "canonical": "America/Resolute",
+      "id": "America/Resolute"
+    },
+    {
+      "canonical": "America/Rio_Branco",
+      "id": "America/Rio_Branco"
+    },
+    {
+      "canonical": "America/Santarem",
+      "id": "America/Santarem"
+    },
+    {
+      "canonical": "America/Santiago",
+      "id": "America/Santiago"
+    },
+    {
+      "canonical": "America/Santo_Domingo",
+      "id": "America/Santo_Domingo"
+    },
+    {
+      "canonical": "America/Sao_Paulo",
+      "id": "America/Sao_Paulo"
+    },
+    {
+      "canonical": "America/Scoresbysund",
+      "id": "America/Scoresbysund"
+    },
+    {
+      "canonical": "America/Sitka",
+      "id": "America/Sitka"
+    },
+    {
+      "canonical": "America/St_Johns",
+      "id": "America/St_Johns"
+    },
+    {
+      "canonical": "America/Swift_Current",
+      "id": "America/Swift_Current"
+    },
+    {
+      "canonical": "America/Tegucigalpa",
+      "id": "America/Tegucigalpa"
+    },
+    {
+      "canonical": "America/Thule",
+      "id": "America/Thule"
+    },
+    {
+      "canonical": "America/Tijuana",
+      "id": "America/Tijuana"
+    },
+    {
+      "canonical": "America/Toronto",
+      "id": "America/Toronto"
+    },
+    {
+      "canonical": "America/Vancouver",
+      "id": "America/Vancouver"
+    },
+    {
+      "canonical": "America/Whitehorse",
+      "id": "America/Whitehorse"
+    },
+    {
+      "canonical": "America/Winnipeg",
+      "id": "America/Winnipeg"
+    },
+    {
+      "canonical": "America/Yakutat",
+      "id": "America/Yakutat"
+    },
+    {
+      "canonical": "Antarctica/Casey",
+      "id": "Antarctica/Casey"
+    },
+    {
+      "canonical": "Antarctica/Davis",
+      "id": "Antarctica/Davis"
+    },
+    {
+      "canonical": "Antarctica/Macquarie",
+      "id": "Antarctica/Macquarie"
+    },
+    {
+      "canonical": "Antarctica/Mawson",
+      "id": "Antarctica/Mawson"
+    },
+    {
+      "canonical": "Antarctica/Palmer",
+      "id": "Antarctica/Palmer"
+    },
+    {
+      "canonical": "Antarctica/Rothera",
+      "id": "Antarctica/Rothera"
+    },
+    {
+      "canonical": "Antarctica/Troll",
+      "id": "Antarctica/Troll"
+    },
+    {
+      "canonical": "Antarctica/Vostok",
+      "id": "Antarctica/Vostok"
+    },
+    {
+      "canonical": "Asia/Almaty",
+      "id": "Asia/Almaty"
+    },
+    {
+      "canonical": "Asia/Amman",
+      "id": "Asia/Amman"
+    },
+    {
+      "canonical": "Asia/Anadyr",
+      "id": "Asia/Anadyr"
+    },
+    {
+      "canonical": "Asia/Aqtau",
+      "id": "Asia/Aqtau"
+    },
+    {
+      "canonical": "Asia/Aqtobe",
+      "id": "Asia/Aqtobe"
+    },
+    {
+      "canonical": "Asia/Ashgabat",
+      "id": "Asia/Ashgabat"
+    },
+    {
+      "canonical": "Asia/Atyrau",
+      "id": "Asia/Atyrau"
+    },
+    {
+      "canonical": "Asia/Baghdad",
+      "id": "Asia/Baghdad"
+    },
+    {
+      "canonical": "Asia/Baku",
+      "id": "Asia/Baku"
+    },
+    {
+      "canonical": "Asia/Bangkok",
+      "id": "Asia/Bangkok"
+    },
+    {
+      "canonical": "Asia/Barnaul",
+      "id": "Asia/Barnaul"
+    },
+    {
+      "canonical": "Asia/Beirut",
+      "id": "Asia/Beirut"
+    },
+    {
+      "canonical": "Asia/Bishkek",
+      "id": "Asia/Bishkek"
+    },
+    {
+      "canonical": "Asia/Chita",
+      "id": "Asia/Chita"
+    },
+    {
+      "canonical": "Asia/Colombo",
+      "id": "Asia/Colombo"
+    },
+    {
+      "canonical": "Asia/Damascus",
+      "id": "Asia/Damascus"
+    },
+    {
+      "canonical": "Asia/Dhaka",
+      "id": "Asia/Dhaka"
+    },
+    {
+      "canonical": "Asia/Dili",
+      "id": "Asia/Dili"
+    },
+    {
+      "canonical": "Asia/Dubai",
+      "id": "Asia/Dubai"
+    },
+    {
+      "canonical": "Asia/Dushanbe",
+      "id": "Asia/Dushanbe"
+    },
+    {
+      "canonical": "Asia/Famagusta",
+      "id": "Asia/Famagusta"
+    },
+    {
+      "canonical": "Asia/Gaza",
+      "id": "Asia/Gaza"
+    },
+    {
+      "canonical": "Asia/Hebron",
+      "id": "Asia/Hebron"
+    },
+    {
+      "canonical": "Asia/Ho_Chi_Minh",
+      "id": "Asia/Ho_Chi_Minh"
+    },
+    {
+      "canonical": "Asia/Hong_Kong",
+      "id": "Asia/Hong_Kong"
+    },
+    {
+      "canonical": "Asia/Hovd",
+      "id": "Asia/Hovd"
+    },
+    {
+      "canonical": "Asia/Irkutsk",
+      "id": "Asia/Irkutsk"
+    },
+    {
+      "canonical": "Asia/Jakarta",
+      "id": "Asia/Jakarta"
+    },
+    {
+      "canonical": "Asia/Jayapura",
+      "id": "Asia/Jayapura"
+    },
+    {
+      "canonical": "Asia/Jerusalem",
+      "id": "Asia/Jerusalem"
+    },
+    {
+      "canonical": "Asia/Kabul",
+      "id": "Asia/Kabul"
+    },
+    {
+      "canonical": "Asia/Kamchatka",
+      "id": "Asia/Kamchatka"
+    },
+    {
+      "canonical": "Asia/Karachi",
+      "id": "Asia/Karachi"
+    },
+    {
+      "canonical": "Asia/Kathmandu",
+      "id": "Asia/Kathmandu"
+    },
+    {
+      "canonical": "Asia/Khandyga",
+      "id": "Asia/Khandyga"
+    },
+    {
+      "canonical": "Asia/Kolkata",
+      "id": "Asia/Kolkata"
+    },
+    {
+      "canonical": "Asia/Krasnoyarsk",
+      "id": "Asia/Krasnoyarsk"
+    },
+    {
+      "canonical": "Asia/Kuching",
+      "id": "Asia/Kuching"
+    },
+    {
+      "canonical": "Asia/Macau",
+      "id": "Asia/Macau"
+    },
+    {
+      "canonical": "Asia/Magadan",
+      "id": "Asia/Magadan"
+    },
+    {
+      "canonical": "Asia/Makassar",
+      "id": "Asia/Makassar"
+    },
+    {
+      "canonical": "Asia/Manila",
+      "id": "Asia/Manila"
+    },
+    {
+      "canonical": "Asia/Nicosia",
+      "id": "Asia/Nicosia"
+    },
+    {
+      "canonical": "Asia/Novokuznetsk",
+      "id": "Asia/Novokuznetsk"
+    },
+    {
+      "canonical": "Asia/Novosibirsk",
+      "id": "Asia/Novosibirsk"
+    },
+    {
+      "canonical": "Asia/Omsk",
+      "id": "Asia/Omsk"
+    },
+    {
+      "canonical": "Asia/Oral",
+      "id": "Asia/Oral"
+    },
+    {
+      "canonical": "Asia/Pontianak",
+      "id": "Asia/Pontianak"
+    },
+    {
+      "canonical": "Asia/Pyongyang",
+      "id": "Asia/Pyongyang"
+    },
+    {
+      "canonical": "Asia/Qatar",
+      "id": "Asia/Qatar"
+    },
+    {
+      "canonical": "Asia/Qostanay",
+      "id": "Asia/Qostanay"
+    },
+    {
+      "canonical": "Asia/Qyzylorda",
+      "id": "Asia/Qyzylorda"
+    },
+    {
+      "canonical": "Asia/Riyadh",
+      "id": "Asia/Riyadh"
+    },
+    {
+      "canonical": "Asia/Sakhalin",
+      "id": "Asia/Sakhalin"
+    },
+    {
+      "canonical": "Asia/Samarkand",
+      "id": "Asia/Samarkand"
+    },
+    {
+      "canonical": "Asia/Seoul",
+      "id": "Asia/Seoul"
+    },
+    {
+      "canonical": "Asia/Shanghai",
+      "id": "Asia/Shanghai"
+    },
+    {
+      "canonical": "Asia/Singapore",
+      "id": "Asia/Singapore"
+    },
+    {
+      "canonical": "Asia/Srednekolymsk",
+      "id": "Asia/Srednekolymsk"
+    },
+    {
+      "canonical": "Asia/Taipei",
+      "id": "Asia/Taipei"
+    },
+    {
+      "canonical": "Asia/Tashkent",
+      "id": "Asia/Tashkent"
+    },
+    {
+      "canonical": "Asia/Tbilisi",
+      "id": "Asia/Tbilisi"
+    },
+    {
+      "canonical": "Asia/Tehran",
+      "id": "Asia/Tehran"
+    },
+    {
+      "canonical": "Asia/Thimphu",
+      "id": "Asia/Thimphu"
+    },
+    {
+      "canonical": "Asia/Tokyo",
+      "id": "Asia/Tokyo"
+    },
+    {
+      "canonical": "Asia/Tomsk",
+      "id": "Asia/Tomsk"
+    },
+    {
+      "canonical": "Asia/Ulaanbaatar",
+      "id": "Asia/Ulaanbaatar"
+    },
+    {
+      "canonical": "Asia/Urumqi",
+      "id": "Asia/Urumqi"
+    },
+    {
+      "canonical": "Asia/Ust-Nera",
+      "id": "Asia/Ust-Nera"
+    },
+    {
+      "canonical": "Asia/Vladivostok",
+      "id": "Asia/Vladivostok"
+    },
+    {
+      "canonical": "Asia/Yakutsk",
+      "id": "Asia/Yakutsk"
+    },
+    {
+      "canonical": "Asia/Yangon",
+      "id": "Asia/Yangon"
+    },
+    {
+      "canonical": "Asia/Yekaterinburg",
+      "id": "Asia/Yekaterinburg"
+    },
+    {
+      "canonical": "Asia/Yerevan",
+      "id": "Asia/Yerevan"
+    },
+    {
+      "canonical": "Atlantic/Azores",
+      "id": "Atlantic/Azores"
+    },
+    {
+      "canonical": "Atlantic/Bermuda",
+      "id": "Atlantic/Bermuda"
+    },
+    {
+      "canonical": "Atlantic/Canary",
+      "id": "Atlantic/Canary"
+    },
+    {
+      "canonical": "Atlantic/Cape_Verde",
+      "id": "Atlantic/Cape_Verde"
+    },
+    {
+      "canonical": "Atlantic/Faroe",
+      "id": "Atlantic/Faroe"
+    },
+    {
+      "canonical": "Atlantic/Madeira",
+      "id": "Atlantic/Madeira"
+    },
+    {
+      "canonical": "Atlantic/South_Georgia",
+      "id": "Atlantic/South_Georgia"
+    },
+    {
+      "canonical": "Atlantic/Stanley",
+      "id": "Atlantic/Stanley"
+    },
+    {
+      "canonical": "Australia/Adelaide",
+      "id": "Australia/Adelaide"
+    },
+    {
+      "canonical": "Australia/Brisbane",
+      "id": "Australia/Brisbane"
+    },
+    {
+      "canonical": "Australia/Broken_Hill",
+      "id": "Australia/Broken_Hill"
+    },
+    {
+      "canonical": "Australia/Darwin",
+      "id": "Australia/Darwin"
+    },
+    {
+      "canonical": "Australia/Eucla",
+      "id": "Australia/Eucla"
+    },
+    {
+      "canonical": "Australia/Hobart",
+      "id": "Australia/Hobart"
+    },
+    {
+      "canonical": "Australia/Lindeman",
+      "id": "Australia/Lindeman"
+    },
+    {
+      "canonical": "Australia/Lord_Howe",
+      "id": "Australia/Lord_Howe"
+    },
+    {
+      "canonical": "Australia/Melbourne",
+      "id": "Australia/Melbourne"
+    },
+    {
+      "canonical": "Australia/Perth",
+      "id": "Australia/Perth"
+    },
+    {
+      "canonical": "Australia/Sydney",
+      "id": "Australia/Sydney"
+    },
+    {
+      "canonical": "CST6CDT",
+      "id": "CST6CDT"
+    },
+    {
+      "canonical": "EST5EDT",
+      "id": "EST5EDT"
+    },
+    {
+      "canonical": "Etc/GMT",
+      "id": "Etc/GMT"
+    },
+    {
+      "canonical": "Etc/GMT+1",
+      "id": "Etc/GMT+1"
+    },
+    {
+      "canonical": "Etc/GMT+10",
+      "id": "Etc/GMT+10"
+    },
+    {
+      "canonical": "Etc/GMT+11",
+      "id": "Etc/GMT+11"
+    },
+    {
+      "canonical": "Etc/GMT+12",
+      "id": "Etc/GMT+12"
+    },
+    {
+      "canonical": "Etc/GMT+2",
+      "id": "Etc/GMT+2"
+    },
+    {
+      "canonical": "Etc/GMT+3",
+      "id": "Etc/GMT+3"
+    },
+    {
+      "canonical": "Etc/GMT+4",
+      "id": "Etc/GMT+4"
+    },
+    {
+      "canonical": "Etc/GMT+5",
+      "id": "Etc/GMT+5"
+    },
+    {
+      "canonical": "Etc/GMT+6",
+      "id": "Etc/GMT+6"
+    },
+    {
+      "canonical": "Etc/GMT+7",
+      "id": "Etc/GMT+7"
+    },
+    {
+      "canonical": "Etc/GMT+8",
+      "id": "Etc/GMT+8"
+    },
+    {
+      "canonical": "Etc/GMT+9",
+      "id": "Etc/GMT+9"
+    },
+    {
+      "canonical": "Etc/GMT-1",
+      "id": "Etc/GMT-1"
+    },
+    {
+      "canonical": "Etc/GMT-10",
+      "id": "Etc/GMT-10"
+    },
+    {
+      "canonical": "Etc/GMT-11",
+      "id": "Etc/GMT-11"
+    },
+    {
+      "canonical": "Etc/GMT-12",
+      "id": "Etc/GMT-12"
+    },
+    {
+      "canonical": "Etc/GMT-13",
+      "id": "Etc/GMT-13"
+    },
+    {
+      "canonical": "Etc/GMT-14",
+      "id": "Etc/GMT-14"
+    },
+    {
+      "canonical": "Etc/GMT-2",
+      "id": "Etc/GMT-2"
+    },
+    {
+      "canonical": "Etc/GMT-3",
+      "id": "Etc/GMT-3"
+    },
+    {
+      "canonical": "Etc/GMT-4",
+      "id": "Etc/GMT-4"
+    },
+    {
+      "canonical": "Etc/GMT-5",
+      "id": "Etc/GMT-5"
+    },
+    {
+      "canonical": "Etc/GMT-6",
+      "id": "Etc/GMT-6"
+    },
+    {
+      "canonical": "Etc/GMT-7",
+      "id": "Etc/GMT-7"
+    },
+    {
+      "canonical": "Etc/GMT-8",
+      "id": "Etc/GMT-8"
+    },
+    {
+      "canonical": "Etc/GMT-9",
+      "id": "Etc/GMT-9"
+    },
+    {
+      "canonical": "Etc/UTC",
+      "id": "Etc/UTC"
+    },
+    {
+      "canonical": "Europe/Andorra",
+      "id": "Europe/Andorra"
+    },
+    {
+      "canonical": "Europe/Astrakhan",
+      "id": "Europe/Astrakhan"
+    },
+    {
+      "canonical": "Europe/Athens",
+      "id": "Europe/Athens"
+    },
+    {
+      "canonical": "Europe/Belgrade",
+      "id": "Europe/Belgrade"
+    },
+    {
+      "canonical": "Europe/Berlin",
+      "id": "Europe/Berlin"
+    },
+    {
+      "canonical": "Europe/Brussels",
+      "id": "Europe/Brussels"
+    },
+    {
+      "canonical": "Europe/Bucharest",
+      "id": "Europe/Bucharest"
+    },
+    {
+      "canonical": "Europe/Budapest",
+      "id": "Europe/Budapest"
+    },
+    {
+      "canonical": "Europe/Chisinau",
+      "id": "Europe/Chisinau"
+    },
+    {
+      "canonical": "Europe/Dublin",
+      "id": "Europe/Dublin"
+    },
+    {
+      "canonical": "Europe/Gibraltar",
+      "id": "Europe/Gibraltar"
+    },
+    {
+      "canonical": "Europe/Helsinki",
+      "id": "Europe/Helsinki"
+    },
+    {
+      "canonical": "Europe/Istanbul",
+      "id": "Europe/Istanbul"
+    },
+    {
+      "canonical": "Europe/Kaliningrad",
+      "id": "Europe/Kaliningrad"
+    },
+    {
+      "canonical": "Europe/Kirov",
+      "id": "Europe/Kirov"
+    },
+    {
+      "canonical": "Europe/Kyiv",
+      "id": "Europe/Kyiv"
+    },
+    {
+      "canonical": "Europe/Lisbon",
+      "id": "Europe/Lisbon"
+    },
+    {
+      "canonical": "Europe/London",
+      "id": "Europe/London"
+    },
+    {
+      "canonical": "Europe/Madrid",
+      "id": "Europe/Madrid"
+    },
+    {
+      "canonical": "Europe/Malta",
+      "id": "Europe/Malta"
+    },
+    {
+      "canonical": "Europe/Minsk",
+      "id": "Europe/Minsk"
+    },
+    {
+      "canonical": "Europe/Moscow",
+      "id": "Europe/Moscow"
+    },
+    {
+      "canonical": "Europe/Paris",
+      "id": "Europe/Paris"
+    },
+    {
+      "canonical": "Europe/Prague",
+      "id": "Europe/Prague"
+    },
+    {
+      "canonical": "Europe/Riga",
+      "id": "Europe/Riga"
+    },
+    {
+      "canonical": "Europe/Rome",
+      "id": "Europe/Rome"
+    },
+    {
+      "canonical": "Europe/Samara",
+      "id": "Europe/Samara"
+    },
+    {
+      "canonical": "Europe/Saratov",
+      "id": "Europe/Saratov"
+    },
+    {
+      "canonical": "Europe/Simferopol",
+      "id": "Europe/Simferopol"
+    },
+    {
+      "canonical": "Europe/Sofia",
+      "id": "Europe/Sofia"
+    },
+    {
+      "canonical": "Europe/Tallinn",
+      "id": "Europe/Tallinn"
+    },
+    {
+      "canonical": "Europe/Tirane",
+      "id": "Europe/Tirane"
+    },
+    {
+      "canonical": "Europe/Ulyanovsk",
+      "id": "Europe/Ulyanovsk"
+    },
+    {
+      "canonical": "Europe/Vienna",
+      "id": "Europe/Vienna"
+    },
+    {
+      "canonical": "Europe/Vilnius",
+      "id": "Europe/Vilnius"
+    },
+    {
+      "canonical": "Europe/Volgograd",
+      "id": "Europe/Volgograd"
+    },
+    {
+      "canonical": "Europe/Warsaw",
+      "id": "Europe/Warsaw"
+    },
+    {
+      "canonical": "Europe/Zurich",
+      "id": "Europe/Zurich"
+    },
+    {
+      "canonical": "Indian/Chagos",
+      "id": "Indian/Chagos"
+    },
+    {
+      "canonical": "Indian/Maldives",
+      "id": "Indian/Maldives"
+    },
+    {
+      "canonical": "Indian/Mauritius",
+      "id": "Indian/Mauritius"
+    },
+    {
+      "canonical": "MST7MDT",
+      "id": "MST7MDT"
+    },
+    {
+      "canonical": "PST8PDT",
+      "id": "PST8PDT"
+    },
+    {
+      "canonical": "Pacific/Apia",
+      "id": "Pacific/Apia"
+    },
+    {
+      "canonical": "Pacific/Auckland",
+      "id": "Pacific/Auckland"
+    },
+    {
+      "canonical": "Pacific/Bougainville",
+      "id": "Pacific/Bougainville"
+    },
+    {
+      "canonical": "Pacific/Chatham",
+      "id": "Pacific/Chatham"
+    },
+    {
+      "canonical": "Pacific/Easter",
+      "id": "Pacific/Easter"
+    },
+    {
+      "canonical": "Pacific/Efate",
+      "id": "Pacific/Efate"
+    },
+    {
+      "canonical": "Pacific/Fakaofo",
+      "id": "Pacific/Fakaofo"
+    },
+    {
+      "canonical": "Pacific/Fiji",
+      "id": "Pacific/Fiji"
+    },
+    {
+      "canonical": "Pacific/Galapagos",
+      "id": "Pacific/Galapagos"
+    },
+    {
+      "canonical": "Pacific/Gambier",
+      "id": "Pacific/Gambier"
+    },
+    {
+      "canonical": "Pacific/Guadalcanal",
+      "id": "Pacific/Guadalcanal"
+    },
+    {
+      "canonical": "Pacific/Guam",
+      "id": "Pacific/Guam"
+    },
+    {
+      "canonical": "Pacific/Honolulu",
+      "id": "Pacific/Honolulu"
+    },
+    {
+      "canonical": "Pacific/Kanton",
+      "id": "Pacific/Kanton"
+    },
+    {
+      "canonical": "Pacific/Kiritimati",
+      "id": "Pacific/Kiritimati"
+    },
+    {
+      "canonical": "Pacific/Kosrae",
+      "id": "Pacific/Kosrae"
+    },
+    {
+      "canonical": "Pacific/Kwajalein",
+      "id": "Pacific/Kwajalein"
+    },
+    {
+      "canonical": "Pacific/Marquesas",
+      "id": "Pacific/Marquesas"
+    },
+    {
+      "canonical": "Pacific/Nauru",
+      "id": "Pacific/Nauru"
+    },
+    {
+      "canonical": "Pacific/Niue",
+      "id": "Pacific/Niue"
+    },
+    {
+      "canonical": "Pacific/Norfolk",
+      "id": "Pacific/Norfolk"
+    },
+    {
+      "canonical": "Pacific/Noumea",
+      "id": "Pacific/Noumea"
+    },
+    {
+      "canonical": "Pacific/Pago_Pago",
+      "id": "Pacific/Pago_Pago"
+    },
+    {
+      "canonical": "Pacific/Palau",
+      "id": "Pacific/Palau"
+    },
+    {
+      "canonical": "Pacific/Pitcairn",
+      "id": "Pacific/Pitcairn"
+    },
+    {
+      "canonical": "Pacific/Port_Moresby",
+      "id": "Pacific/Port_Moresby"
+    },
+    {
+      "canonical": "Pacific/Rarotonga",
+      "id": "Pacific/Rarotonga"
+    },
+    {
+      "canonical": "Pacific/Tahiti",
+      "id": "Pacific/Tahiti"
+    },
+    {
+      "canonical": "Pacific/Tarawa",
+      "id": "Pacific/Tarawa"
+    },
+    {
+      "canonical": "Pacific/Tongatapu",
+      "id": "Pacific/Tongatapu"
+    },
+    {
+      "canonical": "Africa/Abidjan",
+      "id": "Africa/Accra"
+    },
+    {
+      "canonical": "Africa/Nairobi",
+      "id": "Africa/Addis_Ababa"
+    },
+    {
+      "canonical": "Africa/Nairobi",
+      "id": "Africa/Asmara"
+    },
+    {
+      "canonical": "Africa/Nairobi",
+      "id": "Africa/Asmera"
+    },
+    {
+      "canonical": "Africa/Abidjan",
+      "id": "Africa/Bamako"
+    },
+    {
+      "canonical": "Africa/Lagos",
+      "id": "Africa/Bangui"
+    },
+    {
+      "canonical": "Africa/Abidjan",
+      "id": "Africa/Banjul"
+    },
+    {
+      "canonical": "Africa/Maputo",
+      "id": "Africa/Blantyre"
+    },
+    {
+      "canonical": "Africa/Lagos",
+      "id": "Africa/Brazzaville"
+    },
+    {
+      "canonical": "Africa/Maputo",
+      "id": "Africa/Bujumbura"
+    },
+    {
+      "canonical": "Africa/Abidjan",
+      "id": "Africa/Conakry"
+    },
+    {
+      "canonical": "Africa/Abidjan",
+      "id": "Africa/Dakar"
+    },
+    {
+      "canonical": "Africa/Nairobi",
+      "id": "Africa/Dar_es_Salaam"
+    },
+    {
+      "canonical": "Africa/Nairobi",
+      "id": "Africa/Djibouti"
+    },
+    {
+      "canonical": "Africa/Lagos",
+      "id": "Africa/Douala"
+    },
+    {
+      "canonical": "Africa/Abidjan",
+      "id": "Africa/Freetown"
+    },
+    {
+      "canonical": "Africa/Maputo",
+      "id": "Africa/Gaborone"
+    },
+    {
+      "canonical": "Africa/Maputo",
+      "id": "Africa/Harare"
+    },
+    {
+      "canonical": "Africa/Nairobi",
+      "id": "Africa/Kampala"
+    },
+    {
+      "canonical": "Africa/Maputo",
+      "id": "Africa/Kigali"
+    },
+    {
+      "canonical": "Africa/Lagos",
+      "id": "Africa/Kinshasa"
+    },
+    {
+      "canonical": "Africa/Lagos",
+      "id": "Africa/Libreville"
+    },
+    {
+      "canonical": "Africa/Abidjan",
+      "id": "Africa/Lome"
+    },
+    {
+      "canonical": "Africa/Lagos",
+      "id": "Africa/Luanda"
+    },
+    {
+      "canonical": "Africa/Maputo",
+      "id": "Africa/Lubumbashi"
+    },
+    {
+      "canonical": "Africa/Maputo",
+      "id": "Africa/Lusaka"
+    },
+    {
+      "canonical": "Africa/Lagos",
+      "id": "Africa/Malabo"
+    },
+    {
+      "canonical": "Africa/Johannesburg",
+      "id": "Africa/Maseru"
+    },
+    {
+      "canonical": "Africa/Johannesburg",
+      "id": "Africa/Mbabane"
+    },
+    {
+      "canonical": "Africa/Nairobi",
+      "id": "Africa/Mogadishu"
+    },
+    {
+      "canonical": "Africa/Lagos",
+      "id": "Africa/Niamey"
+    },
+    {
+      "canonical": "Africa/Abidjan",
+      "id": "Africa/Nouakchott"
+    },
+    {
+      "canonical": "Africa/Abidjan",
+      "id": "Africa/Ouagadougou"
+    },
+    {
+      "canonical": "Africa/Lagos",
+      "id": "Africa/Porto-Novo"
+    },
+    {
+      "canonical": "Africa/Abidjan",
+      "id": "Africa/Timbuktu"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/Anguilla"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/Antigua"
+    },
+    {
+      "canonical": "America/Argentina/Catamarca",
+      "id": "America/Argentina/ComodRivadavia"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/Aruba"
+    },
+    {
+      "canonical": "America/Panama",
+      "id": "America/Atikokan"
+    },
+    {
+      "canonical": "America/Adak",
+      "id": "America/Atka"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/Blanc-Sablon"
+    },
+    {
+      "canonical": "America/Argentina/Buenos_Aires",
+      "id": "America/Buenos_Aires"
+    },
+    {
+      "canonical": "America/Argentina/Catamarca",
+      "id": "America/Catamarca"
+    },
+    {
+      "canonical": "America/Panama",
+      "id": "America/Cayman"
+    },
+    {
+      "canonical": "America/Panama",
+      "id": "America/Coral_Harbour"
+    },
+    {
+      "canonical": "America/Argentina/Cordoba",
+      "id": "America/Cordoba"
+    },
+    {
+      "canonical": "America/Phoenix",
+      "id": "America/Creston"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/Curacao"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/Dominica"
+    },
+    {
+      "canonical": "America/Tijuana",
+      "id": "America/Ensenada"
+    },
+    {
+      "canonical": "America/Indiana/Indianapolis",
+      "id": "America/Fort_Wayne"
+    },
+    {
+      "canonical": "America/Nuuk",
+      "id": "America/Godthab"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/Grenada"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/Guadeloupe"
+    },
+    {
+      "canonical": "America/Indiana/Indianapolis",
+      "id": "America/Indianapolis"
+    },
+    {
+      "canonical": "America/Argentina/Jujuy",
+      "id": "America/Jujuy"
+    },
+    {
+      "canonical": "America/Indiana/Knox",
+      "id": "America/Knox_IN"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/Kralendijk"
+    },
+    {
+      "canonical": "America/Kentucky/Louisville",
+      "id": "America/Louisville"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/Lower_Princes"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/Marigot"
+    },
+    {
+      "canonical": "America/Argentina/Mendoza",
+      "id": "America/Mendoza"
+    },
+    {
+      "canonical": "America/Toronto",
+      "id": "America/Montreal"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/Montserrat"
+    },
+    {
+      "canonical": "America/Toronto",
+      "id": "America/Nassau"
+    },
+    {
+      "canonical": "America/Toronto",
+      "id": "America/Nipigon"
+    },
+    {
+      "canonical": "America/Iqaluit",
+      "id": "America/Pangnirtung"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/Port_of_Spain"
+    },
+    {
+      "canonical": "America/Rio_Branco",
+      "id": "America/Porto_Acre"
+    },
+    {
+      "canonical": "America/Winnipeg",
+      "id": "America/Rainy_River"
+    },
+    {
+      "canonical": "America/Argentina/Cordoba",
+      "id": "America/Rosario"
+    },
+    {
+      "canonical": "America/Tijuana",
+      "id": "America/Santa_Isabel"
+    },
+    {
+      "canonical": "America/Denver",
+      "id": "America/Shiprock"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/St_Barthelemy"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/St_Kitts"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/St_Lucia"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/St_Thomas"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/St_Vincent"
+    },
+    {
+      "canonical": "America/Toronto",
+      "id": "America/Thunder_Bay"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/Tortola"
+    },
+    {
+      "canonical": "America/Puerto_Rico",
+      "id": "America/Virgin"
+    },
+    {
+      "canonical": "America/Edmonton",
+      "id": "America/Yellowknife"
+    },
+    {
+      "canonical": "Pacific/Port_Moresby",
+      "id": "Antarctica/DumontDUrville"
+    },
+    {
+      "canonical": "Pacific/Auckland",
+      "id": "Antarctica/McMurdo"
+    },
+    {
+      "canonical": "Pacific/Auckland",
+      "id": "Antarctica/South_Pole"
+    },
+    {
+      "canonical": "Asia/Riyadh",
+      "id": "Antarctica/Syowa"
+    },
+    {
+      "canonical": "Europe/Berlin",
+      "id": "Arctic/Longyearbyen"
+    },
+    {
+      "canonical": "Asia/Riyadh",
+      "id": "Asia/Aden"
+    },
+    {
+      "canonical": "Asia/Ashgabat",
+      "id": "Asia/Ashkhabad"
+    },
+    {
+      "canonical": "Asia/Qatar",
+      "id": "Asia/Bahrain"
+    },
+    {
+      "canonical": "Asia/Kuching",
+      "id": "Asia/Brunei"
+    },
+    {
+      "canonical": "Asia/Kolkata",
+      "id": "Asia/Calcutta"
+    },
+    {
+      "canonical": "Asia/Ulaanbaatar",
+      "id": "Asia/Choibalsan"
+    },
+    {
+      "canonical": "Asia/Shanghai",
+      "id": "Asia/Chongqing"
+    },
+    {
+      "canonical": "Asia/Shanghai",
+      "id": "Asia/Chungking"
+    },
+    {
+      "canonical": "Asia/Dhaka",
+      "id": "Asia/Dacca"
+    },
+    {
+      "canonical": "Asia/Shanghai",
+      "id": "Asia/Harbin"
+    },
+    {
+      "canonical": "Europe/Istanbul",
+      "id": "Asia/Istanbul"
+    },
+    {
+      "canonical": "Asia/Urumqi",
+      "id": "Asia/Kashgar"
+    },
+    {
+      "canonical": "Asia/Kathmandu",
+      "id": "Asia/Katmandu"
+    },
+    {
+      "canonical": "Asia/Singapore",
+      "id": "Asia/Kuala_Lumpur"
+    },
+    {
+      "canonical": "Asia/Riyadh",
+      "id": "Asia/Kuwait"
+    },
+    {
+      "canonical": "Asia/Macau",
+      "id": "Asia/Macao"
+    },
+    {
+      "canonical": "Asia/Dubai",
+      "id": "Asia/Muscat"
+    },
+    {
+      "canonical": "Asia/Bangkok",
+      "id": "Asia/Phnom_Penh"
+    },
+    {
+      "canonical": "Asia/Yangon",
+      "id": "Asia/Rangoon"
+    },
+    {
+      "canonical": "Asia/Ho_Chi_Minh",
+      "id": "Asia/Saigon"
+    },
+    {
+      "canonical": "Asia/Jerusalem",
+      "id": "Asia/Tel_Aviv"
+    },
+    {
+      "canonical": "Asia/Thimphu",
+      "id": "Asia/Thimbu"
+    },
+    {
+      "canonical": "Asia/Makassar",
+      "id": "Asia/Ujung_Pandang"
+    },
+    {
+      "canonical": "Asia/Ulaanbaatar",
+      "id": "Asia/Ulan_Bator"
+    },
+    {
+      "canonical": "Asia/Bangkok",
+      "id": "Asia/Vientiane"
+    },
+    {
+      "canonical": "Atlantic/Faroe",
+      "id": "Atlantic/Faeroe"
+    },
+    {
+      "canonical": "Europe/Berlin",
+      "id": "Atlantic/Jan_Mayen"
+    },
+    {
+      "canonical": "Africa/Abidjan",
+      "id": "Atlantic/Reykjavik"
+    },
+    {
+      "canonical": "Africa/Abidjan",
+      "id": "Atlantic/St_Helena"
+    },
+    {
+      "canonical": "Australia/Sydney",
+      "id": "Australia/ACT"
+    },
+    {
+      "canonical": "Australia/Sydney",
+      "id": "Australia/Canberra"
+    },
+    {
+      "canonical": "Australia/Hobart",
+      "id": "Australia/Currie"
+    },
+    {
+      "canonical": "Australia/Lord_Howe",
+      "id": "Australia/LHI"
+    },
+    {
+      "canonical": "Australia/Sydney",
+      "id": "Australia/NSW"
+    },
+    {
+      "canonical": "Australia/Darwin",
+      "id": "Australia/North"
+    },
+    {
+      "canonical": "Australia/Brisbane",
+      "id": "Australia/Queensland"
+    },
+    {
+      "canonical": "Australia/Adelaide",
+      "id": "Australia/South"
+    },
+    {
+      "canonical": "Australia/Hobart",
+      "id": "Australia/Tasmania"
+    },
+    {
+      "canonical": "Australia/Melbourne",
+      "id": "Australia/Victoria"
+    },
+    {
+      "canonical": "Australia/Perth",
+      "id": "Australia/West"
+    },
+    {
+      "canonical": "Australia/Broken_Hill",
+      "id": "Australia/Yancowinna"
+    },
+    {
+      "canonical": "America/Rio_Branco",
+      "id": "Brazil/Acre"
+    },
+    {
+      "canonical": "America/Noronha",
+      "id": "Brazil/DeNoronha"
+    },
+    {
+      "canonical": "America/Sao_Paulo",
+      "id": "Brazil/East"
+    },
+    {
+      "canonical": "America/Manaus",
+      "id": "Brazil/West"
+    },
+    {
+      "canonical": "Europe/Brussels",
+      "id": "CET"
+    },
+    {
+      "canonical": "America/Halifax",
+      "id": "Canada/Atlantic"
+    },
+    {
+      "canonical": "America/Winnipeg",
+      "id": "Canada/Central"
+    },
+    {
+      "canonical": "America/Toronto",
+      "id": "Canada/Eastern"
+    },
+    {
+      "canonical": "America/Edmonton",
+      "id": "Canada/Mountain"
+    },
+    {
+      "canonical": "America/St_Johns",
+      "id": "Canada/Newfoundland"
+    },
+    {
+      "canonical": "America/Vancouver",
+      "id": "Canada/Pacific"
+    },
+    {
+      "canonical": "America/Regina",
+      "id": "Canada/Saskatchewan"
+    },
+    {
+      "canonical": "America/Whitehorse",
+      "id": "Canada/Yukon"
+    },
+    {
+      "canonical": "America/Santiago",
+      "id": "Chile/Continental"
+    },
+    {
+      "canonical": "Pacific/Easter",
+      "id": "Chile/EasterIsland"
+    },
+    {
+      "canonical": "America/Havana",
+      "id": "Cuba"
+    },
+    {
+      "canonical": "Europe/Athens",
+      "id": "EET"
+    },
+    {
+      "canonical": "America/Panama",
+      "id": "EST"
+    },
+    {
+      "canonical": "Africa/Cairo",
+      "id": "Egypt"
+    },
+    {
+      "canonical": "Europe/Dublin",
+      "id": "Eire"
+    },
+    {
+      "canonical": "Etc/GMT",
+      "id": "Etc/GMT+0"
+    },
+    {
+      "canonical": "Etc/GMT",
+      "id": "Etc/GMT-0"
+    },
+    {
+      "canonical": "Etc/GMT",
+      "id": "Etc/GMT0"
+    },
+    {
+      "canonical": "Etc/GMT",
+      "id": "Etc/Greenwich"
+    },
+    {
+      "canonical": "Etc/UTC",
+      "id": "Etc/UCT"
+    },
+    {
+      "canonical": "Etc/UTC",
+      "id": "Etc/Universal"
+    },
+    {
+      "canonical": "Etc/UTC",
+      "id": "Etc/Zulu"
+    },
+    {
+      "canonical": "Europe/Brussels",
+      "id": "Europe/Amsterdam"
+    },
+    {
+      "canonical": "Europe/London",
+      "id": "Europe/Belfast"
+    },
+    {
+      "canonical": "Europe/Prague",
+      "id": "Europe/Bratislava"
+    },
+    {
+      "canonical": "Europe/Zurich",
+      "id": "Europe/Busingen"
+    },
+    {
+      "canonical": "Europe/Berlin",
+      "id": "Europe/Copenhagen"
+    },
+    {
+      "canonical": "Europe/London",
+      "id": "Europe/Guernsey"
+    },
+    {
+      "canonical": "Europe/London",
+      "id": "Europe/Isle_of_Man"
+    },
+    {
+      "canonical": "Europe/London",
+      "id": "Europe/Jersey"
+    },
+    {
+      "canonical": "Europe/Kyiv",
+      "id": "Europe/Kiev"
+    },
+    {
+      "canonical": "Europe/Belgrade",
+      "id": "Europe/Ljubljana"
+    },
+    {
+      "canonical": "Europe/Brussels",
+      "id": "Europe/Luxembourg"
+    },
+    {
+      "canonical": "Europe/Helsinki",
+      "id": "Europe/Mariehamn"
+    },
+    {
+      "canonical": "Europe/Paris",
+      "id": "Europe/Monaco"
+    },
+    {
+      "canonical": "Asia/Nicosia",
+      "id": "Europe/Nicosia"
+    },
+    {
+      "canonical": "Europe/Berlin",
+      "id": "Europe/Oslo"
+    },
+    {
+      "canonical": "Europe/Belgrade",
+      "id": "Europe/Podgorica"
+    },
+    {
+      "canonical": "Europe/Rome",
+      "id": "Europe/San_Marino"
+    },
+    {
+      "canonical": "Europe/Belgrade",
+      "id": "Europe/Sarajevo"
+    },
+    {
+      "canonical": "Europe/Belgrade",
+      "id": "Europe/Skopje"
+    },
+    {
+      "canonical": "Europe/Berlin",
+      "id": "Europe/Stockholm"
+    },
+    {
+      "canonical": "Europe/Chisinau",
+      "id": "Europe/Tiraspol"
+    },
+    {
+      "canonical": "Europe/Kyiv",
+      "id": "Europe/Uzhgorod"
+    },
+    {
+      "canonical": "Europe/Zurich",
+      "id": "Europe/Vaduz"
+    },
+    {
+      "canonical": "Europe/Rome",
+      "id": "Europe/Vatican"
+    },
+    {
+      "canonical": "Europe/Belgrade",
+      "id": "Europe/Zagreb"
+    },
+    {
+      "canonical": "Europe/Kyiv",
+      "id": "Europe/Zaporozhye"
+    },
+    {
+      "canonical": "Europe/London",
+      "id": "GB"
+    },
+    {
+      "canonical": "Europe/London",
+      "id": "GB-Eire"
+    },
+    {
+      "canonical": "Etc/GMT",
+      "id": "GMT"
+    },
+    {
+      "canonical": "Etc/GMT",
+      "id": "GMT+0"
+    },
+    {
+      "canonical": "Etc/GMT",
+      "id": "GMT-0"
+    },
+    {
+      "canonical": "Etc/GMT",
+      "id": "GMT0"
+    },
+    {
+      "canonical": "Etc/GMT",
+      "id": "Greenwich"
+    },
+    {
+      "canonical": "Pacific/Honolulu",
+      "id": "HST"
+    },
+    {
+      "canonical": "Asia/Hong_Kong",
+      "id": "Hongkong"
+    },
+    {
+      "canonical": "Africa/Abidjan",
+      "id": "Iceland"
+    },
+    {
+      "canonical": "Africa/Nairobi",
+      "id": "Indian/Antananarivo"
+    },
+    {
+      "canonical": "Asia/Bangkok",
+      "id": "Indian/Christmas"
+    },
+    {
+      "canonical": "Asia/Yangon",
+      "id": "Indian/Cocos"
+    },
+    {
+      "canonical": "Africa/Nairobi",
+      "id": "Indian/Comoro"
+    },
+    {
+      "canonical": "Indian/Maldives",
+      "id": "Indian/Kerguelen"
+    },
+    {
+      "canonical": "Asia/Dubai",
+      "id": "Indian/Mahe"
+    },
+    {
+      "canonical": "Africa/Nairobi",
+      "id": "Indian/Mayotte"
+    },
+    {
+      "canonical": "Asia/Dubai",
+      "id": "Indian/Reunion"
+    },
+    {
+      "canonical": "Asia/Tehran",
+      "id": "Iran"
+    },
+    {
+      "canonical": "Asia/Jerusalem",
+      "id": "Israel"
+    },
+    {
+      "canonical": "America/Jamaica",
+      "id": "Jamaica"
+    },
+    {
+      "canonical": "Asia/Tokyo",
+      "id": "Japan"
+    },
+    {
+      "canonical": "Pacific/Kwajalein",
+      "id": "Kwajalein"
+    },
+    {
+      "canonical": "Africa/Tripoli",
+      "id": "Libya"
+    },
+    {
+      "canonical": "Europe/Brussels",
+      "id": "MET"
+    },
+    {
+      "canonical": "America/Phoenix",
+      "id": "MST"
+    },
+    {
+      "canonical": "America/Tijuana",
+      "id": "Mexico/BajaNorte"
+    },
+    {
+      "canonical": "America/Mazatlan",
+      "id": "Mexico/BajaSur"
+    },
+    {
+      "canonical": "America/Mexico_City",
+      "id": "Mexico/General"
+    },
+    {
+      "canonical": "Pacific/Auckland",
+      "id": "NZ"
+    },
+    {
+      "canonical": "Pacific/Chatham",
+      "id": "NZ-CHAT"
+    },
+    {
+      "canonical": "America/Denver",
+      "id": "Navajo"
+    },
+    {
+      "canonical": "Asia/Shanghai",
+      "id": "PRC"
+    },
+    {
+      "canonical": "Pacific/Port_Moresby",
+      "id": "Pacific/Chuuk"
+    },
+    {
+      "canonical": "Pacific/Kanton",
+      "id": "Pacific/Enderbury"
+    },
+    {
+      "canonical": "Pacific/Tarawa",
+      "id": "Pacific/Funafuti"
+    },
+    {
+      "canonical": "Pacific/Honolulu",
+      "id": "Pacific/Johnston"
+    },
+    {
+      "canonical": "Pacific/Tarawa",
+      "id": "Pacific/Majuro"
+    },
+    {
+      "canonical": "Pacific/Pago_Pago",
+      "id": "Pacific/Midway"
+    },
+    {
+      "canonical": "Pacific/Guadalcanal",
+      "id": "Pacific/Pohnpei"
+    },
+    {
+      "canonical": "Pacific/Guadalcanal",
+      "id": "Pacific/Ponape"
+    },
+    {
+      "canonical": "Pacific/Guam",
+      "id": "Pacific/Saipan"
+    },
+    {
+      "canonical": "Pacific/Pago_Pago",
+      "id": "Pacific/Samoa"
+    },
+    {
+      "canonical": "Pacific/Port_Moresby",
+      "id": "Pacific/Truk"
+    },
+    {
+      "canonical": "Pacific/Tarawa",
+      "id": "Pacific/Wake"
+    },
+    {
+      "canonical": "Pacific/Tarawa",
+      "id": "Pacific/Wallis"
+    },
+    {
+      "canonical": "Pacific/Port_Moresby",
+      "id": "Pacific/Yap"
+    },
+    {
+      "canonical": "Europe/Warsaw",
+      "id": "Poland"
+    },
+    {
+      "canonical": "Europe/Lisbon",
+      "id": "Portugal"
+    },
+    {
+      "canonical": "Asia/Taipei",
+      "id": "ROC"
+    },
+    {
+      "canonical": "Asia/Seoul",
+      "id": "ROK"
+    },
+    {
+      "canonical": "Asia/Singapore",
+      "id": "Singapore"
+    },
+    {
+      "canonical": "Europe/Istanbul",
+      "id": "Turkey"
+    },
+    {
+      "canonical": "Etc/UTC",
+      "id": "UCT"
+    },
+    {
+      "canonical": "America/Anchorage",
+      "id": "US/Alaska"
+    },
+    {
+      "canonical": "America/Adak",
+      "id": "US/Aleutian"
+    },
+    {
+      "canonical": "America/Phoenix",
+      "id": "US/Arizona"
+    },
+    {
+      "canonical": "America/Chicago",
+      "id": "US/Central"
+    },
+    {
+      "canonical": "America/Indiana/Indianapolis",
+      "id": "US/East-Indiana"
+    },
+    {
+      "canonical": "America/New_York",
+      "id": "US/Eastern"
+    },
+    {
+      "canonical": "Pacific/Honolulu",
+      "id": "US/Hawaii"
+    },
+    {
+      "canonical": "America/Indiana/Knox",
+      "id": "US/Indiana-Starke"
+    },
+    {
+      "canonical": "America/Detroit",
+      "id": "US/Michigan"
+    },
+    {
+      "canonical": "America/Denver",
+      "id": "US/Mountain"
+    },
+    {
+      "canonical": "America/Los_Angeles",
+      "id": "US/Pacific"
+    },
+    {
+      "canonical": "Pacific/Pago_Pago",
+      "id": "US/Samoa"
+    },
+    {
+      "canonical": "Etc/UTC",
+      "id": "UTC"
+    },
+    {
+      "canonical": "Etc/UTC",
+      "id": "Universal"
+    },
+    {
+      "canonical": "Europe/Moscow",
+      "id": "W-SU"
+    },
+    {
+      "canonical": "Europe/Lisbon",
+      "id": "WET"
+    },
+    {
+      "canonical": "Etc/UTC",
+      "id": "Zulu"
+    }
+  ],
+  "sha256": "0cf6dc9a5343344dc8d8afd0106677fec3631ce1826ea4148730d29ee1e2de22",
+  "source": "https://data.iana.org/time-zones/releases/tzdata2026f.tar.gz",
+  "source_sha256": {
+    "LICENSE": "0613408568889f5739e5ae252b722a2659c02002839ad970a63dc5e9174b27cf",
+    "africa": "f2851d4be4a4925cbdc9d56e10d780bccadb89d6ffb9aed78c3e35f97c200aed",
+    "antarctica": "e410ad71c9450828c592d21419301d41ac79ce50159fd0ac2d6c5031cb6bdfe6",
+    "asia": "02b69728085f6b0c999da70de2f1f9a2d8952b533a450d53bb41e03eb7d0e92e",
+    "australasia": "846ba455578e3e0f9eb850f05be3cc06d02ff51bbe4b726f755be9dc765f16c9",
+    "backward": "b8296b9ef1ece72d813878132c0f17e2c52b26af6004eeb9c37d049b64cd9401",
+    "etcetera": "7281f095b42c13c4ae36b8bcba884e81dbb38127221fc1d9805c4dbf852487db",
+    "europe": "fec11bf6c6bd0619a8777bbdaa2ecd184fde291cb4b97efa87d334c7145ba3c2",
+    "northamerica": "da7366f6e0862ed15cb787dd056dca3a255df2ec50d19ff0a9f54eeb1562083a",
+    "southamerica": "df4f2ae71a6980a76038f51bfc4cdaaca9af5ba8799df0b5bc73283db68c8cd6",
+    "version": "9f9a9e6bfd18cd6a0a4d65764931072577edcbb731981a068ef52bba6615b1de"
+  },
+  "version": "2026f",
+  "zones": 344
+}
