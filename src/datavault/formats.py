@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import importlib
 import sys
+from collections.abc import Iterable, Mapping, Sequence
+from pathlib import Path
 from typing import Any
 from xml.etree import ElementTree as ET
 
@@ -101,3 +103,54 @@ def _populate_element(parent: ET.Element, value: Any) -> None:
                 _populate_element(child, val)
     else:
         parent.text = "" if value is None else str(value)
+
+
+def detect_format(path: str | Path) -> str:
+    """Detect data format ('json', 'ndjson', 'csv', or 'tsv') from file extension."""
+    suffix = Path(path).suffix.lower()
+    if suffix == ".json":
+        return "json"
+    if suffix in {".ndjson", ".jsonl"}:
+        return "ndjson"
+    if suffix == ".csv":
+        return "csv"
+    if suffix == ".tsv":
+        return "tsv"
+    raise ValueError(f"unsupported file format extension: {suffix!r}")
+
+
+def read_records(path: str | Path) -> list[dict[str, Any]]:
+    """Read records from a JSON, NDJSON, CSV, or TSV file based on extension."""
+    from datavault.interchange import iter_csv, iter_json, iter_ndjson, iter_tsv
+
+    fmt = detect_format(path)
+    if fmt == "json":
+        return [dict(r) for r in iter_json(path)]
+    if fmt == "ndjson":
+        return [dict(r) for r in iter_ndjson(path)]
+    if fmt == "csv":
+        return [dict(r) for r in iter_csv(path)]
+    return [dict(r) for r in iter_tsv(path)]
+
+
+def write_records(
+    records: Iterable[Mapping[str, Any]],
+    path: str | Path,
+    *,
+    columns: Sequence[str] | None = None,
+) -> None:
+    """Write records to JSON, NDJSON, CSV, or TSV based on file extension."""
+    from datavault.interchange import write_csv, write_json, write_ndjson, write_tsv
+
+    fmt = detect_format(path)
+    if fmt == "json":
+        write_json(records, path)
+    elif fmt == "ndjson":
+        write_ndjson(records, path)
+    else:
+        rows = [dict(r) for r in records]
+        cols = list(columns) if columns is not None else (list(rows[0].keys()) if rows else [])
+        if fmt == "csv":
+            write_csv(rows, path, columns=cols)
+        else:
+            write_tsv(rows, path, columns=cols)
