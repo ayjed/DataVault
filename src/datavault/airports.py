@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
+from typing import Any
 
 from .interchange import DataFormatError
 
@@ -211,3 +212,28 @@ def airport_by_ident(snapshot: AirportSnapshot, ident: str) -> Airport | None:
         if airport.ident.upper() == target:
             return airport
     return None
+
+
+def summarize_airports(snapshot: AirportSnapshot) -> dict[str, Any]:
+    """Summarize airport counts by type and country while preserving snapshot provenance."""
+    total = 0
+    scheduled = 0
+    by_type: dict[str, int] = {}
+    by_country: dict[str, int] = {}
+    for airport in snapshot.records():
+        total += 1
+        if airport.scheduled_service:
+            scheduled += 1
+        by_type[airport.type] = by_type.get(airport.type, 0) + 1
+        if airport.country_code:
+            by_country[airport.country_code] = by_country.get(airport.country_code, 0) + 1
+    return {
+        "total": total,
+        "scheduled_service": scheduled,
+        "by_type": by_type,
+        "by_country": by_country,
+        "source_url": snapshot.source_url,
+        "license": snapshot.license,
+        "retrieved_at": snapshot.retrieved_at.isoformat(),
+        "sha256": snapshot.sha256,
+    }

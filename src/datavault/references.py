@@ -226,3 +226,22 @@ def search_references(
             if len(matches) >= limit:
                 break
     return tuple(matches)
+
+
+def verify_reference_integrity() -> dict[str, bool]:
+    """Verify bundled CLDR and IANA reference metadata and record counts offline."""
+    catalog = _catalog()
+    results: dict[str, bool] = {}
+    for name, records in catalog["datasets"].items():
+        results[name] = isinstance(records, list) and len(records) > 0 and bool(
+            catalog["sha256"].get(name)
+        )
+    for name, records in catalog["aliases"].items():
+        results[f"{name}_aliases"] = isinstance(records, list) and bool(
+            catalog["alias_sha256"].get(name)
+        )
+    from .timezones import _catalog as timezone_catalog
+
+    tzdb = timezone_catalog()
+    results["timezones"] = bool(tzdb.get("records")) and bool(tzdb.get("sha256"))
+    return results

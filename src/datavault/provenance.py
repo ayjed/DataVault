@@ -135,3 +135,18 @@ def build_provenance_manifest(
     if errors:
         raise ValueError("; ".join(errors))
     return manifest
+
+
+def format_manifest_diff(diff: ManifestDiff) -> str:
+    """Render a ``ManifestDiff`` into a human-readable review summary."""
+    lines = [f"Dataset: {diff.dataset}"]
+    if diff.version_changed:
+        lines.append(f"  Version: {diff.old_version} -> {diff.new_version}")
+    else:
+        lines.append(f"  Version: {diff.new_version} (unchanged)")
+    if diff.sha256_changed:
+        lines.append(f"  SHA-256: {diff.old_sha256} -> {diff.new_sha256}")
+    if diff.record_count_delta is not None:
+        sign = "+" if diff.record_count_delta >= 0 else ""
+        lines.append(f"  Record delta: {sign}{diff.record_count_delta}")
+    return "\n".join(lines)
