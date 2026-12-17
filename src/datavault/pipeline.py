@@ -85,6 +85,42 @@ class Pipeline:
 
         return self._append(_step)
 
+    def take(self, n: int) -> Pipeline:
+        """Yield at most the first ``n`` records from the stream."""
+        if n < 0:
+            raise ValueError("n must be non-negative")
+
+        def _step(records: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:
+            for idx, rec in enumerate(records):
+                if idx >= n:
+                    break
+                yield dict(rec)
+
+        return self._append(_step)
+
+    def skip(self, n: int) -> Pipeline:
+        """Skip the first ``n`` records from the stream."""
+        if n < 0:
+            raise ValueError("n must be non-negative")
+
+        def _step(records: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:
+            for idx, rec in enumerate(records):
+                if idx >= n:
+                    yield dict(rec)
+
+        return self._append(_step)
+
+    def tap(self, observer: Callable[[Mapping[str, Any]], None]) -> Pipeline:
+        """Invoke ``observer`` on each record without modifying the stream."""
+
+        def _step(records: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:
+            for rec in records:
+                item = dict(rec)
+                observer(item)
+                yield item
+
+        return self._append(_step)
+
     def run(self, records: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:
         """Execute the pipeline lazily over ``records``."""
         stream: Iterable[Mapping[str, Any]] = records
