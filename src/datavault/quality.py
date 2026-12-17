@@ -116,3 +116,51 @@ def check_dataset_quality(
         schema_violations=schema_violations,
         issues=tuple(issues),
     )
+
+
+@dataclass(frozen=True)
+class FieldQualityScore:
+    """Completeness and uniqueness metrics for a single field."""
+
+    field: str
+    total_rows: int
+    non_null_rows: int
+    distinct_values: int
+    completeness: float
+    uniqueness: float
+
+
+def field_quality_scores(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    fields: Sequence[str],
+) -> dict[str, FieldQualityScore]:
+    """Compute per-field completeness and uniqueness ratios over ``records``."""
+    total_rows = 0
+    non_null: dict[str, int] = {f: 0 for f in fields}
+    distinct: dict[str, set[Any]] = {f: set() for f in fields}
+
+    for rec in records:
+        total_rows += 1
+        for f in fields:
+            val = rec.get(f)
+            if val is not None:
+                non_null[f] += 1
+                try:
+                    distinct[f].add(val)
+                except TypeError:
+                    distinct[f].add(repr(val))
+
+    scores: dict[str, FieldQualityScore] = {}
+    for f in fields:
+        nn = non_null[f]
+        dv = len(distinct[f])
+        scores[f] = FieldQualityScore(
+            field=f,
+            total_rows=total_rows,
+            non_null_rows=nn,
+            distinct_values=dv,
+            completeness=(nn / total_rows) if total_rows else 0.0,
+            uniqueness=(dv / nn) if nn else 0.0,
+        )
+    return scores

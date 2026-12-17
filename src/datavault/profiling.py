@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from typing import Any
@@ -119,3 +120,70 @@ def profile_records(
         row_count=row_count,
         fields={k: acc.build() for k, acc in accumulators.items()},
     )
+
+
+@dataclass(frozen=True)
+class NumericSummary:
+    """Distribution quantiles and summary statistics for a numeric field."""
+
+    field: str
+    count: int
+    min_value: float | None
+    max_value: float | None
+    mean: float | None
+    median: float | None
+    p95: float | None
+    p99: float | None
+
+
+def _percentile(sorted_vals: list[float], q: float) -> float:
+    if len(sorted_vals) == 1:
+        return sorted_vals[0]
+    pos = q * (len(sorted_vals) - 1)
+    lo = int(pos)
+    hi = min(lo + 1, len(sorted_vals) - 1)
+    frac = pos - lo
+    return sorted_vals[lo] * (1.0 - frac) + sorted_vals[hi] * frac
+
+
+def numeric_summary(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    field: str,
+) -> NumericSummary:
+    """Compute min, max, mean, median, p95, and p99 for numeric values of ``field``."""
+    vals = sorted(
+        float(val)
+        for rec in records
+        for val in (rec.get(field),)
+        if isinstance(val, (int, float)) and not isinstance(val, bool)
+    )
+    if not vals:
+        return NumericSummary(field, 0, None, None, None, None, None, None)
+    return NumericSummary(
+        field=field,
+        count=len(vals),
+        min_value=vals[0],
+        max_value=vals[-1],
+        mean=sum(vals) / len(vals),
+        median=_percentile(vals, 0.50),
+        p95=_percentile(vals, 0.95),
+        p99=_percentile(vals, 0.99),
+    )
+
+
+def top_k_values(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    field: str,
+    k: int = 10,
+) -> tuple[tuple[Any, int], ...]:
+    """Return the ``k`` most frequent non-null values in ``field`` with their counts."""
+    if k <= 0:
+        raise ValueError("k must be positive")
+    counts: Counter[Any] = Counter()
+    for rec in records:
+        val = rec.get(field)
+        if val is not None:
+            counts[val] += 1
+    return tuple(counts.most_common(k))
