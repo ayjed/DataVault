@@ -165,3 +165,34 @@ def language(code: str, *, locale: str = "en") -> dict[str, str] | None:
 def currency(code: str, *, locale: str = "en") -> dict[str, str] | None:
     """Find an active CLDR currency code and English display name."""
     return _lookup("currencies", code, locale=locale)
+
+
+def _list_dataset(dataset: str, *, prefix: str | None = None) -> tuple[dict[str, str], ...]:
+    records = _catalog()["datasets"][dataset]
+    if prefix is None:
+        return tuple(dict(r) for r in records)
+    folded = prefix.casefold()
+    return tuple(dict(r) for r in records if r["code"].casefold().startswith(folded))
+
+
+def list_territories(*, prefix: str | None = None) -> tuple[dict[str, str], ...]:
+    """Return bundled CLDR territory records, optionally filtered by code prefix."""
+    return _list_dataset("territories", prefix=prefix)
+
+
+def list_languages(*, prefix: str | None = None) -> tuple[dict[str, str], ...]:
+    """Return bundled CLDR language records, optionally filtered by code prefix."""
+    return _list_dataset("languages", prefix=prefix)
+
+
+def list_currencies(*, prefix: str | None = None) -> tuple[dict[str, str], ...]:
+    """Return bundled CLDR currency records, optionally filtered by code prefix."""
+    return _list_dataset("currencies", prefix=prefix)
+
+
+def resolve_cldr_alias(kind: str, code: str) -> str | None:
+    """Return the single unambiguous CLDR replacement for ``code``, or ``None``."""
+    alias = cldr_alias(kind, code)
+    if alias is None or len(alias.replacements) != 1:
+        return None
+    return alias.replacements[0]
