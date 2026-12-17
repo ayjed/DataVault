@@ -196,3 +196,33 @@ def resolve_cldr_alias(kind: str, code: str) -> str | None:
     if alias is None or len(alias.replacements) != 1:
         return None
     return alias.replacements[0]
+
+
+def dataset_by_name(name: str) -> DatasetInfo | None:
+    """Return ``DatasetInfo`` for a bundled reference dataset by ``name``, or ``None``."""
+    for info in datasets():
+        if info.name == name:
+            return info
+    return None
+
+
+def search_references(
+    dataset: str,
+    query: str,
+    *,
+    limit: int = 20,
+) -> tuple[dict[str, str], ...]:
+    """Case-insensitive substring search over ``code`` and ``name`` in a CLDR dataset."""
+    if limit <= 0:
+        raise ValueError("limit must be positive")
+    records = _catalog()["datasets"].get(dataset)
+    if records is None:
+        raise ValueError(f"unknown reference dataset: {dataset}")
+    needle = query.casefold()
+    matches: list[dict[str, str]] = []
+    for rec in records:
+        if needle in rec["code"].casefold() or needle in rec.get("name", "").casefold():
+            matches.append(dict(rec))
+            if len(matches) >= limit:
+                break
+    return tuple(matches)
