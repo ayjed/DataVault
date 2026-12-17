@@ -71,3 +71,13 @@ def redact_secrets(
         k: ("***" if k.lower() in keys and v is not None else v)
         for k, v in record.items()
     }
+
+
+def mask_phone(value: str | None) -> str | None:
+    """Mask all but the last 4 digits of a phone string, returning ``None`` for ``None``."""
+    if value is None:
+        return None
+    digits = [ch for ch in value if ch.isdigit()]
+    if len(digits) <= 4:
+        return "***"
+    return f"***-{''.join(digits[-4:])}"
