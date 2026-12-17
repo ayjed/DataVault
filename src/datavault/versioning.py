@@ -56,3 +56,17 @@ class SnapshotStore:
     def list_versions(self) -> list[str]:
         """Return sorted list of stored snapshot version names."""
         return sorted(p.stem for p in self._root.glob("*.jsonl"))
+
+    def verify(self, version: str, expected_sha256: str) -> bool:
+        """Verify that stored snapshot ``version`` matches ``expected_sha256``."""
+        target = self._root / f"{version}.jsonl"
+        if not target.is_file():
+            raise FileNotFoundError(f"snapshot {version!r} not found")
+        digest = hashlib.sha256(target.read_bytes()).hexdigest()
+        return digest.casefold() == expected_sha256.casefold()
+
+    def diff_versions(self, v1: str, v2: str, *, key: str) -> Any:
+        """Reconcile two stored snapshot versions by ``key``."""
+        from datavault.reconcile import reconcile_datasets
+
+        return reconcile_datasets(self.load(v1), self.load(v2), key=key)
