@@ -61,6 +61,24 @@ class SchemaMigrator:
             ver = step.to_version
         return current
 
+    def versions(self) -> tuple[str, ...]:
+        """Return registered source versions in insertion order."""
+        return tuple(self._steps)
+
+    def has_path(self, *, from_version: str, to_version: str) -> bool:
+        """Return True if a finite acyclic migration path exists between versions."""
+        ver = from_version
+        visited: set[str] = set()
+        while ver != to_version:
+            if ver in visited:
+                return False
+            visited.add(ver)
+            step = self._steps.get(ver)
+            if step is None:
+                return False
+            ver = step.to_version
+        return True
+
     def migrate_stream(
         self,
         records: Iterable[Mapping[str, Any]],
@@ -100,6 +118,21 @@ def add_default(name: str, value: Any) -> Callable[[dict[str, Any]], dict[str, A
     def _transform(record: dict[str, Any]) -> dict[str, Any]:
         out = dict(record)
         out.setdefault(name, value)
+        return out
+
+    return _transform
+
+
+def cast_field(
+    name: str,
+    caster: Callable[[Any], Any],
+) -> Callable[[dict[str, Any]], dict[str, Any]]:
+    """Return a migration transform that applies ``caster`` to ``name`` when non-null."""
+
+    def _transform(record: dict[str, Any]) -> dict[str, Any]:
+        out = dict(record)
+        if name in out and out[name] is not None:
+            out[name] = caster(out[name])
         return out
 
     return _transform
