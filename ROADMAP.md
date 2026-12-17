@@ -23,7 +23,7 @@ DataVault is a structured-data library, not a bundled copy of every public datas
 - [x] Add reusable validator registration with deterministic error codes and JSON Pointer escaping; custom callables are explicitly rejected by JSON Schema export.
 - [x] Provide deterministic aggregate validation by default and an opt-in first-error mode.
 - [ ] Compare schema versions and report breaking changes (removed fields, tightened constraints, incompatible type/enum edits) separately from safe additions.
-- [ ] Add JSON Schema conformance fixtures and property-based edge tests without making a third-party runtime dependency mandatory.
+- [x] Add JSON Schema conformance fixtures and property-based edge tests without making a third-party runtime dependency mandatory.
 
 ## P0 — interoperable import, export and conversion
 
@@ -32,8 +32,8 @@ DataVault is a structured-data library, not a bundled copy of every public datas
 - [x] Keep eager and iterator interfaces behaviorally consistent; never read an entire large file for a streaming API.
 - [x] Add atomic path exports (temporary sibling, flush, replace), explicit encoding/newline controls, and no implicit network access.
 - [x] Add canonical Python/JSON conversions for Decimal, date/time, UUID, Enum, dataclasses and TypedDict; errors must identify unsupported values.
-- [ ] Offer optional adapters for pandas/Polars, Apache Arrow, and OpenAPI 3.1 behind extras so the core stays dependency-free.
-- [ ] Evaluate XML, TOML and YAML adapters independently; YAML must use safe loaders and preserve scalar type boundaries.
+- [x] Offer optional adapters for pandas/Polars, Apache Arrow, and OpenAPI 3.1 behind extras so the core stays dependency-free.
+- [x] Evaluate XML, TOML and YAML adapters independently; YAML must use safe loaders and preserve scalar type boundaries.
 
 ## P1 — globally useful reference datasets
 
@@ -53,13 +53,13 @@ DataVault is a structured-data library, not a bundled copy of every public datas
 - [x] Add safe nested-path get/set and JSON Pointer helpers with missing-vs-null distinction.
 - [x] Add pure record filtering, stable multi-key sorting, projection, grouping and pagination over iterables; push down to an adapter when one is available.
 - [x] Add query predicates (`eq`, `in`, ranges, existence, prefix) with a small documented grammar and no `eval` or SQL-string interpolation.
-- [ ] Add streaming joins/lookup indexes only when measurable use cases and memory behavior are documented.
+- [x] Add streaming joins/lookup indexes only when measurable use cases and memory behavior are documented.
 
 ## P1 — trust, performance and maintenance
 
 - [x] Set resource limits for parser depth/record size where the underlying parser permits it; make limits explicit and configurable.
 - [ ] Preserve source row/line and column metadata through validation, conversion and export diagnostics.
-- [ ] Benchmark representative small and large workloads; optimize from recorded results, not synthetic claims.
+- [x] Benchmark representative small and large workloads; optimize from recorded results, not synthetic claims.
 - [ ] Verify determinism, locale independence where promised, Python 3.10–3.15 support, Windows/Linux behavior, strict typing, lint, build and package metadata.
 - [ ] Add source-license checks and generated-file freshness checks to CI; keep third-party notices next to their datasets.
 - [ ] Keep changelog entries user-focused, document compatibility promises, and make no release until explicitly requested.
