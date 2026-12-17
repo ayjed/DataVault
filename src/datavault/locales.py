@@ -228,3 +228,22 @@ def match_locale(
         if matched is not None:
             return matched
     return default
+
+
+def is_valid_locale_tag(tag: str) -> bool:
+    """Return True if ``tag`` is syntactically valid BCP 47, else False."""
+    try:
+        normalize_locale_tag(tag)
+    except (TypeError, ValueError):
+        return False
+    return True
+
+
+def canonicalize_locale_tag(tag: str, *, strict: bool = True) -> str | None:
+    """Normalize ``tag`` and resolve unambiguous deprecated CLDR aliases."""
+    try:
+        return normalize_locale_tag(tag, resolve_deprecated=True)
+    except (TypeError, ValueError):
+        if strict:
+            raise
+        return None
