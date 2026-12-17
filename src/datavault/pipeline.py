@@ -121,6 +121,36 @@ class Pipeline:
 
         return self._append(_step)
 
+    def fill_na(self, defaults: Mapping[str, Any]) -> Pipeline:
+        """Fill missing or ``None`` fields using ``defaults``."""
+        default_map = dict(defaults)
+
+        def _step(records: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:
+            for rec in records:
+                out = dict(rec)
+                for key, val in default_map.items():
+                    if out.get(key) is None:
+                        out[key] = val
+                yield out
+
+        return self._append(_step)
+
+    def sort_by(
+        self,
+        key: str | Callable[[Mapping[str, Any]], Any],
+        *,
+        reverse: bool = False,
+    ) -> Pipeline:
+        """Sort stream records by field name ``key`` or callable key function."""
+        key_fn: Callable[[Mapping[str, Any]], Any] = (
+            (lambda r: r.get(key)) if isinstance(key, str) else key
+        )
+
+        def _step(records: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:
+            yield from sorted((dict(r) for r in records), key=key_fn, reverse=reverse)
+
+        return self._append(_step)
+
     def run(self, records: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:
         """Execute the pipeline lazily over ``records``."""
         stream: Iterable[Mapping[str, Any]] = records
@@ -157,3 +187,24 @@ class Pipeline:
         from datavault.db import write_sqlite_table
 
         return write_sqlite_table(conn, table, self.run(records), columns=columns)
+
+    def to_csv(
+        self,
+        records: Iterable[Mapping[str, Any]],
+        path: str | Path,
+        *,
+        columns: Sequence[str],
+    ) -> int:
+        """Stream pipeline output to a CSV file and return row count."""
+        from datavault.interchange import write_csv
+
+        count = 0
+
+        def _counted() -> Iterator[dict[str, Any]]:
+            nonlocal count
+            for rec in self.run(records):
+                count += 1
+                yield rec
+
+        write_csv(_counted(), path, columns=columns)
+        return count
