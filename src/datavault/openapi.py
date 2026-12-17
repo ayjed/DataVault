@@ -6,7 +6,7 @@ import re
 from collections.abc import Mapping
 from typing import Any
 
-from .jsonschema import from_json_schema
+from .jsonschema import from_json_schema, to_json_schema
 from .schema import Schema
 
 _OPENAPI_31 = re.compile(r"^3\.1\.\d+(?:[-+][0-9A-Za-z.-]+)?$")
@@ -82,3 +82,21 @@ def from_openapi_schema(
         raise ValueError(f"OpenAPI component names conflict with root $defs: {names}")
     root["$defs"] = {**definitions, **own_definitions}
     return from_json_schema(root, name=name or schema_name)
+
+
+def to_openapi_schema(
+    schema: Schema,
+    *,
+    title: str = "DataVault API",
+    version: str = "1.0.0",
+    schema_name: str | None = None,
+) -> dict[str, Any]:
+    """Export a DataVault ``Schema`` as an OpenAPI 3.1.0 document with component schema."""
+    comp_name = schema_name or schema.name or "Record"
+    exported = to_json_schema(schema)
+    exported.pop("$schema", None)
+    return {
+        "openapi": "3.1.0",
+        "info": {"title": title, "version": version},
+        "components": {"schemas": {comp_name: exported}},
+    }
