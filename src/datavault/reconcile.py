@@ -94,3 +94,30 @@ def reconcile_to_markdown(report: ReconciliationReport) -> str:
         f"| Changed | {len(report.changed)} |",
     ]
     return "\n".join(lines)
+
+
+def reconcile_to_dict(report: ReconciliationReport) -> dict[str, Any]:
+    """Convert a ``ReconciliationReport`` into a JSON-serializable summary dict."""
+    return {
+        "is_identical": report.is_identical,
+        "unchanged_count": report.unchanged_count,
+        "only_left_count": len(report.only_left),
+        "only_right_count": len(report.only_right),
+        "changed_count": len(report.changed),
+        "only_left": list(report.only_left),
+        "only_right": list(report.only_right),
+        "changed": [
+            {
+                "key": diff.key,
+                "changes": [
+                    {
+                        "field": ch.field,
+                        "left": ch.left_value,
+                        "right": ch.right_value,
+                    }
+                    for ch in diff.changes
+                ],
+            }
+            for diff in report.changed
+        ],
+    }
