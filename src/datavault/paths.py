@@ -111,3 +111,43 @@ def set_path(value: Any, pointer: str, replacement: Any, *, create: bool = False
         raise TypeError(f"cannot set through {type(current).__name__} at {token!r}")
 
     return update(value, 0)
+
+
+def has_path(value: Any, pointer: str) -> bool:
+    """Return True if JSON Pointer ``pointer`` resolves in ``value``."""
+    return get_path(value, pointer) is not MISSING
+
+
+def delete_path(value: Any, pointer: str) -> Any:
+    """Return a shallow-copied structure with the target at ``pointer`` removed."""
+    tokens = split_pointer(pointer)
+    if not tokens:
+        raise ValueError("cannot delete the root value")
+
+    def remove(current: Any, index: int) -> Any:
+        token = tokens[index]
+        final = index == len(tokens) - 1
+        if isinstance(current, Mapping):
+            if token not in current:
+                raise KeyError(f"missing path segment {token!r}")
+            copied_mapping = dict(current)
+            if final:
+                del copied_mapping[token]
+            else:
+                copied_mapping[token] = remove(copied_mapping[token], index + 1)
+            return copied_mapping
+        if isinstance(current, list):
+            if not token.isascii() or not token.isdecimal() or (len(token) > 1 and token[0] == "0"):
+                raise ValueError(f"invalid list index {token!r}")
+            child_index = int(token)
+            if child_index >= len(current):
+                raise IndexError(f"list index {child_index} is out of range")
+            copied_list = list(current)
+            if final:
+                copied_list.pop(child_index)
+            else:
+                copied_list[child_index] = remove(copied_list[child_index], index + 1)
+            return copied_list
+        raise TypeError(f"cannot delete through {type(current).__name__} at {token!r}")
+
+    return remove(value, 0)
