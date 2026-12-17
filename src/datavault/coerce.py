@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping
+from datetime import date, datetime
+from decimal import Decimal
 from typing import Any
+from uuid import UUID
 
 
 def _to_bool(val: Any) -> bool:
@@ -23,6 +26,10 @@ COERCERS: dict[type[Any], Callable[[Any], Any]] = {
     float: float,
     str: str,
     bool: _to_bool,
+    Decimal: Decimal,
+    date: date.fromisoformat,
+    datetime: datetime.fromisoformat,
+    UUID: UUID,
 }
 
 
@@ -41,3 +48,20 @@ def coerce_record(
             raise ValueError(f"unsupported coercion target type: {target_type!r}")
         out[field_name] = coercer(out[field_name])
     return out
+
+
+def coerce_stream(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    types: Mapping[str, type[Any]],
+    on_error: str = "raise",
+) -> Iterator[dict[str, Any]]:
+    """Lazily coerce ``records`` using ``types``; ``on_error`` may be 'raise' or 'skip'."""
+    if on_error not in {"raise", "skip"}:
+        raise ValueError("on_error must be 'raise' or 'skip'")
+    for rec in records:
+        try:
+            yield coerce_record(rec, types=types)
+        except (TypeError, ValueError):
+            if on_error == "raise":
+                raise
