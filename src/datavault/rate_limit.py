@@ -26,3 +26,16 @@ class TokenBucket:
             self._tokens -= tokens
             return True
         return False
+
+    def available(self) -> float:
+        """Return the current number of available tokens without consuming any."""
+        now = time.monotonic()
+        elapsed = max(0.0, now - self._last)
+        self._last = now
+        self._tokens = min(self._capacity, self._tokens + elapsed * self._rate)
+        return self._tokens
+
+    def reset(self) -> None:
+        """Refill the bucket to full capacity."""
+        self._tokens = self._capacity
+        self._last = time.monotonic()
