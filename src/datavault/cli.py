@@ -48,6 +48,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_mask.add_argument("path", type=Path)
     p_mask.add_argument("--rule", action="append", default=[], help="field=mode")
 
+    p_convert = sub.add_parser("convert", help="Convert between NDJSON and JSON")
+    p_convert.add_argument("src", type=Path)
+    p_convert.add_argument("dst", type=Path)
+
     args = parser.parse_args(argv)
 
     if args.command == "infer":
@@ -103,6 +107,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         rules = dict(item.split("=", 1) for item in args.rule if "=" in item)
         for masked in mask_records(rows, rules=rules):
             print(json.dumps(masked, separators=(",", ":")))
+        return 0
+    if args.command == "convert":
+        if args.src.suffix == ".ndjson":
+            rows = _load_jsonl(args.src)
+            args.dst.write_text(json.dumps(rows, indent=2), encoding="utf-8")
+        else:
+            data = json.loads(args.src.read_text(encoding="utf-8"))
+            with args.dst.open("w", encoding="utf-8", newline="\n") as handle:
+                for row in data:
+                    handle.write(json.dumps(row, separators=(",", ":")) + "\n")
         return 0
     return 1  # pragma: no cover
 
