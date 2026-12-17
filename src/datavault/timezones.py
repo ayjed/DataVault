@@ -66,3 +66,25 @@ def list_timezones(
     if prefix is not None:
         items = tuple(tz for tz in items if tz.identifier.startswith(prefix))
     return items
+
+
+def timezone_links(canonical: str) -> tuple[str, ...]:
+    """Return all IANA link identifiers that resolve to ``canonical``."""
+    return tuple(
+        sorted(
+            ident
+            for ident, target in _index().items()
+            if target == canonical and ident != canonical
+        )
+    )
+
+
+def timezone_groups() -> dict[str, tuple[str, ...]]:
+    """Group canonical IANA timezones by their top-level region prefix."""
+    groups: dict[str, list[str]] = {}
+    for ident, target in _index().items():
+        if ident != target:
+            continue
+        region = ident.partition("/")[0] if "/" in ident else "Etc"
+        groups.setdefault(region, []).append(ident)
+    return {region: tuple(sorted(zones)) for region, zones in sorted(groups.items())}
