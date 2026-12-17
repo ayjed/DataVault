@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import deque
-from collections.abc import Iterable, Iterator, Mapping
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from typing import Any
 
 
@@ -41,3 +41,33 @@ def sliding_window(
             if since_emit == 0:
                 yield list(buf)
             since_emit = (since_emit + 1) % step
+
+
+def window_aggregate(
+    windows: Iterable[Sequence[Mapping[str, Any]]],
+    *,
+    field: str,
+    op: str = "mean",
+) -> Iterator[float]:
+    """Compute a streaming numeric aggregation (sum, mean, min, max, count) per window."""
+    if op not in {"sum", "mean", "min", "max", "count"}:
+        raise ValueError(f"unsupported window op: {op!r}")
+    for window in windows:
+        vals = [
+            float(v)
+            for rec in window
+            for v in (rec.get(field),)
+            if isinstance(v, (int, float)) and not isinstance(v, bool)
+        ]
+        if op == "count":
+            yield float(len(vals))
+        elif not vals:
+            yield 0.0
+        elif op == "sum":
+            yield sum(vals)
+        elif op == "mean":
+            yield sum(vals) / len(vals)
+        elif op == "min":
+            yield min(vals)
+        else:
+            yield max(vals)
