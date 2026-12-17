@@ -164,3 +164,24 @@ def field_quality_scores(
             uniqueness=(dv / nn) if nn else 0.0,
         )
     return scores
+
+
+def assert_quality(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    schema: Schema | None = None,
+    unique_keys: Sequence[str] = (),
+    non_null_fields: Sequence[str] = (),
+) -> DatasetQualityReport:
+    """Validate dataset quality and raise ``ValueError`` if any violations are found."""
+    report = check_dataset_quality(
+        records,
+        schema=schema,
+        unique_keys=unique_keys,
+        non_null_fields=non_null_fields,
+    )
+    if not report.passed:
+        first = report.issues[0] if report.issues else None
+        detail = f": row {first.row_index} [{first.code}] {first.message}" if first else ""
+        raise ValueError(f"dataset quality check failed{detail}")
+    return report

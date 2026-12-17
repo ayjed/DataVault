@@ -97,3 +97,22 @@ def detect_iqr_anomalies(
         for idx, val in values
         if val < lower or val > upper
     )
+
+
+def filter_anomalies(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    field: str,
+    method: str = "zscore",
+    threshold: float = 3.0,
+) -> list[dict[str, Any]]:
+    """Return records excluding outliers detected by ``'zscore'`` or ``'iqr'``."""
+    rows = [dict(r) for r in records]
+    if method == "zscore":
+        flagged = detect_zscore_anomalies(rows, field=field, threshold=threshold)
+    elif method == "iqr":
+        flagged = detect_iqr_anomalies(rows, field=field, factor=threshold)
+    else:
+        raise ValueError(f"unsupported anomaly method: {method!r}")
+    bad_indices = {item.row_index for item in flagged}
+    return [row for idx, row in enumerate(rows) if idx not in bad_indices]

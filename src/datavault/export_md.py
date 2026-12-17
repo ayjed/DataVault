@@ -57,3 +57,25 @@ def profile_to_markdown(profile: Any) -> str:
         title=f"Dataset Profile ({profile.row_count} rows)",
         columns=("field", "total", "non_null", "nulls", "distinct", "min", "max"),
     )
+
+
+def contract_to_markdown(result: Any) -> str:
+    """Render a ``ContractResult`` or ``BatchContractResult`` as Markdown."""
+    status = "PASS" if result.passed else "FAIL"
+    lines = [
+        f"## Contract `{result.contract_name}` v{result.contract_version}: {status}",
+        "",
+    ]
+    if hasattr(result, "total_rows"):
+        lines.append(
+            f"- Rows: {result.total_rows} (invalid: {result.invalid_rows}, "
+            f"error rate: {result.error_rate:.2%})"
+        )
+        violations = result.sample_violations
+    else:
+        lines.append(f"- Rows: {result.row_count}")
+        violations = result.violations
+    if violations:
+        lines.append("")
+        lines.extend(f"- {v}" for v in violations)
+    return "\n".join(lines)

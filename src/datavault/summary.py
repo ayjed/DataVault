@@ -87,3 +87,13 @@ def compare_summaries(left: Mapping[str, Any], right: Mapping[str, Any]) -> dict
         "removed_fields": sorted(left_fields - right_fields),
         "common_fields": sorted(left_fields & right_fields),
     }
+
+
+def numeric_fields(records: Iterable[Mapping[str, Any]]) -> tuple[str, ...]:
+    """Return sorted field names that contain at least one numeric (non-bool) value."""
+    found: set[str] = set()
+    for rec in records:
+        for key, val in rec.items():
+            if isinstance(val, (int, float)) and not isinstance(val, bool):
+                found.add(key)
+    return tuple(sorted(found))
