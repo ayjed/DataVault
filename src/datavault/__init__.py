@@ -42,7 +42,7 @@ from .query import (
     project_record,
     sort_records,
 )
-from .references import DatasetInfo, currency, datasets, language, territory
+from .references import CodeAlias, DatasetInfo, cldr_alias, currency, datasets, language, territory
 from .schema import Field, RecordValidationError, Schema, ValidationIssue
 from .timezones import TimeZone, timezone, timezones
 from .validators import Validator, ValidatorRegistry
@@ -55,6 +55,7 @@ __all__ = [
     "NormalizationResult",
     "Predicate",
     "DatasetInfo",
+    "CodeAlias",
     "DataFormatError",
     "ConversionError",
     "Airport",
@@ -72,6 +73,7 @@ __all__ = [
     "ValidatorRegistry",
     "compare_schemas",
     "currency",
+    "cldr_alias",
     "datasets",
     "escape_token",
     "filter_records",

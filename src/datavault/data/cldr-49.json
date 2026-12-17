@@ -1,4 +1,9468 @@
 {
+  "alias_sha256": {
+    "languages": "5366fdf51451073d857f1b8fa8f4ce2161514903d4509bf236d47cff1bd90690",
+    "scripts": "64a760d60be2cd21ee6f8c7592b783f18fcbe8d35d5331ab4b2b81ae1078aae3",
+    "subdivisions": "6c824ded21f1abdab6450b9c391c0e1e6f20ef328a88c5f7b45d5317056ba9e5",
+    "territories": "d292b077ad05e5a98cd2a4c11032b848532020d2be5c851e59bb95404b481b76",
+    "variants": "e39b4f31b2a5c5b3c900a4900fc45b456fdd68aaee245ea9aa05fb398aaf9185",
+    "zones": "b62ff3b8824f5776a2f399e6cc63ccf10b1e5da07f98797162fcc386e937b9a7"
+  },
+  "aliases": {
+    "languages": [
+      {
+        "code": "aa_saaho",
+        "reason": "deprecated",
+        "replacements": [
+          "ssy"
+        ]
+      },
+      {
+        "code": "aam",
+        "reason": "deprecated",
+        "replacements": [
+          "aas"
+        ]
+      },
+      {
+        "code": "aar",
+        "reason": "overlong",
+        "replacements": [
+          "aa"
+        ]
+      },
+      {
+        "code": "abk",
+        "reason": "overlong",
+        "replacements": [
+          "ab"
+        ]
+      },
+      {
+        "code": "adp",
+        "reason": "deprecated",
+        "replacements": [
+          "dz"
+        ]
+      },
+      {
+        "code": "afr",
+        "reason": "overlong",
+        "replacements": [
+          "af"
+        ]
+      },
+      {
+        "code": "agp",
+        "reason": "deprecated",
+        "replacements": [
+          "apf"
+        ]
+      },
+      {
+        "code": "ais",
+        "reason": "deprecated",
+        "replacements": [
+          "ami"
+        ]
+      },
+      {
+        "code": "ajp",
+        "reason": "deprecated",
+        "replacements": [
+          "apc"
+        ]
+      },
+      {
+        "code": "ajt",
+        "reason": "deprecated",
+        "replacements": [
+          "aeb"
+        ]
+      },
+      {
+        "code": "aju",
+        "reason": "macrolanguage",
+        "replacements": [
+          "jrb"
+        ]
+      },
+      {
+        "code": "aka",
+        "reason": "overlong",
+        "replacements": [
+          "ak"
+        ]
+      },
+      {
+        "code": "alb",
+        "reason": "bibliographic",
+        "replacements": [
+          "sq"
+        ]
+      },
+      {
+        "code": "als",
+        "reason": "macrolanguage",
+        "replacements": [
+          "sq"
+        ]
+      },
+      {
+        "code": "amh",
+        "reason": "overlong",
+        "replacements": [
+          "am"
+        ]
+      },
+      {
+        "code": "ara",
+        "reason": "overlong",
+        "replacements": [
+          "ar"
+        ]
+      },
+      {
+        "code": "arb",
+        "reason": "macrolanguage",
+        "replacements": [
+          "ar"
+        ]
+      },
+      {
+        "code": "arg",
+        "reason": "overlong",
+        "replacements": [
+          "an"
+        ]
+      },
+      {
+        "code": "arm",
+        "reason": "bibliographic",
+        "replacements": [
+          "hy"
+        ]
+      },
+      {
+        "code": "art_lojban",
+        "reason": "deprecated",
+        "replacements": [
+          "jbo"
+        ]
+      },
+      {
+        "code": "asd",
+        "reason": "deprecated",
+        "replacements": [
+          "snz"
+        ]
+      },
+      {
+        "code": "asm",
+        "reason": "overlong",
+        "replacements": [
+          "as"
+        ]
+      },
+      {
+        "code": "aue",
+        "reason": "deprecated",
+        "replacements": [
+          "ktz"
+        ]
+      },
+      {
+        "code": "ava",
+        "reason": "overlong",
+        "replacements": [
+          "av"
+        ]
+      },
+      {
+        "code": "ave",
+        "reason": "overlong",
+        "replacements": [
+          "ae"
+        ]
+      },
+      {
+        "code": "aym",
+        "reason": "overlong",
+        "replacements": [
+          "ay"
+        ]
+      },
+      {
+        "code": "ayr",
+        "reason": "macrolanguage",
+        "replacements": [
+          "ay"
+        ]
+      },
+      {
+        "code": "ayx",
+        "reason": "deprecated",
+        "replacements": [
+          "nun"
+        ]
+      },
+      {
+        "code": "aze",
+        "reason": "overlong",
+        "replacements": [
+          "az"
+        ]
+      },
+      {
+        "code": "azj",
+        "reason": "macrolanguage",
+        "replacements": [
+          "az"
+        ]
+      },
+      {
+        "code": "bak",
+        "reason": "overlong",
+        "replacements": [
+          "ba"
+        ]
+      },
+      {
+        "code": "bam",
+        "reason": "overlong",
+        "replacements": [
+          "bm"
+        ]
+      },
+      {
+        "code": "baq",
+        "reason": "bibliographic",
+        "replacements": [
+          "eu"
+        ]
+      },
+      {
+        "code": "baz",
+        "reason": "deprecated",
+        "replacements": [
+          "nvo"
+        ]
+      },
+      {
+        "code": "bcc",
+        "reason": "macrolanguage",
+        "replacements": [
+          "bal"
+        ]
+      },
+      {
+        "code": "bcl",
+        "reason": "macrolanguage",
+        "replacements": [
+          "bik"
+        ]
+      },
+      {
+        "code": "bel",
+        "reason": "overlong",
+        "replacements": [
+          "be"
+        ]
+      },
+      {
+        "code": "ben",
+        "reason": "overlong",
+        "replacements": [
+          "bn"
+        ]
+      },
+      {
+        "code": "bgm",
+        "reason": "deprecated",
+        "replacements": [
+          "bcg"
+        ]
+      },
+      {
+        "code": "bh",
+        "reason": "macrolanguage",
+        "replacements": [
+          "bho"
+        ]
+      },
+      {
+        "code": "bhk",
+        "reason": "deprecated",
+        "replacements": [
+          "fbl"
+        ]
+      },
+      {
+        "code": "bic",
+        "reason": "deprecated",
+        "replacements": [
+          "bir"
+        ]
+      },
+      {
+        "code": "bih",
+        "reason": "overlong",
+        "replacements": [
+          "bho"
+        ]
+      },
+      {
+        "code": "bis",
+        "reason": "overlong",
+        "replacements": [
+          "bi"
+        ]
+      },
+      {
+        "code": "bjd",
+        "reason": "deprecated",
+        "replacements": [
+          "drl"
+        ]
+      },
+      {
+        "code": "bjq",
+        "reason": "deprecated",
+        "replacements": [
+          "bzc"
+        ]
+      },
+      {
+        "code": "bkb",
+        "reason": "deprecated",
+        "replacements": [
+          "ebk"
+        ]
+      },
+      {
+        "code": "blg",
+        "reason": "deprecated",
+        "replacements": [
+          "iba"
+        ]
+      },
+      {
+        "code": "bod",
+        "reason": "overlong",
+        "replacements": [
+          "bo"
+        ]
+      },
+      {
+        "code": "bos",
+        "reason": "overlong",
+        "replacements": [
+          "bs"
+        ]
+      },
+      {
+        "code": "bre",
+        "reason": "overlong",
+        "replacements": [
+          "br"
+        ]
+      },
+      {
+        "code": "btb",
+        "reason": "deprecated",
+        "replacements": [
+          "beb"
+        ]
+      },
+      {
+        "code": "bul",
+        "reason": "overlong",
+        "replacements": [
+          "bg"
+        ]
+      },
+      {
+        "code": "bur",
+        "reason": "bibliographic",
+        "replacements": [
+          "my"
+        ]
+      },
+      {
+        "code": "bxk",
+        "reason": "macrolanguage",
+        "replacements": [
+          "luy"
+        ]
+      },
+      {
+        "code": "bxr",
+        "reason": "macrolanguage",
+        "replacements": [
+          "bua"
+        ]
+      },
+      {
+        "code": "cat",
+        "reason": "overlong",
+        "replacements": [
+          "ca"
+        ]
+      },
+      {
+        "code": "ccq",
+        "reason": "deprecated",
+        "replacements": [
+          "rki"
+        ]
+      },
+      {
+        "code": "cel_gaulish",
+        "reason": "legacy",
+        "replacements": [
+          "xtg"
+        ]
+      },
+      {
+        "code": "ces",
+        "reason": "overlong",
+        "replacements": [
+          "cs"
+        ]
+      },
+      {
+        "code": "cha",
+        "reason": "overlong",
+        "replacements": [
+          "ch"
+        ]
+      },
+      {
+        "code": "che",
+        "reason": "overlong",
+        "replacements": [
+          "ce"
+        ]
+      },
+      {
+        "code": "chi",
+        "reason": "bibliographic",
+        "replacements": [
+          "zh"
+        ]
+      },
+      {
+        "code": "chu",
+        "reason": "overlong",
+        "replacements": [
+          "cu"
+        ]
+      },
+      {
+        "code": "chv",
+        "reason": "overlong",
+        "replacements": [
+          "cv"
+        ]
+      },
+      {
+        "code": "cjr",
+        "reason": "deprecated",
+        "replacements": [
+          "mom"
+        ]
+      },
+      {
+        "code": "cka",
+        "reason": "deprecated",
+        "replacements": [
+          "cmr"
+        ]
+      },
+      {
+        "code": "cld",
+        "reason": "macrolanguage",
+        "replacements": [
+          "syr"
+        ]
+      },
+      {
+        "code": "cls",
+        "reason": "macrolanguage",
+        "replacements": [
+          "sa"
+        ]
+      },
+      {
+        "code": "cmk",
+        "reason": "deprecated",
+        "replacements": [
+          "xch"
+        ]
+      },
+      {
+        "code": "cmn",
+        "reason": "macrolanguage",
+        "replacements": [
+          "zh"
+        ]
+      },
+      {
+        "code": "cnr",
+        "reason": "legacy",
+        "replacements": [
+          "sr_ME"
+        ]
+      },
+      {
+        "code": "cor",
+        "reason": "overlong",
+        "replacements": [
+          "kw"
+        ]
+      },
+      {
+        "code": "cos",
+        "reason": "overlong",
+        "replacements": [
+          "co"
+        ]
+      },
+      {
+        "code": "coy",
+        "reason": "deprecated",
+        "replacements": [
+          "pij"
+        ]
+      },
+      {
+        "code": "cqu",
+        "reason": "deprecated",
+        "replacements": [
+          "quh"
+        ]
+      },
+      {
+        "code": "cre",
+        "reason": "overlong",
+        "replacements": [
+          "cr"
+        ]
+      },
+      {
+        "code": "cwd",
+        "reason": "macrolanguage",
+        "replacements": [
+          "cr"
+        ]
+      },
+      {
+        "code": "cym",
+        "reason": "overlong",
+        "replacements": [
+          "cy"
+        ]
+      },
+      {
+        "code": "cze",
+        "reason": "bibliographic",
+        "replacements": [
+          "cs"
+        ]
+      },
+      {
+        "code": "daf",
+        "reason": "deprecated",
+        "replacements": [
+          "dnj"
+        ]
+      },
+      {
+        "code": "dan",
+        "reason": "overlong",
+        "replacements": [
+          "da"
+        ]
+      },
+      {
+        "code": "dap",
+        "reason": "deprecated",
+        "replacements": [
+          "njz"
+        ]
+      },
+      {
+        "code": "dek",
+        "reason": "deprecated",
+        "replacements": [
+          "sqm"
+        ]
+      },
+      {
+        "code": "deu",
+        "reason": "overlong",
+        "replacements": [
+          "de"
+        ]
+      },
+      {
+        "code": "dgo",
+        "reason": "macrolanguage",
+        "replacements": [
+          "doi"
+        ]
+      },
+      {
+        "code": "dhd",
+        "reason": "macrolanguage",
+        "replacements": [
+          "mwr"
+        ]
+      },
+      {
+        "code": "dik",
+        "reason": "macrolanguage",
+        "replacements": [
+          "din"
+        ]
+      },
+      {
+        "code": "diq",
+        "reason": "macrolanguage",
+        "replacements": [
+          "zza"
+        ]
+      },
+      {
+        "code": "dit",
+        "reason": "deprecated",
+        "replacements": [
+          "dif"
+        ]
+      },
+      {
+        "code": "div",
+        "reason": "overlong",
+        "replacements": [
+          "dv"
+        ]
+      },
+      {
+        "code": "djl",
+        "reason": "deprecated",
+        "replacements": [
+          "dze"
+        ]
+      },
+      {
+        "code": "dkl",
+        "reason": "deprecated",
+        "replacements": [
+          "aqd"
+        ]
+      },
+      {
+        "code": "drh",
+        "reason": "deprecated",
+        "replacements": [
+          "mn"
+        ]
+      },
+      {
+        "code": "drr",
+        "reason": "deprecated",
+        "replacements": [
+          "kzk"
+        ]
+      },
+      {
+        "code": "drw",
+        "reason": "deprecated",
+        "replacements": [
+          "fa_AF"
+        ]
+      },
+      {
+        "code": "dud",
+        "reason": "deprecated",
+        "replacements": [
+          "uth"
+        ]
+      },
+      {
+        "code": "duj",
+        "reason": "deprecated",
+        "replacements": [
+          "dwu"
+        ]
+      },
+      {
+        "code": "dut",
+        "reason": "bibliographic",
+        "replacements": [
+          "nl"
+        ]
+      },
+      {
+        "code": "dwl",
+        "reason": "deprecated",
+        "replacements": [
+          "dbt"
+        ]
+      },
+      {
+        "code": "dzo",
+        "reason": "overlong",
+        "replacements": [
+          "dz"
+        ]
+      },
+      {
+        "code": "ekk",
+        "reason": "macrolanguage",
+        "replacements": [
+          "et"
+        ]
+      },
+      {
+        "code": "ell",
+        "reason": "overlong",
+        "replacements": [
+          "el"
+        ]
+      },
+      {
+        "code": "elp",
+        "reason": "deprecated",
+        "replacements": [
+          "amq"
+        ]
+      },
+      {
+        "code": "emk",
+        "reason": "macrolanguage",
+        "replacements": [
+          "man"
+        ]
+      },
+      {
+        "code": "en_GB_oed",
+        "reason": "deprecated",
+        "replacements": [
+          "en_GB_oxendict"
+        ]
+      },
+      {
+        "code": "eng",
+        "reason": "overlong",
+        "replacements": [
+          "en"
+        ]
+      },
+      {
+        "code": "epo",
+        "reason": "overlong",
+        "replacements": [
+          "eo"
+        ]
+      },
+      {
+        "code": "esk",
+        "reason": "macrolanguage",
+        "replacements": [
+          "ik"
+        ]
+      },
+      {
+        "code": "est",
+        "reason": "overlong",
+        "replacements": [
+          "et"
+        ]
+      },
+      {
+        "code": "eus",
+        "reason": "overlong",
+        "replacements": [
+          "eu"
+        ]
+      },
+      {
+        "code": "ewe",
+        "reason": "overlong",
+        "replacements": [
+          "ee"
+        ]
+      },
+      {
+        "code": "fao",
+        "reason": "overlong",
+        "replacements": [
+          "fo"
+        ]
+      },
+      {
+        "code": "fas",
+        "reason": "overlong",
+        "replacements": [
+          "fa"
+        ]
+      },
+      {
+        "code": "fij",
+        "reason": "overlong",
+        "replacements": [
+          "fj"
+        ]
+      },
+      {
+        "code": "fin",
+        "reason": "overlong",
+        "replacements": [
+          "fi"
+        ]
+      },
+      {
+        "code": "fra",
+        "reason": "overlong",
+        "replacements": [
+          "fr"
+        ]
+      },
+      {
+        "code": "fre",
+        "reason": "bibliographic",
+        "replacements": [
+          "fr"
+        ]
+      },
+      {
+        "code": "fry",
+        "reason": "overlong",
+        "replacements": [
+          "fy"
+        ]
+      },
+      {
+        "code": "fuc",
+        "reason": "macrolanguage",
+        "replacements": [
+          "ff"
+        ]
+      },
+      {
+        "code": "ful",
+        "reason": "overlong",
+        "replacements": [
+          "ff"
+        ]
+      },
+      {
+        "code": "gav",
+        "reason": "deprecated",
+        "replacements": [
+          "dev"
+        ]
+      },
+      {
+        "code": "gaz",
+        "reason": "macrolanguage",
+        "replacements": [
+          "om"
+        ]
+      },
+      {
+        "code": "gbc",
+        "reason": "deprecated",
+        "replacements": [
+          "wny"
+        ]
+      },
+      {
+        "code": "gbo",
+        "reason": "macrolanguage",
+        "replacements": [
+          "grb"
+        ]
+      },
+      {
+        "code": "geo",
+        "reason": "bibliographic",
+        "replacements": [
+          "ka"
+        ]
+      },
+      {
+        "code": "ger",
+        "reason": "bibliographic",
+        "replacements": [
+          "de"
+        ]
+      },
+      {
+        "code": "gfx",
+        "reason": "deprecated",
+        "replacements": [
+          "vaj"
+        ]
+      },
+      {
+        "code": "ggn",
+        "reason": "deprecated",
+        "replacements": [
+          "gvr"
+        ]
+      },
+      {
+        "code": "ggo",
+        "reason": "deprecated",
+        "replacements": [
+          "esg"
+        ]
+      },
+      {
+        "code": "ggr",
+        "reason": "deprecated",
+        "replacements": [
+          "gtu"
+        ]
+      },
+      {
+        "code": "gio",
+        "reason": "deprecated",
+        "replacements": [
+          "aou"
+        ]
+      },
+      {
+        "code": "gla",
+        "reason": "overlong",
+        "replacements": [
+          "gd"
+        ]
+      },
+      {
+        "code": "gle",
+        "reason": "overlong",
+        "replacements": [
+          "ga"
+        ]
+      },
+      {
+        "code": "glg",
+        "reason": "overlong",
+        "replacements": [
+          "gl"
+        ]
+      },
+      {
+        "code": "gli",
+        "reason": "deprecated",
+        "replacements": [
+          "kzk"
+        ]
+      },
+      {
+        "code": "glv",
+        "reason": "overlong",
+        "replacements": [
+          "gv"
+        ]
+      },
+      {
+        "code": "gno",
+        "reason": "macrolanguage",
+        "replacements": [
+          "gon"
+        ]
+      },
+      {
+        "code": "gom",
+        "reason": "macrolanguage",
+        "replacements": [
+          "kok"
+        ]
+      },
+      {
+        "code": "gre",
+        "reason": "bibliographic",
+        "replacements": [
+          "el"
+        ]
+      },
+      {
+        "code": "grn",
+        "reason": "overlong",
+        "replacements": [
+          "gn"
+        ]
+      },
+      {
+        "code": "gti",
+        "reason": "deprecated",
+        "replacements": [
+          "nyc"
+        ]
+      },
+      {
+        "code": "gug",
+        "reason": "macrolanguage",
+        "replacements": [
+          "gn"
+        ]
+      },
+      {
+        "code": "guj",
+        "reason": "overlong",
+        "replacements": [
+          "gu"
+        ]
+      },
+      {
+        "code": "guv",
+        "reason": "deprecated",
+        "replacements": [
+          "duz"
+        ]
+      },
+      {
+        "code": "gya",
+        "reason": "macrolanguage",
+        "replacements": [
+          "gba"
+        ]
+      },
+      {
+        "code": "hat",
+        "reason": "overlong",
+        "replacements": [
+          "ht"
+        ]
+      },
+      {
+        "code": "hau",
+        "reason": "overlong",
+        "replacements": [
+          "ha"
+        ]
+      },
+      {
+        "code": "hbs",
+        "reason": "overlong",
+        "replacements": [
+          "sr_Latn"
+        ]
+      },
+      {
+        "code": "hdn",
+        "reason": "macrolanguage",
+        "replacements": [
+          "hai"
+        ]
+      },
+      {
+        "code": "hea",
+        "reason": "macrolanguage",
+        "replacements": [
+          "hmn"
+        ]
+      },
+      {
+        "code": "heb",
+        "reason": "overlong",
+        "replacements": [
+          "he"
+        ]
+      },
+      {
+        "code": "her",
+        "reason": "overlong",
+        "replacements": [
+          "hz"
+        ]
+      },
+      {
+        "code": "him",
+        "reason": "macrolanguage",
+        "replacements": [
+          "srx"
+        ]
+      },
+      {
+        "code": "hin",
+        "reason": "overlong",
+        "replacements": [
+          "hi"
+        ]
+      },
+      {
+        "code": "hmo",
+        "reason": "overlong",
+        "replacements": [
+          "ho"
+        ]
+      },
+      {
+        "code": "hrr",
+        "reason": "deprecated",
+        "replacements": [
+          "jal"
+        ]
+      },
+      {
+        "code": "hrv",
+        "reason": "overlong",
+        "replacements": [
+          "hr"
+        ]
+      },
+      {
+        "code": "hun",
+        "reason": "overlong",
+        "replacements": [
+          "hu"
+        ]
+      },
+      {
+        "code": "hy_arevmda",
+        "reason": "deprecated",
+        "replacements": [
+          "hyw"
+        ]
+      },
+      {
+        "code": "hye",
+        "reason": "overlong",
+        "replacements": [
+          "hy"
+        ]
+      },
+      {
+        "code": "i_ami",
+        "reason": "deprecated",
+        "replacements": [
+          "ami"
+        ]
+      },
+      {
+        "code": "i_bnn",
+        "reason": "deprecated",
+        "replacements": [
+          "bnn"
+        ]
+      },
+      {
+        "code": "i_default",
+        "reason": "legacy",
+        "replacements": [
+          "en_x_i_default"
+        ]
+      },
+      {
+        "code": "i_enochian",
+        "reason": "legacy",
+        "replacements": [
+          "und_x_i_enochian"
+        ]
+      },
+      {
+        "code": "i_hak",
+        "reason": "deprecated",
+        "replacements": [
+          "hak"
+        ]
+      },
+      {
+        "code": "i_klingon",
+        "reason": "deprecated",
+        "replacements": [
+          "tlh"
+        ]
+      },
+      {
+        "code": "i_lux",
+        "reason": "deprecated",
+        "replacements": [
+          "lb"
+        ]
+      },
+      {
+        "code": "i_mingo",
+        "reason": "legacy",
+        "replacements": [
+          "see_x_i_mingo"
+        ]
+      },
+      {
+        "code": "i_navajo",
+        "reason": "deprecated",
+        "replacements": [
+          "nv"
+        ]
+      },
+      {
+        "code": "i_pwn",
+        "reason": "deprecated",
+        "replacements": [
+          "pwn"
+        ]
+      },
+      {
+        "code": "i_tao",
+        "reason": "deprecated",
+        "replacements": [
+          "tao"
+        ]
+      },
+      {
+        "code": "i_tay",
+        "reason": "deprecated",
+        "replacements": [
+          "tay"
+        ]
+      },
+      {
+        "code": "i_tsu",
+        "reason": "deprecated",
+        "replacements": [
+          "tsu"
+        ]
+      },
+      {
+        "code": "ibi",
+        "reason": "deprecated",
+        "replacements": [
+          "opa"
+        ]
+      },
+      {
+        "code": "ibo",
+        "reason": "overlong",
+        "replacements": [
+          "ig"
+        ]
+      },
+      {
+        "code": "ice",
+        "reason": "bibliographic",
+        "replacements": [
+          "is"
+        ]
+      },
+      {
+        "code": "ido",
+        "reason": "overlong",
+        "replacements": [
+          "io"
+        ]
+      },
+      {
+        "code": "iii",
+        "reason": "overlong",
+        "replacements": [
+          "ii"
+        ]
+      },
+      {
+        "code": "ike",
+        "reason": "macrolanguage",
+        "replacements": [
+          "iu"
+        ]
+      },
+      {
+        "code": "iku",
+        "reason": "overlong",
+        "replacements": [
+          "iu"
+        ]
+      },
+      {
+        "code": "ile",
+        "reason": "overlong",
+        "replacements": [
+          "ie"
+        ]
+      },
+      {
+        "code": "ill",
+        "reason": "deprecated",
+        "replacements": [
+          "ilm"
+        ]
+      },
+      {
+        "code": "ilw",
+        "reason": "deprecated",
+        "replacements": [
+          "gal"
+        ]
+      },
+      {
+        "code": "in",
+        "reason": "deprecated",
+        "replacements": [
+          "id"
+        ]
+      },
+      {
+        "code": "ina",
+        "reason": "overlong",
+        "replacements": [
+          "ia"
+        ]
+      },
+      {
+        "code": "ind",
+        "reason": "overlong",
+        "replacements": [
+          "id"
+        ]
+      },
+      {
+        "code": "ipk",
+        "reason": "overlong",
+        "replacements": [
+          "ik"
+        ]
+      },
+      {
+        "code": "isl",
+        "reason": "overlong",
+        "replacements": [
+          "is"
+        ]
+      },
+      {
+        "code": "ita",
+        "reason": "overlong",
+        "replacements": [
+          "it"
+        ]
+      },
+      {
+        "code": "iw",
+        "reason": "deprecated",
+        "replacements": [
+          "he"
+        ]
+      },
+      {
+        "code": "izi",
+        "reason": "deprecated",
+        "replacements": [
+          "eza"
+        ]
+      },
+      {
+        "code": "jar",
+        "reason": "deprecated",
+        "replacements": [
+          "jgk"
+        ]
+      },
+      {
+        "code": "jav",
+        "reason": "overlong",
+        "replacements": [
+          "jv"
+        ]
+      },
+      {
+        "code": "jeg",
+        "reason": "deprecated",
+        "replacements": [
+          "oyb"
+        ]
+      },
+      {
+        "code": "ji",
+        "reason": "deprecated",
+        "replacements": [
+          "yi"
+        ]
+      },
+      {
+        "code": "jpn",
+        "reason": "overlong",
+        "replacements": [
+          "ja"
+        ]
+      },
+      {
+        "code": "jw",
+        "reason": "deprecated",
+        "replacements": [
+          "jv"
+        ]
+      },
+      {
+        "code": "kal",
+        "reason": "overlong",
+        "replacements": [
+          "kl"
+        ]
+      },
+      {
+        "code": "kan",
+        "reason": "overlong",
+        "replacements": [
+          "kn"
+        ]
+      },
+      {
+        "code": "kas",
+        "reason": "overlong",
+        "replacements": [
+          "ks"
+        ]
+      },
+      {
+        "code": "kat",
+        "reason": "overlong",
+        "replacements": [
+          "ka"
+        ]
+      },
+      {
+        "code": "kau",
+        "reason": "overlong",
+        "replacements": [
+          "kr"
+        ]
+      },
+      {
+        "code": "kaz",
+        "reason": "overlong",
+        "replacements": [
+          "kk"
+        ]
+      },
+      {
+        "code": "kdv",
+        "reason": "deprecated",
+        "replacements": [
+          "zkd"
+        ]
+      },
+      {
+        "code": "kgc",
+        "reason": "deprecated",
+        "replacements": [
+          "tdf"
+        ]
+      },
+      {
+        "code": "kgd",
+        "reason": "deprecated",
+        "replacements": [
+          "ncq"
+        ]
+      },
+      {
+        "code": "kgh",
+        "reason": "deprecated",
+        "replacements": [
+          "kml"
+        ]
+      },
+      {
+        "code": "kgm",
+        "reason": "deprecated",
+        "replacements": [
+          "plu"
+        ]
+      },
+      {
+        "code": "khk",
+        "reason": "macrolanguage",
+        "replacements": [
+          "mn"
+        ]
+      },
+      {
+        "code": "khm",
+        "reason": "overlong",
+        "replacements": [
+          "km"
+        ]
+      },
+      {
+        "code": "kik",
+        "reason": "overlong",
+        "replacements": [
+          "ki"
+        ]
+      },
+      {
+        "code": "kin",
+        "reason": "overlong",
+        "replacements": [
+          "rw"
+        ]
+      },
+      {
+        "code": "kir",
+        "reason": "overlong",
+        "replacements": [
+          "ky"
+        ]
+      },
+      {
+        "code": "kmr",
+        "reason": "macrolanguage",
+        "replacements": [
+          "ku"
+        ]
+      },
+      {
+        "code": "knc",
+        "reason": "macrolanguage",
+        "replacements": [
+          "kr"
+        ]
+      },
+      {
+        "code": "kng",
+        "reason": "macrolanguage",
+        "replacements": [
+          "kg"
+        ]
+      },
+      {
+        "code": "koj",
+        "reason": "deprecated",
+        "replacements": [
+          "kwv"
+        ]
+      },
+      {
+        "code": "kom",
+        "reason": "overlong",
+        "replacements": [
+          "kv"
+        ]
+      },
+      {
+        "code": "kon",
+        "reason": "overlong",
+        "replacements": [
+          "kg"
+        ]
+      },
+      {
+        "code": "kor",
+        "reason": "overlong",
+        "replacements": [
+          "ko"
+        ]
+      },
+      {
+        "code": "kpp",
+        "reason": "deprecated",
+        "replacements": [
+          "jkm"
+        ]
+      },
+      {
+        "code": "kpv",
+        "reason": "macrolanguage",
+        "replacements": [
+          "kv"
+        ]
+      },
+      {
+        "code": "krm",
+        "reason": "deprecated",
+        "replacements": [
+          "bmf"
+        ]
+      },
+      {
+        "code": "ktr",
+        "reason": "deprecated",
+        "replacements": [
+          "dtp"
+        ]
+      },
+      {
+        "code": "kua",
+        "reason": "overlong",
+        "replacements": [
+          "kj"
+        ]
+      },
+      {
+        "code": "kur",
+        "reason": "overlong",
+        "replacements": [
+          "ku"
+        ]
+      },
+      {
+        "code": "kvs",
+        "reason": "deprecated",
+        "replacements": [
+          "gdj"
+        ]
+      },
+      {
+        "code": "kwq",
+        "reason": "deprecated",
+        "replacements": [
+          "yam"
+        ]
+      },
+      {
+        "code": "kxe",
+        "reason": "deprecated",
+        "replacements": [
+          "tvd"
+        ]
+      },
+      {
+        "code": "kxl",
+        "reason": "deprecated",
+        "replacements": [
+          "kru"
+        ]
+      },
+      {
+        "code": "kzh",
+        "reason": "deprecated",
+        "replacements": [
+          "dgl"
+        ]
+      },
+      {
+        "code": "kzj",
+        "reason": "deprecated",
+        "replacements": [
+          "dtp"
+        ]
+      },
+      {
+        "code": "kzt",
+        "reason": "deprecated",
+        "replacements": [
+          "dtp"
+        ]
+      },
+      {
+        "code": "lak",
+        "reason": "deprecated",
+        "replacements": [
+          "ksp"
+        ]
+      },
+      {
+        "code": "lao",
+        "reason": "overlong",
+        "replacements": [
+          "lo"
+        ]
+      },
+      {
+        "code": "lat",
+        "reason": "overlong",
+        "replacements": [
+          "la"
+        ]
+      },
+      {
+        "code": "lav",
+        "reason": "overlong",
+        "replacements": [
+          "lv"
+        ]
+      },
+      {
+        "code": "lbk",
+        "reason": "macrolanguage",
+        "replacements": [
+          "bnc"
+        ]
+      },
+      {
+        "code": "leg",
+        "reason": "deprecated",
+        "replacements": [
+          "enl"
+        ]
+      },
+      {
+        "code": "lii",
+        "reason": "deprecated",
+        "replacements": [
+          "raq"
+        ]
+      },
+      {
+        "code": "lim",
+        "reason": "overlong",
+        "replacements": [
+          "li"
+        ]
+      },
+      {
+        "code": "lin",
+        "reason": "overlong",
+        "replacements": [
+          "ln"
+        ]
+      },
+      {
+        "code": "lit",
+        "reason": "overlong",
+        "replacements": [
+          "lt"
+        ]
+      },
+      {
+        "code": "llo",
+        "reason": "deprecated",
+        "replacements": [
+          "ngt"
+        ]
+      },
+      {
+        "code": "lmm",
+        "reason": "deprecated",
+        "replacements": [
+          "rmx"
+        ]
+      },
+      {
+        "code": "ltz",
+        "reason": "overlong",
+        "replacements": [
+          "lb"
+        ]
+      },
+      {
+        "code": "lub",
+        "reason": "overlong",
+        "replacements": [
+          "lu"
+        ]
+      },
+      {
+        "code": "lug",
+        "reason": "overlong",
+        "replacements": [
+          "lg"
+        ]
+      },
+      {
+        "code": "lvs",
+        "reason": "macrolanguage",
+        "replacements": [
+          "lv"
+        ]
+      },
+      {
+        "code": "mac",
+        "reason": "bibliographic",
+        "replacements": [
+          "mk"
+        ]
+      },
+      {
+        "code": "mah",
+        "reason": "overlong",
+        "replacements": [
+          "mh"
+        ]
+      },
+      {
+        "code": "mal",
+        "reason": "overlong",
+        "replacements": [
+          "ml"
+        ]
+      },
+      {
+        "code": "mao",
+        "reason": "bibliographic",
+        "replacements": [
+          "mi"
+        ]
+      },
+      {
+        "code": "mar",
+        "reason": "overlong",
+        "replacements": [
+          "mr"
+        ]
+      },
+      {
+        "code": "may",
+        "reason": "bibliographic",
+        "replacements": [
+          "ms"
+        ]
+      },
+      {
+        "code": "meg",
+        "reason": "deprecated",
+        "replacements": [
+          "cir"
+        ]
+      },
+      {
+        "code": "mgx",
+        "reason": "deprecated",
+        "replacements": [
+          "jbk"
+        ]
+      },
+      {
+        "code": "mhr",
+        "reason": "macrolanguage",
+        "replacements": [
+          "chm"
+        ]
+      },
+      {
+        "code": "mkd",
+        "reason": "overlong",
+        "replacements": [
+          "mk"
+        ]
+      },
+      {
+        "code": "mlg",
+        "reason": "overlong",
+        "replacements": [
+          "mg"
+        ]
+      },
+      {
+        "code": "mlt",
+        "reason": "overlong",
+        "replacements": [
+          "mt"
+        ]
+      },
+      {
+        "code": "mnt",
+        "reason": "deprecated",
+        "replacements": [
+          "wnn"
+        ]
+      },
+      {
+        "code": "mo",
+        "reason": "deprecated",
+        "replacements": [
+          "ro"
+        ]
+      },
+      {
+        "code": "mof",
+        "reason": "deprecated",
+        "replacements": [
+          "xnt"
+        ]
+      },
+      {
+        "code": "mol",
+        "reason": "overlong",
+        "replacements": [
+          "ro"
+        ]
+      },
+      {
+        "code": "mon",
+        "reason": "overlong",
+        "replacements": [
+          "mn"
+        ]
+      },
+      {
+        "code": "mrd",
+        "reason": "deprecated",
+        "replacements": [
+          "mgp"
+        ]
+      },
+      {
+        "code": "mri",
+        "reason": "overlong",
+        "replacements": [
+          "mi"
+        ]
+      },
+      {
+        "code": "msa",
+        "reason": "overlong",
+        "replacements": [
+          "ms"
+        ]
+      },
+      {
+        "code": "mst",
+        "reason": "deprecated",
+        "replacements": [
+          "mry"
+        ]
+      },
+      {
+        "code": "mup",
+        "reason": "macrolanguage",
+        "replacements": [
+          "raj"
+        ]
+      },
+      {
+        "code": "mwd",
+        "reason": "deprecated",
+        "replacements": [
+          "dmw"
+        ]
+      },
+      {
+        "code": "mwj",
+        "reason": "deprecated",
+        "replacements": [
+          "vaj"
+        ]
+      },
+      {
+        "code": "mya",
+        "reason": "overlong",
+        "replacements": [
+          "my"
+        ]
+      },
+      {
+        "code": "myd",
+        "reason": "deprecated",
+        "replacements": [
+          "aog"
+        ]
+      },
+      {
+        "code": "myt",
+        "reason": "deprecated",
+        "replacements": [
+          "mry"
+        ]
+      },
+      {
+        "code": "nad",
+        "reason": "deprecated",
+        "replacements": [
+          "xny"
+        ]
+      },
+      {
+        "code": "nau",
+        "reason": "overlong",
+        "replacements": [
+          "na"
+        ]
+      },
+      {
+        "code": "nav",
+        "reason": "overlong",
+        "replacements": [
+          "nv"
+        ]
+      },
+      {
+        "code": "nbf",
+        "reason": "deprecated",
+        "replacements": [
+          "nru"
+        ]
+      },
+      {
+        "code": "nbl",
+        "reason": "overlong",
+        "replacements": [
+          "nr"
+        ]
+      },
+      {
+        "code": "nbx",
+        "reason": "deprecated",
+        "replacements": [
+          "gll"
+        ]
+      },
+      {
+        "code": "ncp",
+        "reason": "deprecated",
+        "replacements": [
+          "kdz"
+        ]
+      },
+      {
+        "code": "nde",
+        "reason": "overlong",
+        "replacements": [
+          "nd"
+        ]
+      },
+      {
+        "code": "ndo",
+        "reason": "overlong",
+        "replacements": [
+          "ng"
+        ]
+      },
+      {
+        "code": "nep",
+        "reason": "overlong",
+        "replacements": [
+          "ne"
+        ]
+      },
+      {
+        "code": "nld",
+        "reason": "overlong",
+        "replacements": [
+          "nl"
+        ]
+      },
+      {
+        "code": "nln",
+        "reason": "deprecated",
+        "replacements": [
+          "azd"
+        ]
+      },
+      {
+        "code": "nlr",
+        "reason": "deprecated",
+        "replacements": [
+          "nrk"
+        ]
+      },
+      {
+        "code": "nno",
+        "reason": "overlong",
+        "replacements": [
+          "nn"
+        ]
+      },
+      {
+        "code": "nns",
+        "reason": "deprecated",
+        "replacements": [
+          "nbr"
+        ]
+      },
+      {
+        "code": "nnx",
+        "reason": "deprecated",
+        "replacements": [
+          "ngv"
+        ]
+      },
+      {
+        "code": "no_bok",
+        "reason": "deprecated",
+        "replacements": [
+          "nb"
+        ]
+      },
+      {
+        "code": "no_bokmal",
+        "reason": "deprecated",
+        "replacements": [
+          "nb"
+        ]
+      },
+      {
+        "code": "no_nyn",
+        "reason": "deprecated",
+        "replacements": [
+          "nn"
+        ]
+      },
+      {
+        "code": "no_nynorsk",
+        "reason": "deprecated",
+        "replacements": [
+          "nn"
+        ]
+      },
+      {
+        "code": "nob",
+        "reason": "overlong",
+        "replacements": [
+          "nb"
+        ]
+      },
+      {
+        "code": "nom",
+        "reason": "deprecated",
+        "replacements": [
+          "cbr"
+        ]
+      },
+      {
+        "code": "noo",
+        "reason": "deprecated",
+        "replacements": [
+          "dtd"
+        ]
+      },
+      {
+        "code": "nor",
+        "reason": "overlong",
+        "replacements": [
+          "no"
+        ]
+      },
+      {
+        "code": "npi",
+        "reason": "macrolanguage",
+        "replacements": [
+          "ne"
+        ]
+      },
+      {
+        "code": "nte",
+        "reason": "deprecated",
+        "replacements": [
+          "eko"
+        ]
+      },
+      {
+        "code": "nts",
+        "reason": "deprecated",
+        "replacements": [
+          "pij"
+        ]
+      },
+      {
+        "code": "nxu",
+        "reason": "deprecated",
+        "replacements": [
+          "bpp"
+        ]
+      },
+      {
+        "code": "nya",
+        "reason": "overlong",
+        "replacements": [
+          "ny"
+        ]
+      },
+      {
+        "code": "oci",
+        "reason": "overlong",
+        "replacements": [
+          "oc"
+        ]
+      },
+      {
+        "code": "ojg",
+        "reason": "macrolanguage",
+        "replacements": [
+          "oj"
+        ]
+      },
+      {
+        "code": "oji",
+        "reason": "overlong",
+        "replacements": [
+          "oj"
+        ]
+      },
+      {
+        "code": "ori",
+        "reason": "overlong",
+        "replacements": [
+          "or"
+        ]
+      },
+      {
+        "code": "orm",
+        "reason": "overlong",
+        "replacements": [
+          "om"
+        ]
+      },
+      {
+        "code": "ory",
+        "reason": "macrolanguage",
+        "replacements": [
+          "or"
+        ]
+      },
+      {
+        "code": "oss",
+        "reason": "overlong",
+        "replacements": [
+          "os"
+        ]
+      },
+      {
+        "code": "oun",
+        "reason": "deprecated",
+        "replacements": [
+          "vaj"
+        ]
+      },
+      {
+        "code": "pan",
+        "reason": "overlong",
+        "replacements": [
+          "pa"
+        ]
+      },
+      {
+        "code": "pat",
+        "reason": "deprecated",
+        "replacements": [
+          "kxr"
+        ]
+      },
+      {
+        "code": "pbu",
+        "reason": "macrolanguage",
+        "replacements": [
+          "ps"
+        ]
+      },
+      {
+        "code": "pcr",
+        "reason": "deprecated",
+        "replacements": [
+          "adx"
+        ]
+      },
+      {
+        "code": "per",
+        "reason": "bibliographic",
+        "replacements": [
+          "fa"
+        ]
+      },
+      {
+        "code": "pes",
+        "reason": "macrolanguage",
+        "replacements": [
+          "fa"
+        ]
+      },
+      {
+        "code": "pli",
+        "reason": "overlong",
+        "replacements": [
+          "pi"
+        ]
+      },
+      {
+        "code": "plt",
+        "reason": "macrolanguage",
+        "replacements": [
+          "mg"
+        ]
+      },
+      {
+        "code": "pmc",
+        "reason": "deprecated",
+        "replacements": [
+          "huw"
+        ]
+      },
+      {
+        "code": "pmk",
+        "reason": "deprecated",
+        "replacements": [
+          "crr"
+        ]
+      },
+      {
+        "code": "pmu",
+        "reason": "deprecated",
+        "replacements": [
+          "phr"
+        ]
+      },
+      {
+        "code": "pnb",
+        "reason": "macrolanguage",
+        "replacements": [
+          "lah"
+        ]
+      },
+      {
+        "code": "pol",
+        "reason": "overlong",
+        "replacements": [
+          "pl"
+        ]
+      },
+      {
+        "code": "por",
+        "reason": "overlong",
+        "replacements": [
+          "pt"
+        ]
+      },
+      {
+        "code": "ppa",
+        "reason": "deprecated",
+        "replacements": [
+          "bfy"
+        ]
+      },
+      {
+        "code": "ppr",
+        "reason": "deprecated",
+        "replacements": [
+          "lcq"
+        ]
+      },
+      {
+        "code": "prp",
+        "reason": "deprecated",
+        "replacements": [
+          "gu"
+        ]
+      },
+      {
+        "code": "prs",
+        "reason": "overlong",
+        "replacements": [
+          "fa_AF"
+        ]
+      },
+      {
+        "code": "pry",
+        "reason": "deprecated",
+        "replacements": [
+          "prt"
+        ]
+      },
+      {
+        "code": "pus",
+        "reason": "overlong",
+        "replacements": [
+          "ps"
+        ]
+      },
+      {
+        "code": "puz",
+        "reason": "deprecated",
+        "replacements": [
+          "pub"
+        ]
+      },
+      {
+        "code": "que",
+        "reason": "overlong",
+        "replacements": [
+          "qu"
+        ]
+      },
+      {
+        "code": "quz",
+        "reason": "macrolanguage",
+        "replacements": [
+          "qu"
+        ]
+      },
+      {
+        "code": "rmr",
+        "reason": "deprecated",
+        "replacements": [
+          "emx"
+        ]
+      },
+      {
+        "code": "rmy",
+        "reason": "macrolanguage",
+        "replacements": [
+          "rom"
+        ]
+      },
+      {
+        "code": "roh",
+        "reason": "overlong",
+        "replacements": [
+          "rm"
+        ]
+      },
+      {
+        "code": "ron",
+        "reason": "overlong",
+        "replacements": [
+          "ro"
+        ]
+      },
+      {
+        "code": "rum",
+        "reason": "bibliographic",
+        "replacements": [
+          "ro"
+        ]
+      },
+      {
+        "code": "run",
+        "reason": "overlong",
+        "replacements": [
+          "rn"
+        ]
+      },
+      {
+        "code": "rus",
+        "reason": "overlong",
+        "replacements": [
+          "ru"
+        ]
+      },
+      {
+        "code": "sag",
+        "reason": "overlong",
+        "replacements": [
+          "sg"
+        ]
+      },
+      {
+        "code": "san",
+        "reason": "overlong",
+        "replacements": [
+          "sa"
+        ]
+      },
+      {
+        "code": "sap",
+        "reason": "deprecated",
+        "replacements": [
+          "aqt"
+        ]
+      },
+      {
+        "code": "sca",
+        "reason": "deprecated",
+        "replacements": [
+          "hle"
+        ]
+      },
+      {
+        "code": "scc",
+        "reason": "deprecated",
+        "replacements": [
+          "sr"
+        ]
+      },
+      {
+        "code": "scr",
+        "reason": "deprecated",
+        "replacements": [
+          "hr"
+        ]
+      },
+      {
+        "code": "sgl",
+        "reason": "deprecated",
+        "replacements": [
+          "isk"
+        ]
+      },
+      {
+        "code": "sgn_BE_FR",
+        "reason": "deprecated",
+        "replacements": [
+          "sfb"
+        ]
+      },
+      {
+        "code": "sgn_BE_NL",
+        "reason": "deprecated",
+        "replacements": [
+          "vgt"
+        ]
+      },
+      {
+        "code": "sgn_BR",
+        "reason": "deprecated",
+        "replacements": [
+          "bzs"
+        ]
+      },
+      {
+        "code": "sgn_CH_DE",
+        "reason": "deprecated",
+        "replacements": [
+          "sgg"
+        ]
+      },
+      {
+        "code": "sgn_CO",
+        "reason": "deprecated",
+        "replacements": [
+          "csn"
+        ]
+      },
+      {
+        "code": "sgn_DE",
+        "reason": "deprecated",
+        "replacements": [
+          "gsg"
+        ]
+      },
+      {
+        "code": "sgn_DK",
+        "reason": "deprecated",
+        "replacements": [
+          "dsl"
+        ]
+      },
+      {
+        "code": "sgn_ES",
+        "reason": "deprecated",
+        "replacements": [
+          "ssp"
+        ]
+      },
+      {
+        "code": "sgn_FR",
+        "reason": "deprecated",
+        "replacements": [
+          "fsl"
+        ]
+      },
+      {
+        "code": "sgn_GB",
+        "reason": "deprecated",
+        "replacements": [
+          "bfi"
+        ]
+      },
+      {
+        "code": "sgn_GR",
+        "reason": "deprecated",
+        "replacements": [
+          "gss"
+        ]
+      },
+      {
+        "code": "sgn_IE",
+        "reason": "deprecated",
+        "replacements": [
+          "isg"
+        ]
+      },
+      {
+        "code": "sgn_IT",
+        "reason": "deprecated",
+        "replacements": [
+          "ise"
+        ]
+      },
+      {
+        "code": "sgn_JP",
+        "reason": "deprecated",
+        "replacements": [
+          "jsl"
+        ]
+      },
+      {
+        "code": "sgn_MX",
+        "reason": "deprecated",
+        "replacements": [
+          "mfs"
+        ]
+      },
+      {
+        "code": "sgn_NI",
+        "reason": "deprecated",
+        "replacements": [
+          "ncs"
+        ]
+      },
+      {
+        "code": "sgn_NL",
+        "reason": "deprecated",
+        "replacements": [
+          "dse"
+        ]
+      },
+      {
+        "code": "sgn_NO",
+        "reason": "deprecated",
+        "replacements": [
+          "nsi"
+        ]
+      },
+      {
+        "code": "sgn_PT",
+        "reason": "deprecated",
+        "replacements": [
+          "psr"
+        ]
+      },
+      {
+        "code": "sgn_SE",
+        "reason": "deprecated",
+        "replacements": [
+          "swl"
+        ]
+      },
+      {
+        "code": "sgn_US",
+        "reason": "deprecated",
+        "replacements": [
+          "ase"
+        ]
+      },
+      {
+        "code": "sgn_ZA",
+        "reason": "deprecated",
+        "replacements": [
+          "sfs"
+        ]
+      },
+      {
+        "code": "sh",
+        "reason": "legacy",
+        "replacements": [
+          "sr_Latn"
+        ]
+      },
+      {
+        "code": "shl",
+        "reason": "deprecated",
+        "replacements": [
+          "mrh"
+        ]
+      },
+      {
+        "code": "sin",
+        "reason": "overlong",
+        "replacements": [
+          "si"
+        ]
+      },
+      {
+        "code": "skk",
+        "reason": "deprecated",
+        "replacements": [
+          "oyb"
+        ]
+      },
+      {
+        "code": "slk",
+        "reason": "overlong",
+        "replacements": [
+          "sk"
+        ]
+      },
+      {
+        "code": "slo",
+        "reason": "bibliographic",
+        "replacements": [
+          "sk"
+        ]
+      },
+      {
+        "code": "slv",
+        "reason": "overlong",
+        "replacements": [
+          "sl"
+        ]
+      },
+      {
+        "code": "smd",
+        "reason": "deprecated",
+        "replacements": [
+          "kmb"
+        ]
+      },
+      {
+        "code": "sme",
+        "reason": "overlong",
+        "replacements": [
+          "se"
+        ]
+      },
+      {
+        "code": "smo",
+        "reason": "overlong",
+        "replacements": [
+          "sm"
+        ]
+      },
+      {
+        "code": "sna",
+        "reason": "overlong",
+        "replacements": [
+          "sn"
+        ]
+      },
+      {
+        "code": "snb",
+        "reason": "deprecated",
+        "replacements": [
+          "iba"
+        ]
+      },
+      {
+        "code": "snd",
+        "reason": "overlong",
+        "replacements": [
+          "sd"
+        ]
+      },
+      {
+        "code": "som",
+        "reason": "overlong",
+        "replacements": [
+          "so"
+        ]
+      },
+      {
+        "code": "sot",
+        "reason": "overlong",
+        "replacements": [
+          "st"
+        ]
+      },
+      {
+        "code": "spa",
+        "reason": "overlong",
+        "replacements": [
+          "es"
+        ]
+      },
+      {
+        "code": "spy",
+        "reason": "macrolanguage",
+        "replacements": [
+          "kln"
+        ]
+      },
+      {
+        "code": "sqi",
+        "reason": "overlong",
+        "replacements": [
+          "sq"
+        ]
+      },
+      {
+        "code": "src",
+        "reason": "macrolanguage",
+        "replacements": [
+          "sc"
+        ]
+      },
+      {
+        "code": "srd",
+        "reason": "overlong",
+        "replacements": [
+          "sc"
+        ]
+      },
+      {
+        "code": "srp",
+        "reason": "overlong",
+        "replacements": [
+          "sr"
+        ]
+      },
+      {
+        "code": "ssw",
+        "reason": "overlong",
+        "replacements": [
+          "ss"
+        ]
+      },
+      {
+        "code": "sul",
+        "reason": "deprecated",
+        "replacements": [
+          "sgd"
+        ]
+      },
+      {
+        "code": "sum",
+        "reason": "deprecated",
+        "replacements": [
+          "ulw"
+        ]
+      },
+      {
+        "code": "sun",
+        "reason": "overlong",
+        "replacements": [
+          "su"
+        ]
+      },
+      {
+        "code": "swa",
+        "reason": "overlong",
+        "replacements": [
+          "sw"
+        ]
+      },
+      {
+        "code": "swc",
+        "reason": "overlong",
+        "replacements": [
+          "sw_CD"
+        ]
+      },
+      {
+        "code": "swe",
+        "reason": "overlong",
+        "replacements": [
+          "sv"
+        ]
+      },
+      {
+        "code": "swh",
+        "reason": "macrolanguage",
+        "replacements": [
+          "sw"
+        ]
+      },
+      {
+        "code": "szd",
+        "reason": "deprecated",
+        "replacements": [
+          "umi"
+        ]
+      },
+      {
+        "code": "tah",
+        "reason": "overlong",
+        "replacements": [
+          "ty"
+        ]
+      },
+      {
+        "code": "tam",
+        "reason": "overlong",
+        "replacements": [
+          "ta"
+        ]
+      },
+      {
+        "code": "tat",
+        "reason": "overlong",
+        "replacements": [
+          "tt"
+        ]
+      },
+      {
+        "code": "tdu",
+        "reason": "deprecated",
+        "replacements": [
+          "dtp"
+        ]
+      },
+      {
+        "code": "tel",
+        "reason": "overlong",
+        "replacements": [
+          "te"
+        ]
+      },
+      {
+        "code": "tgg",
+        "reason": "deprecated",
+        "replacements": [
+          "bjp"
+        ]
+      },
+      {
+        "code": "tgk",
+        "reason": "overlong",
+        "replacements": [
+          "tg"
+        ]
+      },
+      {
+        "code": "tgl",
+        "reason": "overlong",
+        "replacements": [
+          "fil"
+        ]
+      },
+      {
+        "code": "tha",
+        "reason": "overlong",
+        "replacements": [
+          "th"
+        ]
+      },
+      {
+        "code": "thc",
+        "reason": "deprecated",
+        "replacements": [
+          "tpo"
+        ]
+      },
+      {
+        "code": "thw",
+        "reason": "deprecated",
+        "replacements": [
+          "ola"
+        ]
+      },
+      {
+        "code": "thx",
+        "reason": "deprecated",
+        "replacements": [
+          "oyb"
+        ]
+      },
+      {
+        "code": "tib",
+        "reason": "bibliographic",
+        "replacements": [
+          "bo"
+        ]
+      },
+      {
+        "code": "tid",
+        "reason": "deprecated",
+        "replacements": [
+          "itd"
+        ]
+      },
+      {
+        "code": "tie",
+        "reason": "deprecated",
+        "replacements": [
+          "ras"
+        ]
+      },
+      {
+        "code": "tir",
+        "reason": "overlong",
+        "replacements": [
+          "ti"
+        ]
+      },
+      {
+        "code": "tkk",
+        "reason": "deprecated",
+        "replacements": [
+          "twm"
+        ]
+      },
+      {
+        "code": "tl",
+        "reason": "legacy",
+        "replacements": [
+          "fil"
+        ]
+      },
+      {
+        "code": "tlw",
+        "reason": "deprecated",
+        "replacements": [
+          "weo"
+        ]
+      },
+      {
+        "code": "tmk",
+        "reason": "deprecated",
+        "replacements": [
+          "tdg"
+        ]
+      },
+      {
+        "code": "tmp",
+        "reason": "deprecated",
+        "replacements": [
+          "tyj"
+        ]
+      },
+      {
+        "code": "tne",
+        "reason": "deprecated",
+        "replacements": [
+          "kak"
+        ]
+      },
+      {
+        "code": "tnf",
+        "reason": "deprecated",
+        "replacements": [
+          "fa_AF"
+        ]
+      },
+      {
+        "code": "ton",
+        "reason": "overlong",
+        "replacements": [
+          "to"
+        ]
+      },
+      {
+        "code": "tpw",
+        "reason": "deprecated",
+        "replacements": [
+          "tpn"
+        ]
+      },
+      {
+        "code": "tsf",
+        "reason": "deprecated",
+        "replacements": [
+          "taj"
+        ]
+      },
+      {
+        "code": "tsn",
+        "reason": "overlong",
+        "replacements": [
+          "tn"
+        ]
+      },
+      {
+        "code": "tso",
+        "reason": "overlong",
+        "replacements": [
+          "ts"
+        ]
+      },
+      {
+        "code": "ttq",
+        "reason": "macrolanguage",
+        "replacements": [
+          "tmh"
+        ]
+      },
+      {
+        "code": "tuk",
+        "reason": "overlong",
+        "replacements": [
+          "tk"
+        ]
+      },
+      {
+        "code": "tur",
+        "reason": "overlong",
+        "replacements": [
+          "tr"
+        ]
+      },
+      {
+        "code": "tw",
+        "reason": "macrolanguage",
+        "replacements": [
+          "ak"
+        ]
+      },
+      {
+        "code": "twi",
+        "reason": "overlong",
+        "replacements": [
+          "ak"
+        ]
+      },
+      {
+        "code": "uig",
+        "reason": "overlong",
+        "replacements": [
+          "ug"
+        ]
+      },
+      {
+        "code": "ukr",
+        "reason": "overlong",
+        "replacements": [
+          "uk"
+        ]
+      },
+      {
+        "code": "umu",
+        "reason": "macrolanguage",
+        "replacements": [
+          "del"
+        ]
+      },
+      {
+        "code": "und_aaland",
+        "reason": "deprecated",
+        "replacements": [
+          "und_AX"
+        ]
+      },
+      {
+        "code": "und_arevela",
+        "reason": "deprecated",
+        "replacements": [
+          "und"
+        ]
+      },
+      {
+        "code": "und_arevmda",
+        "reason": "deprecated",
+        "replacements": [
+          "und"
+        ]
+      },
+      {
+        "code": "und_bokmal",
+        "reason": "deprecated",
+        "replacements": [
+          "und"
+        ]
+      },
+      {
+        "code": "und_hakka",
+        "reason": "deprecated",
+        "replacements": [
+          "und"
+        ]
+      },
+      {
+        "code": "und_hepburn_heploc",
+        "reason": "deprecated",
+        "replacements": [
+          "und_alalc97"
+        ]
+      },
+      {
+        "code": "und_lojban",
+        "reason": "deprecated",
+        "replacements": [
+          "und"
+        ]
+      },
+      {
+        "code": "und_nynorsk",
+        "reason": "deprecated",
+        "replacements": [
+          "und"
+        ]
+      },
+      {
+        "code": "und_saaho",
+        "reason": "deprecated",
+        "replacements": [
+          "und"
+        ]
+      },
+      {
+        "code": "und_xiang",
+        "reason": "deprecated",
+        "replacements": [
+          "und"
+        ]
+      },
+      {
+        "code": "unp",
+        "reason": "deprecated",
+        "replacements": [
+          "wro"
+        ]
+      },
+      {
+        "code": "uok",
+        "reason": "deprecated",
+        "replacements": [
+          "ema"
+        ]
+      },
+      {
+        "code": "urd",
+        "reason": "overlong",
+        "replacements": [
+          "ur"
+        ]
+      },
+      {
+        "code": "uzb",
+        "reason": "overlong",
+        "replacements": [
+          "uz"
+        ]
+      },
+      {
+        "code": "uzn",
+        "reason": "macrolanguage",
+        "replacements": [
+          "uz"
+        ]
+      },
+      {
+        "code": "ven",
+        "reason": "overlong",
+        "replacements": [
+          "ve"
+        ]
+      },
+      {
+        "code": "vie",
+        "reason": "overlong",
+        "replacements": [
+          "vi"
+        ]
+      },
+      {
+        "code": "vol",
+        "reason": "overlong",
+        "replacements": [
+          "vo"
+        ]
+      },
+      {
+        "code": "wel",
+        "reason": "bibliographic",
+        "replacements": [
+          "cy"
+        ]
+      },
+      {
+        "code": "wgw",
+        "reason": "deprecated",
+        "replacements": [
+          "wgb"
+        ]
+      },
+      {
+        "code": "wit",
+        "reason": "deprecated",
+        "replacements": [
+          "nol"
+        ]
+      },
+      {
+        "code": "wiw",
+        "reason": "deprecated",
+        "replacements": [
+          "nwo"
+        ]
+      },
+      {
+        "code": "wln",
+        "reason": "overlong",
+        "replacements": [
+          "wa"
+        ]
+      },
+      {
+        "code": "wol",
+        "reason": "overlong",
+        "replacements": [
+          "wo"
+        ]
+      },
+      {
+        "code": "xba",
+        "reason": "deprecated",
+        "replacements": [
+          "cax"
+        ]
+      },
+      {
+        "code": "xho",
+        "reason": "overlong",
+        "replacements": [
+          "xh"
+        ]
+      },
+      {
+        "code": "xia",
+        "reason": "deprecated",
+        "replacements": [
+          "acn"
+        ]
+      },
+      {
+        "code": "xkh",
+        "reason": "deprecated",
+        "replacements": [
+          "waw"
+        ]
+      },
+      {
+        "code": "xpe",
+        "reason": "macrolanguage",
+        "replacements": [
+          "kpe"
+        ]
+      },
+      {
+        "code": "xrq",
+        "reason": "deprecated",
+        "replacements": [
+          "dmw"
+        ]
+      },
+      {
+        "code": "xsj",
+        "reason": "deprecated",
+        "replacements": [
+          "suj"
+        ]
+      },
+      {
+        "code": "xsl",
+        "reason": "macrolanguage",
+        "replacements": [
+          "den"
+        ]
+      },
+      {
+        "code": "xss",
+        "reason": "deprecated",
+        "replacements": [
+          "zko"
+        ]
+      },
+      {
+        "code": "ybd",
+        "reason": "deprecated",
+        "replacements": [
+          "rki"
+        ]
+      },
+      {
+        "code": "ydd",
+        "reason": "macrolanguage",
+        "replacements": [
+          "yi"
+        ]
+      },
+      {
+        "code": "yen",
+        "reason": "deprecated",
+        "replacements": [
+          "ynq"
+        ]
+      },
+      {
+        "code": "yid",
+        "reason": "overlong",
+        "replacements": [
+          "yi"
+        ]
+      },
+      {
+        "code": "yiy",
+        "reason": "deprecated",
+        "replacements": [
+          "yrm"
+        ]
+      },
+      {
+        "code": "yma",
+        "reason": "deprecated",
+        "replacements": [
+          "lrr"
+        ]
+      },
+      {
+        "code": "ymt",
+        "reason": "deprecated",
+        "replacements": [
+          "mtm"
+        ]
+      },
+      {
+        "code": "yol",
+        "reason": "deprecated",
+        "replacements": [
+          "enm"
+        ]
+      },
+      {
+        "code": "yor",
+        "reason": "overlong",
+        "replacements": [
+          "yo"
+        ]
+      },
+      {
+        "code": "yos",
+        "reason": "deprecated",
+        "replacements": [
+          "zom"
+        ]
+      },
+      {
+        "code": "yuu",
+        "reason": "deprecated",
+        "replacements": [
+          "yug"
+        ]
+      },
+      {
+        "code": "zai",
+        "reason": "macrolanguage",
+        "replacements": [
+          "zap"
+        ]
+      },
+      {
+        "code": "zh_cmn",
+        "reason": "deprecated",
+        "replacements": [
+          "zh"
+        ]
+      },
+      {
+        "code": "zh_cmn_Hans",
+        "reason": "deprecated",
+        "replacements": [
+          "zh_Hans"
+        ]
+      },
+      {
+        "code": "zh_cmn_Hant",
+        "reason": "deprecated",
+        "replacements": [
+          "zh_Hant"
+        ]
+      },
+      {
+        "code": "zh_gan",
+        "reason": "deprecated",
+        "replacements": [
+          "gan"
+        ]
+      },
+      {
+        "code": "zh_guoyu",
+        "reason": "deprecated",
+        "replacements": [
+          "zh"
+        ]
+      },
+      {
+        "code": "zh_hakka",
+        "reason": "deprecated",
+        "replacements": [
+          "hak"
+        ]
+      },
+      {
+        "code": "zh_min",
+        "reason": "legacy",
+        "replacements": [
+          "nan_x_zh_min"
+        ]
+      },
+      {
+        "code": "zh_min_nan",
+        "reason": "deprecated",
+        "replacements": [
+          "nan"
+        ]
+      },
+      {
+        "code": "zh_wuu",
+        "reason": "deprecated",
+        "replacements": [
+          "wuu"
+        ]
+      },
+      {
+        "code": "zh_xiang",
+        "reason": "deprecated",
+        "replacements": [
+          "hsn"
+        ]
+      },
+      {
+        "code": "zh_yue",
+        "reason": "deprecated",
+        "replacements": [
+          "yue"
+        ]
+      },
+      {
+        "code": "zha",
+        "reason": "overlong",
+        "replacements": [
+          "za"
+        ]
+      },
+      {
+        "code": "zho",
+        "reason": "overlong",
+        "replacements": [
+          "zh"
+        ]
+      },
+      {
+        "code": "zir",
+        "reason": "deprecated",
+        "replacements": [
+          "scv"
+        ]
+      },
+      {
+        "code": "zkb",
+        "reason": "deprecated",
+        "replacements": [
+          "kjh"
+        ]
+      },
+      {
+        "code": "zsm",
+        "reason": "macrolanguage",
+        "replacements": [
+          "ms"
+        ]
+      },
+      {
+        "code": "zul",
+        "reason": "overlong",
+        "replacements": [
+          "zu"
+        ]
+      },
+      {
+        "code": "zyb",
+        "reason": "macrolanguage",
+        "replacements": [
+          "za"
+        ]
+      }
+    ],
+    "scripts": [
+      {
+        "code": "Qaai",
+        "reason": "deprecated",
+        "replacements": [
+          "Zinh"
+        ]
+      }
+    ],
+    "subdivisions": [
+      {
+        "code": "cn11",
+        "reason": "deprecated",
+        "replacements": [
+          "cnbj"
+        ]
+      },
+      {
+        "code": "cn12",
+        "reason": "deprecated",
+        "replacements": [
+          "cntj"
+        ]
+      },
+      {
+        "code": "cn13",
+        "reason": "deprecated",
+        "replacements": [
+          "cnhe"
+        ]
+      },
+      {
+        "code": "cn14",
+        "reason": "deprecated",
+        "replacements": [
+          "cnsx"
+        ]
+      },
+      {
+        "code": "cn15",
+        "reason": "deprecated",
+        "replacements": [
+          "cnmn"
+        ]
+      },
+      {
+        "code": "cn21",
+        "reason": "deprecated",
+        "replacements": [
+          "cnln"
+        ]
+      },
+      {
+        "code": "cn22",
+        "reason": "deprecated",
+        "replacements": [
+          "cnjl"
+        ]
+      },
+      {
+        "code": "cn23",
+        "reason": "deprecated",
+        "replacements": [
+          "cnhl"
+        ]
+      },
+      {
+        "code": "cn31",
+        "reason": "deprecated",
+        "replacements": [
+          "cnsh"
+        ]
+      },
+      {
+        "code": "cn32",
+        "reason": "deprecated",
+        "replacements": [
+          "cnjs"
+        ]
+      },
+      {
+        "code": "cn33",
+        "reason": "deprecated",
+        "replacements": [
+          "cnzj"
+        ]
+      },
+      {
+        "code": "cn34",
+        "reason": "deprecated",
+        "replacements": [
+          "cnah"
+        ]
+      },
+      {
+        "code": "cn35",
+        "reason": "deprecated",
+        "replacements": [
+          "cnfj"
+        ]
+      },
+      {
+        "code": "cn36",
+        "reason": "deprecated",
+        "replacements": [
+          "cnjx"
+        ]
+      },
+      {
+        "code": "cn37",
+        "reason": "deprecated",
+        "replacements": [
+          "cnsd"
+        ]
+      },
+      {
+        "code": "cn41",
+        "reason": "deprecated",
+        "replacements": [
+          "cnha"
+        ]
+      },
+      {
+        "code": "cn42",
+        "reason": "deprecated",
+        "replacements": [
+          "cnhb"
+        ]
+      },
+      {
+        "code": "cn43",
+        "reason": "deprecated",
+        "replacements": [
+          "cnhn"
+        ]
+      },
+      {
+        "code": "cn44",
+        "reason": "deprecated",
+        "replacements": [
+          "cngd"
+        ]
+      },
+      {
+        "code": "cn45",
+        "reason": "deprecated",
+        "replacements": [
+          "cngx"
+        ]
+      },
+      {
+        "code": "cn46",
+        "reason": "deprecated",
+        "replacements": [
+          "cnhi"
+        ]
+      },
+      {
+        "code": "cn50",
+        "reason": "deprecated",
+        "replacements": [
+          "cncq"
+        ]
+      },
+      {
+        "code": "cn51",
+        "reason": "deprecated",
+        "replacements": [
+          "cnsc"
+        ]
+      },
+      {
+        "code": "cn52",
+        "reason": "deprecated",
+        "replacements": [
+          "cngz"
+        ]
+      },
+      {
+        "code": "cn53",
+        "reason": "deprecated",
+        "replacements": [
+          "cnyn"
+        ]
+      },
+      {
+        "code": "cn54",
+        "reason": "deprecated",
+        "replacements": [
+          "cnxz"
+        ]
+      },
+      {
+        "code": "cn61",
+        "reason": "deprecated",
+        "replacements": [
+          "cnsn"
+        ]
+      },
+      {
+        "code": "cn62",
+        "reason": "deprecated",
+        "replacements": [
+          "cngs"
+        ]
+      },
+      {
+        "code": "cn63",
+        "reason": "deprecated",
+        "replacements": [
+          "cnqh"
+        ]
+      },
+      {
+        "code": "cn64",
+        "reason": "deprecated",
+        "replacements": [
+          "cnnx"
+        ]
+      },
+      {
+        "code": "cn65",
+        "reason": "deprecated",
+        "replacements": [
+          "cnxj"
+        ]
+      },
+      {
+        "code": "cn71",
+        "reason": "overlong",
+        "replacements": [
+          "TW"
+        ]
+      },
+      {
+        "code": "cn91",
+        "reason": "overlong",
+        "replacements": [
+          "HK"
+        ]
+      },
+      {
+        "code": "cn92",
+        "reason": "overlong",
+        "replacements": [
+          "MO"
+        ]
+      },
+      {
+        "code": "cz10a",
+        "reason": "deprecated",
+        "replacements": [
+          "cz110"
+        ]
+      },
+      {
+        "code": "cz10b",
+        "reason": "deprecated",
+        "replacements": [
+          "cz111"
+        ]
+      },
+      {
+        "code": "cz10c",
+        "reason": "deprecated",
+        "replacements": [
+          "cz112"
+        ]
+      },
+      {
+        "code": "cz10d",
+        "reason": "deprecated",
+        "replacements": [
+          "cz113"
+        ]
+      },
+      {
+        "code": "cz10e",
+        "reason": "deprecated",
+        "replacements": [
+          "cz114"
+        ]
+      },
+      {
+        "code": "cz10f",
+        "reason": "deprecated",
+        "replacements": [
+          "cz115"
+        ]
+      },
+      {
+        "code": "cz611",
+        "reason": "deprecated",
+        "replacements": [
+          "cz663"
+        ]
+      },
+      {
+        "code": "cz612",
+        "reason": "deprecated",
+        "replacements": [
+          "cz632"
+        ]
+      },
+      {
+        "code": "cz613",
+        "reason": "deprecated",
+        "replacements": [
+          "cz633"
+        ]
+      },
+      {
+        "code": "cz614",
+        "reason": "deprecated",
+        "replacements": [
+          "cz634"
+        ]
+      },
+      {
+        "code": "cz615",
+        "reason": "deprecated",
+        "replacements": [
+          "cz635"
+        ]
+      },
+      {
+        "code": "cz621",
+        "reason": "deprecated",
+        "replacements": [
+          "cz641"
+        ]
+      },
+      {
+        "code": "cz622",
+        "reason": "deprecated",
+        "replacements": [
+          "cz642"
+        ]
+      },
+      {
+        "code": "cz623",
+        "reason": "deprecated",
+        "replacements": [
+          "cz643"
+        ]
+      },
+      {
+        "code": "cz624",
+        "reason": "deprecated",
+        "replacements": [
+          "cz644"
+        ]
+      },
+      {
+        "code": "cz626",
+        "reason": "deprecated",
+        "replacements": [
+          "cz646"
+        ]
+      },
+      {
+        "code": "cz627",
+        "reason": "deprecated",
+        "replacements": [
+          "cz647"
+        ]
+      },
+      {
+        "code": "czjc",
+        "reason": "deprecated",
+        "replacements": [
+          "cz31"
+        ]
+      },
+      {
+        "code": "czjm",
+        "reason": "deprecated",
+        "replacements": [
+          "cz64"
+        ]
+      },
+      {
+        "code": "czka",
+        "reason": "deprecated",
+        "replacements": [
+          "cz41"
+        ]
+      },
+      {
+        "code": "czkr",
+        "reason": "deprecated",
+        "replacements": [
+          "cz52"
+        ]
+      },
+      {
+        "code": "czli",
+        "reason": "deprecated",
+        "replacements": [
+          "cz51"
+        ]
+      },
+      {
+        "code": "czmo",
+        "reason": "deprecated",
+        "replacements": [
+          "cz80"
+        ]
+      },
+      {
+        "code": "czol",
+        "reason": "deprecated",
+        "replacements": [
+          "cz71"
+        ]
+      },
+      {
+        "code": "czpa",
+        "reason": "deprecated",
+        "replacements": [
+          "cz53"
+        ]
+      },
+      {
+        "code": "czpl",
+        "reason": "deprecated",
+        "replacements": [
+          "cz32"
+        ]
+      },
+      {
+        "code": "czpr",
+        "reason": "deprecated",
+        "replacements": [
+          "cz10"
+        ]
+      },
+      {
+        "code": "czst",
+        "reason": "deprecated",
+        "replacements": [
+          "cz20"
+        ]
+      },
+      {
+        "code": "czus",
+        "reason": "deprecated",
+        "replacements": [
+          "cz42"
+        ]
+      },
+      {
+        "code": "czvy",
+        "reason": "deprecated",
+        "replacements": [
+          "cz63"
+        ]
+      },
+      {
+        "code": "czzl",
+        "reason": "deprecated",
+        "replacements": [
+          "cz72"
+        ]
+      },
+      {
+        "code": "fi01",
+        "reason": "overlong",
+        "replacements": [
+          "AX"
+        ]
+      },
+      {
+        "code": "fra",
+        "reason": "deprecated",
+        "replacements": [
+          "frges"
+        ]
+      },
+      {
+        "code": "frb",
+        "reason": "deprecated",
+        "replacements": [
+          "frnaq"
+        ]
+      },
+      {
+        "code": "frbl",
+        "reason": "overlong",
+        "replacements": [
+          "BL"
+        ]
+      },
+      {
+        "code": "frc",
+        "reason": "deprecated",
+        "replacements": [
+          "frara"
+        ]
+      },
+      {
+        "code": "frcp",
+        "reason": "overlong",
+        "replacements": [
+          "CP"
+        ]
+      },
+      {
+        "code": "frd",
+        "reason": "deprecated",
+        "replacements": [
+          "frbfc"
+        ]
+      },
+      {
+        "code": "fre",
+        "reason": "deprecated",
+        "replacements": [
+          "frbre"
+        ]
+      },
+      {
+        "code": "frf",
+        "reason": "deprecated",
+        "replacements": [
+          "frcvl"
+        ]
+      },
+      {
+        "code": "frg",
+        "reason": "deprecated",
+        "replacements": [
+          "frges"
+        ]
+      },
+      {
+        "code": "frgf",
+        "reason": "overlong",
+        "replacements": [
+          "GF"
+        ]
+      },
+      {
+        "code": "frgp",
+        "reason": "overlong",
+        "replacements": [
+          "GP"
+        ]
+      },
+      {
+        "code": "frgua",
+        "reason": "deprecated",
+        "replacements": [
+          "GP"
+        ]
+      },
+      {
+        "code": "frh",
+        "reason": "deprecated",
+        "replacements": [
+          "frcor"
+        ]
+      },
+      {
+        "code": "fri",
+        "reason": "deprecated",
+        "replacements": [
+          "frbfc"
+        ]
+      },
+      {
+        "code": "frj",
+        "reason": "deprecated",
+        "replacements": [
+          "fridf"
+        ]
+      },
+      {
+        "code": "frk",
+        "reason": "deprecated",
+        "replacements": [
+          "frocc"
+        ]
+      },
+      {
+        "code": "frl",
+        "reason": "deprecated",
+        "replacements": [
+          "frnaq"
+        ]
+      },
+      {
+        "code": "frlre",
+        "reason": "deprecated",
+        "replacements": [
+          "RE"
+        ]
+      },
+      {
+        "code": "frm",
+        "reason": "deprecated",
+        "replacements": [
+          "frges"
+        ]
+      },
+      {
+        "code": "frmay",
+        "reason": "deprecated",
+        "replacements": [
+          "YT"
+        ]
+      },
+      {
+        "code": "frmf",
+        "reason": "overlong",
+        "replacements": [
+          "MF"
+        ]
+      },
+      {
+        "code": "frmq",
+        "reason": "overlong",
+        "replacements": [
+          "MQ"
+        ]
+      },
+      {
+        "code": "frn",
+        "reason": "deprecated",
+        "replacements": [
+          "frocc"
+        ]
+      },
+      {
+        "code": "frnc",
+        "reason": "overlong",
+        "replacements": [
+          "NC"
+        ]
+      },
+      {
+        "code": "fro",
+        "reason": "deprecated",
+        "replacements": [
+          "frhdf"
+        ]
+      },
+      {
+        "code": "frp",
+        "reason": "deprecated",
+        "replacements": [
+          "frnor"
+        ]
+      },
+      {
+        "code": "frpf",
+        "reason": "overlong",
+        "replacements": [
+          "PF"
+        ]
+      },
+      {
+        "code": "frpm",
+        "reason": "overlong",
+        "replacements": [
+          "PM"
+        ]
+      },
+      {
+        "code": "frq",
+        "reason": "deprecated",
+        "replacements": [
+          "frnor"
+        ]
+      },
+      {
+        "code": "frr",
+        "reason": "deprecated",
+        "replacements": [
+          "frpdl"
+        ]
+      },
+      {
+        "code": "frre",
+        "reason": "overlong",
+        "replacements": [
+          "RE"
+        ]
+      },
+      {
+        "code": "frs",
+        "reason": "deprecated",
+        "replacements": [
+          "frhdf"
+        ]
+      },
+      {
+        "code": "frt",
+        "reason": "deprecated",
+        "replacements": [
+          "frnaq"
+        ]
+      },
+      {
+        "code": "frtf",
+        "reason": "overlong",
+        "replacements": [
+          "TF"
+        ]
+      },
+      {
+        "code": "fru",
+        "reason": "deprecated",
+        "replacements": [
+          "frpac"
+        ]
+      },
+      {
+        "code": "frv",
+        "reason": "deprecated",
+        "replacements": [
+          "frara"
+        ]
+      },
+      {
+        "code": "frwf",
+        "reason": "overlong",
+        "replacements": [
+          "WF"
+        ]
+      },
+      {
+        "code": "fryt",
+        "reason": "overlong",
+        "replacements": [
+          "YT"
+        ]
+      },
+      {
+        "code": "laxn",
+        "reason": "deprecated",
+        "replacements": [
+          "laxs"
+        ]
+      },
+      {
+        "code": "lud",
+        "reason": "deprecated",
+        "replacements": [
+          "lucl",
+          "ludi",
+          "lurd",
+          "luvd",
+          "luwi"
+        ]
+      },
+      {
+        "code": "lug",
+        "reason": "deprecated",
+        "replacements": [
+          "luec",
+          "lugr",
+          "lurm"
+        ]
+      },
+      {
+        "code": "lul",
+        "reason": "deprecated",
+        "replacements": [
+          "luca",
+          "lues",
+          "lulu",
+          "lume"
+        ]
+      },
+      {
+        "code": "mrnkc",
+        "reason": "deprecated",
+        "replacements": [
+          "mr13",
+          "mr14",
+          "mr15"
+        ]
+      },
+      {
+        "code": "nlaw",
+        "reason": "overlong",
+        "replacements": [
+          "AW"
+        ]
+      },
+      {
+        "code": "nlcw",
+        "reason": "overlong",
+        "replacements": [
+          "CW"
+        ]
+      },
+      {
+        "code": "nlsx",
+        "reason": "overlong",
+        "replacements": [
+          "SX"
+        ]
+      },
+      {
+        "code": "no23",
+        "reason": "deprecated",
+        "replacements": [
+          "no50"
+        ]
+      },
+      {
+        "code": "nzn",
+        "reason": "deprecated",
+        "replacements": [
+          "nzauk",
+          "nzbop",
+          "nzgis",
+          "nzhkb",
+          "nzmwt",
+          "nzntl",
+          "nztki",
+          "nzwgn",
+          "nzwko"
+        ]
+      },
+      {
+        "code": "nzs",
+        "reason": "deprecated",
+        "replacements": [
+          "nzcan",
+          "nzmbh",
+          "nznsn",
+          "nzota",
+          "nzstl",
+          "nztas",
+          "nzwtc"
+        ]
+      },
+      {
+        "code": "omba",
+        "reason": "deprecated",
+        "replacements": [
+          "ombj",
+          "ombs"
+        ]
+      },
+      {
+        "code": "omsh",
+        "reason": "deprecated",
+        "replacements": [
+          "omsj",
+          "omss"
+        ]
+      },
+      {
+        "code": "plds",
+        "reason": "deprecated",
+        "replacements": [
+          "pl02"
+        ]
+      },
+      {
+        "code": "plkp",
+        "reason": "deprecated",
+        "replacements": [
+          "pl04"
+        ]
+      },
+      {
+        "code": "pllb",
+        "reason": "deprecated",
+        "replacements": [
+          "pl08"
+        ]
+      },
+      {
+        "code": "plld",
+        "reason": "deprecated",
+        "replacements": [
+          "pl10"
+        ]
+      },
+      {
+        "code": "pllu",
+        "reason": "deprecated",
+        "replacements": [
+          "pl06"
+        ]
+      },
+      {
+        "code": "plma",
+        "reason": "deprecated",
+        "replacements": [
+          "pl12"
+        ]
+      },
+      {
+        "code": "plmz",
+        "reason": "deprecated",
+        "replacements": [
+          "pl14"
+        ]
+      },
+      {
+        "code": "plop",
+        "reason": "deprecated",
+        "replacements": [
+          "pl16"
+        ]
+      },
+      {
+        "code": "plpd",
+        "reason": "deprecated",
+        "replacements": [
+          "pl20"
+        ]
+      },
+      {
+        "code": "plpk",
+        "reason": "deprecated",
+        "replacements": [
+          "pl18"
+        ]
+      },
+      {
+        "code": "plpm",
+        "reason": "deprecated",
+        "replacements": [
+          "pl22"
+        ]
+      },
+      {
+        "code": "plsk",
+        "reason": "deprecated",
+        "replacements": [
+          "pl26"
+        ]
+      },
+      {
+        "code": "plsl",
+        "reason": "deprecated",
+        "replacements": [
+          "pl24"
+        ]
+      },
+      {
+        "code": "plwn",
+        "reason": "deprecated",
+        "replacements": [
+          "pl28"
+        ]
+      },
+      {
+        "code": "plwp",
+        "reason": "deprecated",
+        "replacements": [
+          "pl30"
+        ]
+      },
+      {
+        "code": "plzp",
+        "reason": "deprecated",
+        "replacements": [
+          "pl32"
+        ]
+      },
+      {
+        "code": "shta",
+        "reason": "overlong",
+        "replacements": [
+          "TA"
+        ]
+      },
+      {
+        "code": "tteto",
+        "reason": "deprecated",
+        "replacements": [
+          "tttob"
+        ]
+      },
+      {
+        "code": "ttrcm",
+        "reason": "deprecated",
+        "replacements": [
+          "ttmrc"
+        ]
+      },
+      {
+        "code": "ttwto",
+        "reason": "deprecated",
+        "replacements": [
+          "tttob"
+        ]
+      },
+      {
+        "code": "twkhq",
+        "reason": "deprecated",
+        "replacements": [
+          "twkhh"
+        ]
+      },
+      {
+        "code": "twtnq",
+        "reason": "deprecated",
+        "replacements": [
+          "twtnn"
+        ]
+      },
+      {
+        "code": "twtpq",
+        "reason": "deprecated",
+        "replacements": [
+          "twnwt"
+        ]
+      },
+      {
+        "code": "twtxq",
+        "reason": "deprecated",
+        "replacements": [
+          "twtxg"
+        ]
+      },
+      {
+        "code": "usas",
+        "reason": "overlong",
+        "replacements": [
+          "AS"
+        ]
+      },
+      {
+        "code": "usgu",
+        "reason": "overlong",
+        "replacements": [
+          "GU"
+        ]
+      },
+      {
+        "code": "usmp",
+        "reason": "overlong",
+        "replacements": [
+          "MP"
+        ]
+      },
+      {
+        "code": "uspr",
+        "reason": "overlong",
+        "replacements": [
+          "PR"
+        ]
+      },
+      {
+        "code": "usum",
+        "reason": "overlong",
+        "replacements": [
+          "UM"
+        ]
+      },
+      {
+        "code": "usvi",
+        "reason": "overlong",
+        "replacements": [
+          "VI"
+        ]
+      }
+    ],
+    "territories": [
+      {
+        "code": "004",
+        "reason": "overlong",
+        "replacements": [
+          "AF"
+        ]
+      },
+      {
+        "code": "008",
+        "reason": "overlong",
+        "replacements": [
+          "AL"
+        ]
+      },
+      {
+        "code": "010",
+        "reason": "overlong",
+        "replacements": [
+          "AQ"
+        ]
+      },
+      {
+        "code": "012",
+        "reason": "overlong",
+        "replacements": [
+          "DZ"
+        ]
+      },
+      {
+        "code": "016",
+        "reason": "overlong",
+        "replacements": [
+          "AS"
+        ]
+      },
+      {
+        "code": "020",
+        "reason": "overlong",
+        "replacements": [
+          "AD"
+        ]
+      },
+      {
+        "code": "024",
+        "reason": "overlong",
+        "replacements": [
+          "AO"
+        ]
+      },
+      {
+        "code": "028",
+        "reason": "overlong",
+        "replacements": [
+          "AG"
+        ]
+      },
+      {
+        "code": "031",
+        "reason": "overlong",
+        "replacements": [
+          "AZ"
+        ]
+      },
+      {
+        "code": "032",
+        "reason": "overlong",
+        "replacements": [
+          "AR"
+        ]
+      },
+      {
+        "code": "036",
+        "reason": "overlong",
+        "replacements": [
+          "AU"
+        ]
+      },
+      {
+        "code": "040",
+        "reason": "overlong",
+        "replacements": [
+          "AT"
+        ]
+      },
+      {
+        "code": "044",
+        "reason": "overlong",
+        "replacements": [
+          "BS"
+        ]
+      },
+      {
+        "code": "048",
+        "reason": "overlong",
+        "replacements": [
+          "BH"
+        ]
+      },
+      {
+        "code": "050",
+        "reason": "overlong",
+        "replacements": [
+          "BD"
+        ]
+      },
+      {
+        "code": "051",
+        "reason": "overlong",
+        "replacements": [
+          "AM"
+        ]
+      },
+      {
+        "code": "052",
+        "reason": "overlong",
+        "replacements": [
+          "BB"
+        ]
+      },
+      {
+        "code": "056",
+        "reason": "overlong",
+        "replacements": [
+          "BE"
+        ]
+      },
+      {
+        "code": "060",
+        "reason": "overlong",
+        "replacements": [
+          "BM"
+        ]
+      },
+      {
+        "code": "062",
+        "reason": "deprecated",
+        "replacements": [
+          "034",
+          "143"
+        ]
+      },
+      {
+        "code": "064",
+        "reason": "overlong",
+        "replacements": [
+          "BT"
+        ]
+      },
+      {
+        "code": "068",
+        "reason": "overlong",
+        "replacements": [
+          "BO"
+        ]
+      },
+      {
+        "code": "070",
+        "reason": "overlong",
+        "replacements": [
+          "BA"
+        ]
+      },
+      {
+        "code": "072",
+        "reason": "overlong",
+        "replacements": [
+          "BW"
+        ]
+      },
+      {
+        "code": "074",
+        "reason": "overlong",
+        "replacements": [
+          "BV"
+        ]
+      },
+      {
+        "code": "076",
+        "reason": "overlong",
+        "replacements": [
+          "BR"
+        ]
+      },
+      {
+        "code": "084",
+        "reason": "overlong",
+        "replacements": [
+          "BZ"
+        ]
+      },
+      {
+        "code": "086",
+        "reason": "overlong",
+        "replacements": [
+          "IO"
+        ]
+      },
+      {
+        "code": "090",
+        "reason": "overlong",
+        "replacements": [
+          "SB"
+        ]
+      },
+      {
+        "code": "092",
+        "reason": "overlong",
+        "replacements": [
+          "VG"
+        ]
+      },
+      {
+        "code": "096",
+        "reason": "overlong",
+        "replacements": [
+          "BN"
+        ]
+      },
+      {
+        "code": "100",
+        "reason": "overlong",
+        "replacements": [
+          "BG"
+        ]
+      },
+      {
+        "code": "104",
+        "reason": "overlong",
+        "replacements": [
+          "MM"
+        ]
+      },
+      {
+        "code": "108",
+        "reason": "overlong",
+        "replacements": [
+          "BI"
+        ]
+      },
+      {
+        "code": "112",
+        "reason": "overlong",
+        "replacements": [
+          "BY"
+        ]
+      },
+      {
+        "code": "116",
+        "reason": "overlong",
+        "replacements": [
+          "KH"
+        ]
+      },
+      {
+        "code": "120",
+        "reason": "overlong",
+        "replacements": [
+          "CM"
+        ]
+      },
+      {
+        "code": "124",
+        "reason": "overlong",
+        "replacements": [
+          "CA"
+        ]
+      },
+      {
+        "code": "132",
+        "reason": "overlong",
+        "replacements": [
+          "CV"
+        ]
+      },
+      {
+        "code": "136",
+        "reason": "overlong",
+        "replacements": [
+          "KY"
+        ]
+      },
+      {
+        "code": "140",
+        "reason": "overlong",
+        "replacements": [
+          "CF"
+        ]
+      },
+      {
+        "code": "144",
+        "reason": "overlong",
+        "replacements": [
+          "LK"
+        ]
+      },
+      {
+        "code": "148",
+        "reason": "overlong",
+        "replacements": [
+          "TD"
+        ]
+      },
+      {
+        "code": "152",
+        "reason": "overlong",
+        "replacements": [
+          "CL"
+        ]
+      },
+      {
+        "code": "156",
+        "reason": "overlong",
+        "replacements": [
+          "CN"
+        ]
+      },
+      {
+        "code": "158",
+        "reason": "overlong",
+        "replacements": [
+          "TW"
+        ]
+      },
+      {
+        "code": "162",
+        "reason": "overlong",
+        "replacements": [
+          "CX"
+        ]
+      },
+      {
+        "code": "166",
+        "reason": "overlong",
+        "replacements": [
+          "CC"
+        ]
+      },
+      {
+        "code": "170",
+        "reason": "overlong",
+        "replacements": [
+          "CO"
+        ]
+      },
+      {
+        "code": "172",
+        "reason": "deprecated",
+        "replacements": [
+          "RU",
+          "AM",
+          "AZ",
+          "BY",
+          "GE",
+          "KG",
+          "KZ",
+          "MD",
+          "TJ",
+          "TM",
+          "UA",
+          "UZ"
+        ]
+      },
+      {
+        "code": "174",
+        "reason": "overlong",
+        "replacements": [
+          "KM"
+        ]
+      },
+      {
+        "code": "175",
+        "reason": "overlong",
+        "replacements": [
+          "YT"
+        ]
+      },
+      {
+        "code": "178",
+        "reason": "overlong",
+        "replacements": [
+          "CG"
+        ]
+      },
+      {
+        "code": "180",
+        "reason": "overlong",
+        "replacements": [
+          "CD"
+        ]
+      },
+      {
+        "code": "184",
+        "reason": "overlong",
+        "replacements": [
+          "CK"
+        ]
+      },
+      {
+        "code": "188",
+        "reason": "overlong",
+        "replacements": [
+          "CR"
+        ]
+      },
+      {
+        "code": "191",
+        "reason": "overlong",
+        "replacements": [
+          "HR"
+        ]
+      },
+      {
+        "code": "192",
+        "reason": "overlong",
+        "replacements": [
+          "CU"
+        ]
+      },
+      {
+        "code": "196",
+        "reason": "overlong",
+        "replacements": [
+          "CY"
+        ]
+      },
+      {
+        "code": "200",
+        "reason": "deprecated",
+        "replacements": [
+          "CZ",
+          "SK"
+        ]
+      },
+      {
+        "code": "203",
+        "reason": "overlong",
+        "replacements": [
+          "CZ"
+        ]
+      },
+      {
+        "code": "204",
+        "reason": "overlong",
+        "replacements": [
+          "BJ"
+        ]
+      },
+      {
+        "code": "208",
+        "reason": "overlong",
+        "replacements": [
+          "DK"
+        ]
+      },
+      {
+        "code": "212",
+        "reason": "overlong",
+        "replacements": [
+          "DM"
+        ]
+      },
+      {
+        "code": "214",
+        "reason": "overlong",
+        "replacements": [
+          "DO"
+        ]
+      },
+      {
+        "code": "218",
+        "reason": "overlong",
+        "replacements": [
+          "EC"
+        ]
+      },
+      {
+        "code": "222",
+        "reason": "overlong",
+        "replacements": [
+          "SV"
+        ]
+      },
+      {
+        "code": "226",
+        "reason": "overlong",
+        "replacements": [
+          "GQ"
+        ]
+      },
+      {
+        "code": "230",
+        "reason": "deprecated",
+        "replacements": [
+          "ET"
+        ]
+      },
+      {
+        "code": "231",
+        "reason": "overlong",
+        "replacements": [
+          "ET"
+        ]
+      },
+      {
+        "code": "232",
+        "reason": "overlong",
+        "replacements": [
+          "ER"
+        ]
+      },
+      {
+        "code": "233",
+        "reason": "overlong",
+        "replacements": [
+          "EE"
+        ]
+      },
+      {
+        "code": "234",
+        "reason": "overlong",
+        "replacements": [
+          "FO"
+        ]
+      },
+      {
+        "code": "238",
+        "reason": "overlong",
+        "replacements": [
+          "FK"
+        ]
+      },
+      {
+        "code": "239",
+        "reason": "overlong",
+        "replacements": [
+          "GS"
+        ]
+      },
+      {
+        "code": "242",
+        "reason": "overlong",
+        "replacements": [
+          "FJ"
+        ]
+      },
+      {
+        "code": "246",
+        "reason": "overlong",
+        "replacements": [
+          "FI"
+        ]
+      },
+      {
+        "code": "248",
+        "reason": "overlong",
+        "replacements": [
+          "AX"
+        ]
+      },
+      {
+        "code": "249",
+        "reason": "overlong",
+        "replacements": [
+          "FR"
+        ]
+      },
+      {
+        "code": "250",
+        "reason": "overlong",
+        "replacements": [
+          "FR"
+        ]
+      },
+      {
+        "code": "254",
+        "reason": "overlong",
+        "replacements": [
+          "GF"
+        ]
+      },
+      {
+        "code": "258",
+        "reason": "overlong",
+        "replacements": [
+          "PF"
+        ]
+      },
+      {
+        "code": "260",
+        "reason": "overlong",
+        "replacements": [
+          "TF"
+        ]
+      },
+      {
+        "code": "262",
+        "reason": "overlong",
+        "replacements": [
+          "DJ"
+        ]
+      },
+      {
+        "code": "266",
+        "reason": "overlong",
+        "replacements": [
+          "GA"
+        ]
+      },
+      {
+        "code": "268",
+        "reason": "overlong",
+        "replacements": [
+          "GE"
+        ]
+      },
+      {
+        "code": "270",
+        "reason": "overlong",
+        "replacements": [
+          "GM"
+        ]
+      },
+      {
+        "code": "275",
+        "reason": "overlong",
+        "replacements": [
+          "PS"
+        ]
+      },
+      {
+        "code": "276",
+        "reason": "overlong",
+        "replacements": [
+          "DE"
+        ]
+      },
+      {
+        "code": "278",
+        "reason": "overlong",
+        "replacements": [
+          "DE"
+        ]
+      },
+      {
+        "code": "280",
+        "reason": "deprecated",
+        "replacements": [
+          "DE"
+        ]
+      },
+      {
+        "code": "288",
+        "reason": "overlong",
+        "replacements": [
+          "GH"
+        ]
+      },
+      {
+        "code": "292",
+        "reason": "overlong",
+        "replacements": [
+          "GI"
+        ]
+      },
+      {
+        "code": "296",
+        "reason": "overlong",
+        "replacements": [
+          "KI"
+        ]
+      },
+      {
+        "code": "300",
+        "reason": "overlong",
+        "replacements": [
+          "GR"
+        ]
+      },
+      {
+        "code": "304",
+        "reason": "overlong",
+        "replacements": [
+          "GL"
+        ]
+      },
+      {
+        "code": "308",
+        "reason": "overlong",
+        "replacements": [
+          "GD"
+        ]
+      },
+      {
+        "code": "312",
+        "reason": "overlong",
+        "replacements": [
+          "GP"
+        ]
+      },
+      {
+        "code": "316",
+        "reason": "overlong",
+        "replacements": [
+          "GU"
+        ]
+      },
+      {
+        "code": "320",
+        "reason": "overlong",
+        "replacements": [
+          "GT"
+        ]
+      },
+      {
+        "code": "324",
+        "reason": "overlong",
+        "replacements": [
+          "GN"
+        ]
+      },
+      {
+        "code": "328",
+        "reason": "overlong",
+        "replacements": [
+          "GY"
+        ]
+      },
+      {
+        "code": "332",
+        "reason": "overlong",
+        "replacements": [
+          "HT"
+        ]
+      },
+      {
+        "code": "334",
+        "reason": "overlong",
+        "replacements": [
+          "HM"
+        ]
+      },
+      {
+        "code": "336",
+        "reason": "overlong",
+        "replacements": [
+          "VA"
+        ]
+      },
+      {
+        "code": "340",
+        "reason": "overlong",
+        "replacements": [
+          "HN"
+        ]
+      },
+      {
+        "code": "344",
+        "reason": "overlong",
+        "replacements": [
+          "HK"
+        ]
+      },
+      {
+        "code": "348",
+        "reason": "overlong",
+        "replacements": [
+          "HU"
+        ]
+      },
+      {
+        "code": "352",
+        "reason": "overlong",
+        "replacements": [
+          "IS"
+        ]
+      },
+      {
+        "code": "356",
+        "reason": "overlong",
+        "replacements": [
+          "IN"
+        ]
+      },
+      {
+        "code": "360",
+        "reason": "overlong",
+        "replacements": [
+          "ID"
+        ]
+      },
+      {
+        "code": "364",
+        "reason": "overlong",
+        "replacements": [
+          "IR"
+        ]
+      },
+      {
+        "code": "368",
+        "reason": "overlong",
+        "replacements": [
+          "IQ"
+        ]
+      },
+      {
+        "code": "372",
+        "reason": "overlong",
+        "replacements": [
+          "IE"
+        ]
+      },
+      {
+        "code": "376",
+        "reason": "overlong",
+        "replacements": [
+          "IL"
+        ]
+      },
+      {
+        "code": "380",
+        "reason": "overlong",
+        "replacements": [
+          "IT"
+        ]
+      },
+      {
+        "code": "384",
+        "reason": "overlong",
+        "replacements": [
+          "CI"
+        ]
+      },
+      {
+        "code": "388",
+        "reason": "overlong",
+        "replacements": [
+          "JM"
+        ]
+      },
+      {
+        "code": "392",
+        "reason": "overlong",
+        "replacements": [
+          "JP"
+        ]
+      },
+      {
+        "code": "398",
+        "reason": "overlong",
+        "replacements": [
+          "KZ"
+        ]
+      },
+      {
+        "code": "400",
+        "reason": "overlong",
+        "replacements": [
+          "JO"
+        ]
+      },
+      {
+        "code": "404",
+        "reason": "overlong",
+        "replacements": [
+          "KE"
+        ]
+      },
+      {
+        "code": "408",
+        "reason": "overlong",
+        "replacements": [
+          "KP"
+        ]
+      },
+      {
+        "code": "410",
+        "reason": "overlong",
+        "replacements": [
+          "KR"
+        ]
+      },
+      {
+        "code": "414",
+        "reason": "overlong",
+        "replacements": [
+          "KW"
+        ]
+      },
+      {
+        "code": "417",
+        "reason": "overlong",
+        "replacements": [
+          "KG"
+        ]
+      },
+      {
+        "code": "418",
+        "reason": "overlong",
+        "replacements": [
+          "LA"
+        ]
+      },
+      {
+        "code": "422",
+        "reason": "overlong",
+        "replacements": [
+          "LB"
+        ]
+      },
+      {
+        "code": "426",
+        "reason": "overlong",
+        "replacements": [
+          "LS"
+        ]
+      },
+      {
+        "code": "428",
+        "reason": "overlong",
+        "replacements": [
+          "LV"
+        ]
+      },
+      {
+        "code": "430",
+        "reason": "overlong",
+        "replacements": [
+          "LR"
+        ]
+      },
+      {
+        "code": "434",
+        "reason": "overlong",
+        "replacements": [
+          "LY"
+        ]
+      },
+      {
+        "code": "438",
+        "reason": "overlong",
+        "replacements": [
+          "LI"
+        ]
+      },
+      {
+        "code": "440",
+        "reason": "overlong",
+        "replacements": [
+          "LT"
+        ]
+      },
+      {
+        "code": "442",
+        "reason": "overlong",
+        "replacements": [
+          "LU"
+        ]
+      },
+      {
+        "code": "446",
+        "reason": "overlong",
+        "replacements": [
+          "MO"
+        ]
+      },
+      {
+        "code": "450",
+        "reason": "overlong",
+        "replacements": [
+          "MG"
+        ]
+      },
+      {
+        "code": "454",
+        "reason": "overlong",
+        "replacements": [
+          "MW"
+        ]
+      },
+      {
+        "code": "458",
+        "reason": "overlong",
+        "replacements": [
+          "MY"
+        ]
+      },
+      {
+        "code": "462",
+        "reason": "overlong",
+        "replacements": [
+          "MV"
+        ]
+      },
+      {
+        "code": "466",
+        "reason": "overlong",
+        "replacements": [
+          "ML"
+        ]
+      },
+      {
+        "code": "470",
+        "reason": "overlong",
+        "replacements": [
+          "MT"
+        ]
+      },
+      {
+        "code": "474",
+        "reason": "overlong",
+        "replacements": [
+          "MQ"
+        ]
+      },
+      {
+        "code": "478",
+        "reason": "overlong",
+        "replacements": [
+          "MR"
+        ]
+      },
+      {
+        "code": "480",
+        "reason": "overlong",
+        "replacements": [
+          "MU"
+        ]
+      },
+      {
+        "code": "484",
+        "reason": "overlong",
+        "replacements": [
+          "MX"
+        ]
+      },
+      {
+        "code": "492",
+        "reason": "overlong",
+        "replacements": [
+          "MC"
+        ]
+      },
+      {
+        "code": "496",
+        "reason": "overlong",
+        "replacements": [
+          "MN"
+        ]
+      },
+      {
+        "code": "498",
+        "reason": "overlong",
+        "replacements": [
+          "MD"
+        ]
+      },
+      {
+        "code": "499",
+        "reason": "overlong",
+        "replacements": [
+          "ME"
+        ]
+      },
+      {
+        "code": "500",
+        "reason": "overlong",
+        "replacements": [
+          "MS"
+        ]
+      },
+      {
+        "code": "504",
+        "reason": "overlong",
+        "replacements": [
+          "MA"
+        ]
+      },
+      {
+        "code": "508",
+        "reason": "overlong",
+        "replacements": [
+          "MZ"
+        ]
+      },
+      {
+        "code": "512",
+        "reason": "overlong",
+        "replacements": [
+          "OM"
+        ]
+      },
+      {
+        "code": "516",
+        "reason": "overlong",
+        "replacements": [
+          "NA"
+        ]
+      },
+      {
+        "code": "520",
+        "reason": "overlong",
+        "replacements": [
+          "NR"
+        ]
+      },
+      {
+        "code": "524",
+        "reason": "overlong",
+        "replacements": [
+          "NP"
+        ]
+      },
+      {
+        "code": "528",
+        "reason": "overlong",
+        "replacements": [
+          "NL"
+        ]
+      },
+      {
+        "code": "530",
+        "reason": "overlong",
+        "replacements": [
+          "CW",
+          "SX",
+          "BQ"
+        ]
+      },
+      {
+        "code": "531",
+        "reason": "overlong",
+        "replacements": [
+          "CW"
+        ]
+      },
+      {
+        "code": "532",
+        "reason": "deprecated",
+        "replacements": [
+          "CW",
+          "SX",
+          "BQ"
+        ]
+      },
+      {
+        "code": "533",
+        "reason": "overlong",
+        "replacements": [
+          "AW"
+        ]
+      },
+      {
+        "code": "534",
+        "reason": "overlong",
+        "replacements": [
+          "SX"
+        ]
+      },
+      {
+        "code": "535",
+        "reason": "overlong",
+        "replacements": [
+          "BQ"
+        ]
+      },
+      {
+        "code": "536",
+        "reason": "overlong",
+        "replacements": [
+          "SA",
+          "IQ"
+        ]
+      },
+      {
+        "code": "540",
+        "reason": "overlong",
+        "replacements": [
+          "NC"
+        ]
+      },
+      {
+        "code": "548",
+        "reason": "overlong",
+        "replacements": [
+          "VU"
+        ]
+      },
+      {
+        "code": "554",
+        "reason": "overlong",
+        "replacements": [
+          "NZ"
+        ]
+      },
+      {
+        "code": "558",
+        "reason": "overlong",
+        "replacements": [
+          "NI"
+        ]
+      },
+      {
+        "code": "562",
+        "reason": "overlong",
+        "replacements": [
+          "NE"
+        ]
+      },
+      {
+        "code": "566",
+        "reason": "overlong",
+        "replacements": [
+          "NG"
+        ]
+      },
+      {
+        "code": "570",
+        "reason": "overlong",
+        "replacements": [
+          "NU"
+        ]
+      },
+      {
+        "code": "574",
+        "reason": "overlong",
+        "replacements": [
+          "NF"
+        ]
+      },
+      {
+        "code": "578",
+        "reason": "overlong",
+        "replacements": [
+          "NO"
+        ]
+      },
+      {
+        "code": "580",
+        "reason": "overlong",
+        "replacements": [
+          "MP"
+        ]
+      },
+      {
+        "code": "581",
+        "reason": "overlong",
+        "replacements": [
+          "UM"
+        ]
+      },
+      {
+        "code": "582",
+        "reason": "deprecated",
+        "replacements": [
+          "FM",
+          "MH",
+          "MP",
+          "PW"
+        ]
+      },
+      {
+        "code": "583",
+        "reason": "overlong",
+        "replacements": [
+          "FM"
+        ]
+      },
+      {
+        "code": "584",
+        "reason": "overlong",
+        "replacements": [
+          "MH"
+        ]
+      },
+      {
+        "code": "585",
+        "reason": "overlong",
+        "replacements": [
+          "PW"
+        ]
+      },
+      {
+        "code": "586",
+        "reason": "overlong",
+        "replacements": [
+          "PK"
+        ]
+      },
+      {
+        "code": "591",
+        "reason": "overlong",
+        "replacements": [
+          "PA"
+        ]
+      },
+      {
+        "code": "598",
+        "reason": "overlong",
+        "replacements": [
+          "PG"
+        ]
+      },
+      {
+        "code": "600",
+        "reason": "overlong",
+        "replacements": [
+          "PY"
+        ]
+      },
+      {
+        "code": "604",
+        "reason": "overlong",
+        "replacements": [
+          "PE"
+        ]
+      },
+      {
+        "code": "608",
+        "reason": "overlong",
+        "replacements": [
+          "PH"
+        ]
+      },
+      {
+        "code": "612",
+        "reason": "overlong",
+        "replacements": [
+          "PN"
+        ]
+      },
+      {
+        "code": "616",
+        "reason": "overlong",
+        "replacements": [
+          "PL"
+        ]
+      },
+      {
+        "code": "620",
+        "reason": "overlong",
+        "replacements": [
+          "PT"
+        ]
+      },
+      {
+        "code": "624",
+        "reason": "overlong",
+        "replacements": [
+          "GW"
+        ]
+      },
+      {
+        "code": "626",
+        "reason": "overlong",
+        "replacements": [
+          "TL"
+        ]
+      },
+      {
+        "code": "630",
+        "reason": "overlong",
+        "replacements": [
+          "PR"
+        ]
+      },
+      {
+        "code": "634",
+        "reason": "overlong",
+        "replacements": [
+          "QA"
+        ]
+      },
+      {
+        "code": "638",
+        "reason": "overlong",
+        "replacements": [
+          "RE"
+        ]
+      },
+      {
+        "code": "642",
+        "reason": "overlong",
+        "replacements": [
+          "RO"
+        ]
+      },
+      {
+        "code": "643",
+        "reason": "overlong",
+        "replacements": [
+          "RU"
+        ]
+      },
+      {
+        "code": "646",
+        "reason": "overlong",
+        "replacements": [
+          "RW"
+        ]
+      },
+      {
+        "code": "652",
+        "reason": "overlong",
+        "replacements": [
+          "BL"
+        ]
+      },
+      {
+        "code": "654",
+        "reason": "overlong",
+        "replacements": [
+          "SH"
+        ]
+      },
+      {
+        "code": "659",
+        "reason": "overlong",
+        "replacements": [
+          "KN"
+        ]
+      },
+      {
+        "code": "660",
+        "reason": "overlong",
+        "replacements": [
+          "AI"
+        ]
+      },
+      {
+        "code": "662",
+        "reason": "overlong",
+        "replacements": [
+          "LC"
+        ]
+      },
+      {
+        "code": "663",
+        "reason": "overlong",
+        "replacements": [
+          "MF"
+        ]
+      },
+      {
+        "code": "666",
+        "reason": "overlong",
+        "replacements": [
+          "PM"
+        ]
+      },
+      {
+        "code": "670",
+        "reason": "overlong",
+        "replacements": [
+          "VC"
+        ]
+      },
+      {
+        "code": "674",
+        "reason": "overlong",
+        "replacements": [
+          "SM"
+        ]
+      },
+      {
+        "code": "678",
+        "reason": "overlong",
+        "replacements": [
+          "ST"
+        ]
+      },
+      {
+        "code": "682",
+        "reason": "overlong",
+        "replacements": [
+          "SA"
+        ]
+      },
+      {
+        "code": "686",
+        "reason": "overlong",
+        "replacements": [
+          "SN"
+        ]
+      },
+      {
+        "code": "688",
+        "reason": "overlong",
+        "replacements": [
+          "RS"
+        ]
+      },
+      {
+        "code": "690",
+        "reason": "overlong",
+        "replacements": [
+          "SC"
+        ]
+      },
+      {
+        "code": "694",
+        "reason": "overlong",
+        "replacements": [
+          "SL"
+        ]
+      },
+      {
+        "code": "702",
+        "reason": "overlong",
+        "replacements": [
+          "SG"
+        ]
+      },
+      {
+        "code": "703",
+        "reason": "overlong",
+        "replacements": [
+          "SK"
+        ]
+      },
+      {
+        "code": "704",
+        "reason": "overlong",
+        "replacements": [
+          "VN"
+        ]
+      },
+      {
+        "code": "705",
+        "reason": "overlong",
+        "replacements": [
+          "SI"
+        ]
+      },
+      {
+        "code": "706",
+        "reason": "overlong",
+        "replacements": [
+          "SO"
+        ]
+      },
+      {
+        "code": "710",
+        "reason": "overlong",
+        "replacements": [
+          "ZA"
+        ]
+      },
+      {
+        "code": "716",
+        "reason": "overlong",
+        "replacements": [
+          "ZW"
+        ]
+      },
+      {
+        "code": "720",
+        "reason": "overlong",
+        "replacements": [
+          "YE"
+        ]
+      },
+      {
+        "code": "724",
+        "reason": "overlong",
+        "replacements": [
+          "ES"
+        ]
+      },
+      {
+        "code": "728",
+        "reason": "overlong",
+        "replacements": [
+          "SS"
+        ]
+      },
+      {
+        "code": "729",
+        "reason": "overlong",
+        "replacements": [
+          "SD"
+        ]
+      },
+      {
+        "code": "732",
+        "reason": "overlong",
+        "replacements": [
+          "EH"
+        ]
+      },
+      {
+        "code": "736",
+        "reason": "deprecated",
+        "replacements": [
+          "SD"
+        ]
+      },
+      {
+        "code": "740",
+        "reason": "overlong",
+        "replacements": [
+          "SR"
+        ]
+      },
+      {
+        "code": "744",
+        "reason": "overlong",
+        "replacements": [
+          "SJ"
+        ]
+      },
+      {
+        "code": "748",
+        "reason": "overlong",
+        "replacements": [
+          "SZ"
+        ]
+      },
+      {
+        "code": "752",
+        "reason": "overlong",
+        "replacements": [
+          "SE"
+        ]
+      },
+      {
+        "code": "756",
+        "reason": "overlong",
+        "replacements": [
+          "CH"
+        ]
+      },
+      {
+        "code": "760",
+        "reason": "overlong",
+        "replacements": [
+          "SY"
+        ]
+      },
+      {
+        "code": "762",
+        "reason": "overlong",
+        "replacements": [
+          "TJ"
+        ]
+      },
+      {
+        "code": "764",
+        "reason": "overlong",
+        "replacements": [
+          "TH"
+        ]
+      },
+      {
+        "code": "768",
+        "reason": "overlong",
+        "replacements": [
+          "TG"
+        ]
+      },
+      {
+        "code": "772",
+        "reason": "overlong",
+        "replacements": [
+          "TK"
+        ]
+      },
+      {
+        "code": "776",
+        "reason": "overlong",
+        "replacements": [
+          "TO"
+        ]
+      },
+      {
+        "code": "780",
+        "reason": "overlong",
+        "replacements": [
+          "TT"
+        ]
+      },
+      {
+        "code": "784",
+        "reason": "overlong",
+        "replacements": [
+          "AE"
+        ]
+      },
+      {
+        "code": "788",
+        "reason": "overlong",
+        "replacements": [
+          "TN"
+        ]
+      },
+      {
+        "code": "792",
+        "reason": "overlong",
+        "replacements": [
+          "TR"
+        ]
+      },
+      {
+        "code": "795",
+        "reason": "overlong",
+        "replacements": [
+          "TM"
+        ]
+      },
+      {
+        "code": "796",
+        "reason": "overlong",
+        "replacements": [
+          "TC"
+        ]
+      },
+      {
+        "code": "798",
+        "reason": "overlong",
+        "replacements": [
+          "TV"
+        ]
+      },
+      {
+        "code": "800",
+        "reason": "overlong",
+        "replacements": [
+          "UG"
+        ]
+      },
+      {
+        "code": "804",
+        "reason": "overlong",
+        "replacements": [
+          "UA"
+        ]
+      },
+      {
+        "code": "807",
+        "reason": "overlong",
+        "replacements": [
+          "MK"
+        ]
+      },
+      {
+        "code": "810",
+        "reason": "overlong",
+        "replacements": [
+          "RU",
+          "AM",
+          "AZ",
+          "BY",
+          "EE",
+          "GE",
+          "KZ",
+          "KG",
+          "LV",
+          "LT",
+          "MD",
+          "TJ",
+          "TM",
+          "UA",
+          "UZ"
+        ]
+      },
+      {
+        "code": "818",
+        "reason": "overlong",
+        "replacements": [
+          "EG"
+        ]
+      },
+      {
+        "code": "826",
+        "reason": "overlong",
+        "replacements": [
+          "GB"
+        ]
+      },
+      {
+        "code": "830",
+        "reason": "deprecated",
+        "replacements": [
+          "JE",
+          "GG"
+        ]
+      },
+      {
+        "code": "831",
+        "reason": "overlong",
+        "replacements": [
+          "GG"
+        ]
+      },
+      {
+        "code": "832",
+        "reason": "overlong",
+        "replacements": [
+          "JE"
+        ]
+      },
+      {
+        "code": "833",
+        "reason": "overlong",
+        "replacements": [
+          "IM"
+        ]
+      },
+      {
+        "code": "834",
+        "reason": "overlong",
+        "replacements": [
+          "TZ"
+        ]
+      },
+      {
+        "code": "840",
+        "reason": "overlong",
+        "replacements": [
+          "US"
+        ]
+      },
+      {
+        "code": "850",
+        "reason": "overlong",
+        "replacements": [
+          "VI"
+        ]
+      },
+      {
+        "code": "854",
+        "reason": "overlong",
+        "replacements": [
+          "BF"
+        ]
+      },
+      {
+        "code": "858",
+        "reason": "overlong",
+        "replacements": [
+          "UY"
+        ]
+      },
+      {
+        "code": "860",
+        "reason": "overlong",
+        "replacements": [
+          "UZ"
+        ]
+      },
+      {
+        "code": "862",
+        "reason": "overlong",
+        "replacements": [
+          "VE"
+        ]
+      },
+      {
+        "code": "876",
+        "reason": "overlong",
+        "replacements": [
+          "WF"
+        ]
+      },
+      {
+        "code": "882",
+        "reason": "overlong",
+        "replacements": [
+          "WS"
+        ]
+      },
+      {
+        "code": "886",
+        "reason": "deprecated",
+        "replacements": [
+          "YE"
+        ]
+      },
+      {
+        "code": "887",
+        "reason": "overlong",
+        "replacements": [
+          "YE"
+        ]
+      },
+      {
+        "code": "890",
+        "reason": "deprecated",
+        "replacements": [
+          "RS",
+          "ME",
+          "SI",
+          "HR",
+          "MK",
+          "BA"
+        ]
+      },
+      {
+        "code": "891",
+        "reason": "overlong",
+        "replacements": [
+          "RS",
+          "ME"
+        ]
+      },
+      {
+        "code": "894",
+        "reason": "overlong",
+        "replacements": [
+          "ZM"
+        ]
+      },
+      {
+        "code": "958",
+        "reason": "overlong",
+        "replacements": [
+          "AA"
+        ]
+      },
+      {
+        "code": "959",
+        "reason": "overlong",
+        "replacements": [
+          "QM"
+        ]
+      },
+      {
+        "code": "960",
+        "reason": "overlong",
+        "replacements": [
+          "QN"
+        ]
+      },
+      {
+        "code": "962",
+        "reason": "overlong",
+        "replacements": [
+          "QP"
+        ]
+      },
+      {
+        "code": "963",
+        "reason": "overlong",
+        "replacements": [
+          "QQ"
+        ]
+      },
+      {
+        "code": "964",
+        "reason": "overlong",
+        "replacements": [
+          "QR"
+        ]
+      },
+      {
+        "code": "965",
+        "reason": "overlong",
+        "replacements": [
+          "QS"
+        ]
+      },
+      {
+        "code": "966",
+        "reason": "overlong",
+        "replacements": [
+          "QT"
+        ]
+      },
+      {
+        "code": "967",
+        "reason": "overlong",
+        "replacements": [
+          "EU"
+        ]
+      },
+      {
+        "code": "968",
+        "reason": "overlong",
+        "replacements": [
+          "QV"
+        ]
+      },
+      {
+        "code": "969",
+        "reason": "overlong",
+        "replacements": [
+          "QW"
+        ]
+      },
+      {
+        "code": "970",
+        "reason": "overlong",
+        "replacements": [
+          "QX"
+        ]
+      },
+      {
+        "code": "971",
+        "reason": "overlong",
+        "replacements": [
+          "QY"
+        ]
+      },
+      {
+        "code": "972",
+        "reason": "overlong",
+        "replacements": [
+          "QZ"
+        ]
+      },
+      {
+        "code": "973",
+        "reason": "overlong",
+        "replacements": [
+          "XA"
+        ]
+      },
+      {
+        "code": "974",
+        "reason": "overlong",
+        "replacements": [
+          "XB"
+        ]
+      },
+      {
+        "code": "975",
+        "reason": "overlong",
+        "replacements": [
+          "XC"
+        ]
+      },
+      {
+        "code": "976",
+        "reason": "overlong",
+        "replacements": [
+          "XD"
+        ]
+      },
+      {
+        "code": "977",
+        "reason": "overlong",
+        "replacements": [
+          "XE"
+        ]
+      },
+      {
+        "code": "978",
+        "reason": "overlong",
+        "replacements": [
+          "XF"
+        ]
+      },
+      {
+        "code": "979",
+        "reason": "overlong",
+        "replacements": [
+          "XG"
+        ]
+      },
+      {
+        "code": "980",
+        "reason": "overlong",
+        "replacements": [
+          "XH"
+        ]
+      },
+      {
+        "code": "981",
+        "reason": "overlong",
+        "replacements": [
+          "XI"
+        ]
+      },
+      {
+        "code": "982",
+        "reason": "overlong",
+        "replacements": [
+          "XJ"
+        ]
+      },
+      {
+        "code": "983",
+        "reason": "overlong",
+        "replacements": [
+          "XK"
+        ]
+      },
+      {
+        "code": "984",
+        "reason": "overlong",
+        "replacements": [
+          "XL"
+        ]
+      },
+      {
+        "code": "985",
+        "reason": "overlong",
+        "replacements": [
+          "XM"
+        ]
+      },
+      {
+        "code": "986",
+        "reason": "overlong",
+        "replacements": [
+          "XN"
+        ]
+      },
+      {
+        "code": "987",
+        "reason": "overlong",
+        "replacements": [
+          "XO"
+        ]
+      },
+      {
+        "code": "988",
+        "reason": "overlong",
+        "replacements": [
+          "XP"
+        ]
+      },
+      {
+        "code": "989",
+        "reason": "overlong",
+        "replacements": [
+          "XQ"
+        ]
+      },
+      {
+        "code": "990",
+        "reason": "overlong",
+        "replacements": [
+          "XR"
+        ]
+      },
+      {
+        "code": "991",
+        "reason": "overlong",
+        "replacements": [
+          "XS"
+        ]
+      },
+      {
+        "code": "992",
+        "reason": "overlong",
+        "replacements": [
+          "XT"
+        ]
+      },
+      {
+        "code": "993",
+        "reason": "overlong",
+        "replacements": [
+          "XU"
+        ]
+      },
+      {
+        "code": "994",
+        "reason": "overlong",
+        "replacements": [
+          "XV"
+        ]
+      },
+      {
+        "code": "995",
+        "reason": "overlong",
+        "replacements": [
+          "XW"
+        ]
+      },
+      {
+        "code": "996",
+        "reason": "overlong",
+        "replacements": [
+          "XX"
+        ]
+      },
+      {
+        "code": "997",
+        "reason": "overlong",
+        "replacements": [
+          "XY"
+        ]
+      },
+      {
+        "code": "998",
+        "reason": "overlong",
+        "replacements": [
+          "XZ"
+        ]
+      },
+      {
+        "code": "999",
+        "reason": "overlong",
+        "replacements": [
+          "ZZ"
+        ]
+      },
+      {
+        "code": "AAA",
+        "reason": "overlong",
+        "replacements": [
+          "AA"
+        ]
+      },
+      {
+        "code": "ABW",
+        "reason": "overlong",
+        "replacements": [
+          "AW"
+        ]
+      },
+      {
+        "code": "AFG",
+        "reason": "overlong",
+        "replacements": [
+          "AF"
+        ]
+      },
+      {
+        "code": "AGO",
+        "reason": "overlong",
+        "replacements": [
+          "AO"
+        ]
+      },
+      {
+        "code": "AIA",
+        "reason": "overlong",
+        "replacements": [
+          "AI"
+        ]
+      },
+      {
+        "code": "ALA",
+        "reason": "overlong",
+        "replacements": [
+          "AX"
+        ]
+      },
+      {
+        "code": "ALB",
+        "reason": "overlong",
+        "replacements": [
+          "AL"
+        ]
+      },
+      {
+        "code": "AN",
+        "reason": "deprecated",
+        "replacements": [
+          "CW",
+          "SX",
+          "BQ"
+        ]
+      },
+      {
+        "code": "AND",
+        "reason": "overlong",
+        "replacements": [
+          "AD"
+        ]
+      },
+      {
+        "code": "ANT",
+        "reason": "overlong",
+        "replacements": [
+          "CW",
+          "SX",
+          "BQ"
+        ]
+      },
+      {
+        "code": "ARE",
+        "reason": "overlong",
+        "replacements": [
+          "AE"
+        ]
+      },
+      {
+        "code": "ARG",
+        "reason": "overlong",
+        "replacements": [
+          "AR"
+        ]
+      },
+      {
+        "code": "ARM",
+        "reason": "overlong",
+        "replacements": [
+          "AM"
+        ]
+      },
+      {
+        "code": "ASC",
+        "reason": "overlong",
+        "replacements": [
+          "AC"
+        ]
+      },
+      {
+        "code": "ASM",
+        "reason": "overlong",
+        "replacements": [
+          "AS"
+        ]
+      },
+      {
+        "code": "ATA",
+        "reason": "overlong",
+        "replacements": [
+          "AQ"
+        ]
+      },
+      {
+        "code": "ATF",
+        "reason": "overlong",
+        "replacements": [
+          "TF"
+        ]
+      },
+      {
+        "code": "ATG",
+        "reason": "overlong",
+        "replacements": [
+          "AG"
+        ]
+      },
+      {
+        "code": "AUS",
+        "reason": "overlong",
+        "replacements": [
+          "AU"
+        ]
+      },
+      {
+        "code": "AUT",
+        "reason": "overlong",
+        "replacements": [
+          "AT"
+        ]
+      },
+      {
+        "code": "AZE",
+        "reason": "overlong",
+        "replacements": [
+          "AZ"
+        ]
+      },
+      {
+        "code": "BDI",
+        "reason": "overlong",
+        "replacements": [
+          "BI"
+        ]
+      },
+      {
+        "code": "BEL",
+        "reason": "overlong",
+        "replacements": [
+          "BE"
+        ]
+      },
+      {
+        "code": "BEN",
+        "reason": "overlong",
+        "replacements": [
+          "BJ"
+        ]
+      },
+      {
+        "code": "BES",
+        "reason": "overlong",
+        "replacements": [
+          "BQ"
+        ]
+      },
+      {
+        "code": "BFA",
+        "reason": "overlong",
+        "replacements": [
+          "BF"
+        ]
+      },
+      {
+        "code": "BGD",
+        "reason": "overlong",
+        "replacements": [
+          "BD"
+        ]
+      },
+      {
+        "code": "BGR",
+        "reason": "overlong",
+        "replacements": [
+          "BG"
+        ]
+      },
+      {
+        "code": "BHR",
+        "reason": "overlong",
+        "replacements": [
+          "BH"
+        ]
+      },
+      {
+        "code": "BHS",
+        "reason": "overlong",
+        "replacements": [
+          "BS"
+        ]
+      },
+      {
+        "code": "BIH",
+        "reason": "overlong",
+        "replacements": [
+          "BA"
+        ]
+      },
+      {
+        "code": "BLM",
+        "reason": "overlong",
+        "replacements": [
+          "BL"
+        ]
+      },
+      {
+        "code": "BLR",
+        "reason": "overlong",
+        "replacements": [
+          "BY"
+        ]
+      },
+      {
+        "code": "BLZ",
+        "reason": "overlong",
+        "replacements": [
+          "BZ"
+        ]
+      },
+      {
+        "code": "BMU",
+        "reason": "overlong",
+        "replacements": [
+          "BM"
+        ]
+      },
+      {
+        "code": "BOL",
+        "reason": "overlong",
+        "replacements": [
+          "BO"
+        ]
+      },
+      {
+        "code": "BRA",
+        "reason": "overlong",
+        "replacements": [
+          "BR"
+        ]
+      },
+      {
+        "code": "BRB",
+        "reason": "overlong",
+        "replacements": [
+          "BB"
+        ]
+      },
+      {
+        "code": "BRN",
+        "reason": "overlong",
+        "replacements": [
+          "BN"
+        ]
+      },
+      {
+        "code": "BTN",
+        "reason": "overlong",
+        "replacements": [
+          "BT"
+        ]
+      },
+      {
+        "code": "BU",
+        "reason": "deprecated",
+        "replacements": [
+          "MM"
+        ]
+      },
+      {
+        "code": "BUR",
+        "reason": "overlong",
+        "replacements": [
+          "MM"
+        ]
+      },
+      {
+        "code": "BVT",
+        "reason": "overlong",
+        "replacements": [
+          "BV"
+        ]
+      },
+      {
+        "code": "BWA",
+        "reason": "overlong",
+        "replacements": [
+          "BW"
+        ]
+      },
+      {
+        "code": "CAF",
+        "reason": "overlong",
+        "replacements": [
+          "CF"
+        ]
+      },
+      {
+        "code": "CAN",
+        "reason": "overlong",
+        "replacements": [
+          "CA"
+        ]
+      },
+      {
+        "code": "CCK",
+        "reason": "overlong",
+        "replacements": [
+          "CC"
+        ]
+      },
+      {
+        "code": "CHE",
+        "reason": "overlong",
+        "replacements": [
+          "CH"
+        ]
+      },
+      {
+        "code": "CHL",
+        "reason": "overlong",
+        "replacements": [
+          "CL"
+        ]
+      },
+      {
+        "code": "CHN",
+        "reason": "overlong",
+        "replacements": [
+          "CN"
+        ]
+      },
+      {
+        "code": "CIV",
+        "reason": "overlong",
+        "replacements": [
+          "CI"
+        ]
+      },
+      {
+        "code": "CMR",
+        "reason": "overlong",
+        "replacements": [
+          "CM"
+        ]
+      },
+      {
+        "code": "COD",
+        "reason": "overlong",
+        "replacements": [
+          "CD"
+        ]
+      },
+      {
+        "code": "COG",
+        "reason": "overlong",
+        "replacements": [
+          "CG"
+        ]
+      },
+      {
+        "code": "COK",
+        "reason": "overlong",
+        "replacements": [
+          "CK"
+        ]
+      },
+      {
+        "code": "COL",
+        "reason": "overlong",
+        "replacements": [
+          "CO"
+        ]
+      },
+      {
+        "code": "COM",
+        "reason": "overlong",
+        "replacements": [
+          "KM"
+        ]
+      },
+      {
+        "code": "CPT",
+        "reason": "overlong",
+        "replacements": [
+          "CP"
+        ]
+      },
+      {
+        "code": "CPV",
+        "reason": "overlong",
+        "replacements": [
+          "CV"
+        ]
+      },
+      {
+        "code": "CRI",
+        "reason": "overlong",
+        "replacements": [
+          "CR"
+        ]
+      },
+      {
+        "code": "CS",
+        "reason": "deprecated",
+        "replacements": [
+          "RS",
+          "ME"
+        ]
+      },
+      {
+        "code": "CT",
+        "reason": "deprecated",
+        "replacements": [
+          "KI"
+        ]
+      },
+      {
+        "code": "CUB",
+        "reason": "overlong",
+        "replacements": [
+          "CU"
+        ]
+      },
+      {
+        "code": "CUW",
+        "reason": "overlong",
+        "replacements": [
+          "CW"
+        ]
+      },
+      {
+        "code": "CXR",
+        "reason": "overlong",
+        "replacements": [
+          "CX"
+        ]
+      },
+      {
+        "code": "CYM",
+        "reason": "overlong",
+        "replacements": [
+          "KY"
+        ]
+      },
+      {
+        "code": "CYP",
+        "reason": "overlong",
+        "replacements": [
+          "CY"
+        ]
+      },
+      {
+        "code": "CZE",
+        "reason": "overlong",
+        "replacements": [
+          "CZ"
+        ]
+      },
+      {
+        "code": "DD",
+        "reason": "deprecated",
+        "replacements": [
+          "DE"
+        ]
+      },
+      {
+        "code": "DDR",
+        "reason": "overlong",
+        "replacements": [
+          "DE"
+        ]
+      },
+      {
+        "code": "DEU",
+        "reason": "overlong",
+        "replacements": [
+          "DE"
+        ]
+      },
+      {
+        "code": "DGA",
+        "reason": "overlong",
+        "replacements": [
+          "DG"
+        ]
+      },
+      {
+        "code": "DJI",
+        "reason": "overlong",
+        "replacements": [
+          "DJ"
+        ]
+      },
+      {
+        "code": "DMA",
+        "reason": "overlong",
+        "replacements": [
+          "DM"
+        ]
+      },
+      {
+        "code": "DNK",
+        "reason": "overlong",
+        "replacements": [
+          "DK"
+        ]
+      },
+      {
+        "code": "DOM",
+        "reason": "overlong",
+        "replacements": [
+          "DO"
+        ]
+      },
+      {
+        "code": "DY",
+        "reason": "deprecated",
+        "replacements": [
+          "BJ"
+        ]
+      },
+      {
+        "code": "DZA",
+        "reason": "overlong",
+        "replacements": [
+          "DZ"
+        ]
+      },
+      {
+        "code": "ECU",
+        "reason": "overlong",
+        "replacements": [
+          "EC"
+        ]
+      },
+      {
+        "code": "EGY",
+        "reason": "overlong",
+        "replacements": [
+          "EG"
+        ]
+      },
+      {
+        "code": "ERI",
+        "reason": "overlong",
+        "replacements": [
+          "ER"
+        ]
+      },
+      {
+        "code": "ESH",
+        "reason": "overlong",
+        "replacements": [
+          "EH"
+        ]
+      },
+      {
+        "code": "ESP",
+        "reason": "overlong",
+        "replacements": [
+          "ES"
+        ]
+      },
+      {
+        "code": "EST",
+        "reason": "overlong",
+        "replacements": [
+          "EE"
+        ]
+      },
+      {
+        "code": "ETH",
+        "reason": "overlong",
+        "replacements": [
+          "ET"
+        ]
+      },
+      {
+        "code": "FIN",
+        "reason": "overlong",
+        "replacements": [
+          "FI"
+        ]
+      },
+      {
+        "code": "FJI",
+        "reason": "overlong",
+        "replacements": [
+          "FJ"
+        ]
+      },
+      {
+        "code": "FLK",
+        "reason": "overlong",
+        "replacements": [
+          "FK"
+        ]
+      },
+      {
+        "code": "FQ",
+        "reason": "deprecated",
+        "replacements": [
+          "AQ",
+          "TF"
+        ]
+      },
+      {
+        "code": "FRA",
+        "reason": "overlong",
+        "replacements": [
+          "FR"
+        ]
+      },
+      {
+        "code": "FRO",
+        "reason": "overlong",
+        "replacements": [
+          "FO"
+        ]
+      },
+      {
+        "code": "FSM",
+        "reason": "overlong",
+        "replacements": [
+          "FM"
+        ]
+      },
+      {
+        "code": "FX",
+        "reason": "deprecated",
+        "replacements": [
+          "FR"
+        ]
+      },
+      {
+        "code": "FXX",
+        "reason": "overlong",
+        "replacements": [
+          "FR"
+        ]
+      },
+      {
+        "code": "GAB",
+        "reason": "overlong",
+        "replacements": [
+          "GA"
+        ]
+      },
+      {
+        "code": "GBR",
+        "reason": "overlong",
+        "replacements": [
+          "GB"
+        ]
+      },
+      {
+        "code": "GEO",
+        "reason": "overlong",
+        "replacements": [
+          "GE"
+        ]
+      },
+      {
+        "code": "GGY",
+        "reason": "overlong",
+        "replacements": [
+          "GG"
+        ]
+      },
+      {
+        "code": "GHA",
+        "reason": "overlong",
+        "replacements": [
+          "GH"
+        ]
+      },
+      {
+        "code": "GIB",
+        "reason": "overlong",
+        "replacements": [
+          "GI"
+        ]
+      },
+      {
+        "code": "GIN",
+        "reason": "overlong",
+        "replacements": [
+          "GN"
+        ]
+      },
+      {
+        "code": "GLP",
+        "reason": "overlong",
+        "replacements": [
+          "GP"
+        ]
+      },
+      {
+        "code": "GMB",
+        "reason": "overlong",
+        "replacements": [
+          "GM"
+        ]
+      },
+      {
+        "code": "GNB",
+        "reason": "overlong",
+        "replacements": [
+          "GW"
+        ]
+      },
+      {
+        "code": "GNQ",
+        "reason": "overlong",
+        "replacements": [
+          "GQ"
+        ]
+      },
+      {
+        "code": "GRC",
+        "reason": "overlong",
+        "replacements": [
+          "GR"
+        ]
+      },
+      {
+        "code": "GRD",
+        "reason": "overlong",
+        "replacements": [
+          "GD"
+        ]
+      },
+      {
+        "code": "GRL",
+        "reason": "overlong",
+        "replacements": [
+          "GL"
+        ]
+      },
+      {
+        "code": "GTM",
+        "reason": "overlong",
+        "replacements": [
+          "GT"
+        ]
+      },
+      {
+        "code": "GUF",
+        "reason": "overlong",
+        "replacements": [
+          "GF"
+        ]
+      },
+      {
+        "code": "GUM",
+        "reason": "overlong",
+        "replacements": [
+          "GU"
+        ]
+      },
+      {
+        "code": "GUY",
+        "reason": "overlong",
+        "replacements": [
+          "GY"
+        ]
+      },
+      {
+        "code": "HKG",
+        "reason": "overlong",
+        "replacements": [
+          "HK"
+        ]
+      },
+      {
+        "code": "HMD",
+        "reason": "overlong",
+        "replacements": [
+          "HM"
+        ]
+      },
+      {
+        "code": "HND",
+        "reason": "overlong",
+        "replacements": [
+          "HN"
+        ]
+      },
+      {
+        "code": "HRV",
+        "reason": "overlong",
+        "replacements": [
+          "HR"
+        ]
+      },
+      {
+        "code": "HTI",
+        "reason": "overlong",
+        "replacements": [
+          "HT"
+        ]
+      },
+      {
+        "code": "HUN",
+        "reason": "overlong",
+        "replacements": [
+          "HU"
+        ]
+      },
+      {
+        "code": "HV",
+        "reason": "deprecated",
+        "replacements": [
+          "BF"
+        ]
+      },
+      {
+        "code": "IDN",
+        "reason": "overlong",
+        "replacements": [
+          "ID"
+        ]
+      },
+      {
+        "code": "IMN",
+        "reason": "overlong",
+        "replacements": [
+          "IM"
+        ]
+      },
+      {
+        "code": "IND",
+        "reason": "overlong",
+        "replacements": [
+          "IN"
+        ]
+      },
+      {
+        "code": "IOT",
+        "reason": "overlong",
+        "replacements": [
+          "IO"
+        ]
+      },
+      {
+        "code": "IRL",
+        "reason": "overlong",
+        "replacements": [
+          "IE"
+        ]
+      },
+      {
+        "code": "IRN",
+        "reason": "overlong",
+        "replacements": [
+          "IR"
+        ]
+      },
+      {
+        "code": "IRQ",
+        "reason": "overlong",
+        "replacements": [
+          "IQ"
+        ]
+      },
+      {
+        "code": "ISL",
+        "reason": "overlong",
+        "replacements": [
+          "IS"
+        ]
+      },
+      {
+        "code": "ISR",
+        "reason": "overlong",
+        "replacements": [
+          "IL"
+        ]
+      },
+      {
+        "code": "ITA",
+        "reason": "overlong",
+        "replacements": [
+          "IT"
+        ]
+      },
+      {
+        "code": "JAM",
+        "reason": "overlong",
+        "replacements": [
+          "JM"
+        ]
+      },
+      {
+        "code": "JEY",
+        "reason": "overlong",
+        "replacements": [
+          "JE"
+        ]
+      },
+      {
+        "code": "JOR",
+        "reason": "overlong",
+        "replacements": [
+          "JO"
+        ]
+      },
+      {
+        "code": "JPN",
+        "reason": "overlong",
+        "replacements": [
+          "JP"
+        ]
+      },
+      {
+        "code": "JT",
+        "reason": "deprecated",
+        "replacements": [
+          "UM"
+        ]
+      },
+      {
+        "code": "KAZ",
+        "reason": "overlong",
+        "replacements": [
+          "KZ"
+        ]
+      },
+      {
+        "code": "KEN",
+        "reason": "overlong",
+        "replacements": [
+          "KE"
+        ]
+      },
+      {
+        "code": "KGZ",
+        "reason": "overlong",
+        "replacements": [
+          "KG"
+        ]
+      },
+      {
+        "code": "KHM",
+        "reason": "overlong",
+        "replacements": [
+          "KH"
+        ]
+      },
+      {
+        "code": "KIR",
+        "reason": "overlong",
+        "replacements": [
+          "KI"
+        ]
+      },
+      {
+        "code": "KNA",
+        "reason": "overlong",
+        "replacements": [
+          "KN"
+        ]
+      },
+      {
+        "code": "KOR",
+        "reason": "overlong",
+        "replacements": [
+          "KR"
+        ]
+      },
+      {
+        "code": "KWT",
+        "reason": "overlong",
+        "replacements": [
+          "KW"
+        ]
+      },
+      {
+        "code": "LAO",
+        "reason": "overlong",
+        "replacements": [
+          "LA"
+        ]
+      },
+      {
+        "code": "LBN",
+        "reason": "overlong",
+        "replacements": [
+          "LB"
+        ]
+      },
+      {
+        "code": "LBR",
+        "reason": "overlong",
+        "replacements": [
+          "LR"
+        ]
+      },
+      {
+        "code": "LBY",
+        "reason": "overlong",
+        "replacements": [
+          "LY"
+        ]
+      },
+      {
+        "code": "LCA",
+        "reason": "overlong",
+        "replacements": [
+          "LC"
+        ]
+      },
+      {
+        "code": "LIE",
+        "reason": "overlong",
+        "replacements": [
+          "LI"
+        ]
+      },
+      {
+        "code": "LKA",
+        "reason": "overlong",
+        "replacements": [
+          "LK"
+        ]
+      },
+      {
+        "code": "LSO",
+        "reason": "overlong",
+        "replacements": [
+          "LS"
+        ]
+      },
+      {
+        "code": "LTU",
+        "reason": "overlong",
+        "replacements": [
+          "LT"
+        ]
+      },
+      {
+        "code": "LUX",
+        "reason": "overlong",
+        "replacements": [
+          "LU"
+        ]
+      },
+      {
+        "code": "LVA",
+        "reason": "overlong",
+        "replacements": [
+          "LV"
+        ]
+      },
+      {
+        "code": "MAC",
+        "reason": "overlong",
+        "replacements": [
+          "MO"
+        ]
+      },
+      {
+        "code": "MAF",
+        "reason": "overlong",
+        "replacements": [
+          "MF"
+        ]
+      },
+      {
+        "code": "MAR",
+        "reason": "overlong",
+        "replacements": [
+          "MA"
+        ]
+      },
+      {
+        "code": "MCO",
+        "reason": "overlong",
+        "replacements": [
+          "MC"
+        ]
+      },
+      {
+        "code": "MDA",
+        "reason": "overlong",
+        "replacements": [
+          "MD"
+        ]
+      },
+      {
+        "code": "MDG",
+        "reason": "overlong",
+        "replacements": [
+          "MG"
+        ]
+      },
+      {
+        "code": "MDV",
+        "reason": "overlong",
+        "replacements": [
+          "MV"
+        ]
+      },
+      {
+        "code": "MEX",
+        "reason": "overlong",
+        "replacements": [
+          "MX"
+        ]
+      },
+      {
+        "code": "MHL",
+        "reason": "overlong",
+        "replacements": [
+          "MH"
+        ]
+      },
+      {
+        "code": "MI",
+        "reason": "deprecated",
+        "replacements": [
+          "UM"
+        ]
+      },
+      {
+        "code": "MKD",
+        "reason": "overlong",
+        "replacements": [
+          "MK"
+        ]
+      },
+      {
+        "code": "MLI",
+        "reason": "overlong",
+        "replacements": [
+          "ML"
+        ]
+      },
+      {
+        "code": "MLT",
+        "reason": "overlong",
+        "replacements": [
+          "MT"
+        ]
+      },
+      {
+        "code": "MMR",
+        "reason": "overlong",
+        "replacements": [
+          "MM"
+        ]
+      },
+      {
+        "code": "MNE",
+        "reason": "overlong",
+        "replacements": [
+          "ME"
+        ]
+      },
+      {
+        "code": "MNG",
+        "reason": "overlong",
+        "replacements": [
+          "MN"
+        ]
+      },
+      {
+        "code": "MNP",
+        "reason": "overlong",
+        "replacements": [
+          "MP"
+        ]
+      },
+      {
+        "code": "MOZ",
+        "reason": "overlong",
+        "replacements": [
+          "MZ"
+        ]
+      },
+      {
+        "code": "MRT",
+        "reason": "overlong",
+        "replacements": [
+          "MR"
+        ]
+      },
+      {
+        "code": "MSR",
+        "reason": "overlong",
+        "replacements": [
+          "MS"
+        ]
+      },
+      {
+        "code": "MTQ",
+        "reason": "overlong",
+        "replacements": [
+          "MQ"
+        ]
+      },
+      {
+        "code": "MUS",
+        "reason": "overlong",
+        "replacements": [
+          "MU"
+        ]
+      },
+      {
+        "code": "MWI",
+        "reason": "overlong",
+        "replacements": [
+          "MW"
+        ]
+      },
+      {
+        "code": "MYS",
+        "reason": "overlong",
+        "replacements": [
+          "MY"
+        ]
+      },
+      {
+        "code": "MYT",
+        "reason": "overlong",
+        "replacements": [
+          "YT"
+        ]
+      },
+      {
+        "code": "NAM",
+        "reason": "overlong",
+        "replacements": [
+          "NA"
+        ]
+      },
+      {
+        "code": "NCL",
+        "reason": "overlong",
+        "replacements": [
+          "NC"
+        ]
+      },
+      {
+        "code": "NER",
+        "reason": "overlong",
+        "replacements": [
+          "NE"
+        ]
+      },
+      {
+        "code": "NFK",
+        "reason": "overlong",
+        "replacements": [
+          "NF"
+        ]
+      },
+      {
+        "code": "NGA",
+        "reason": "overlong",
+        "replacements": [
+          "NG"
+        ]
+      },
+      {
+        "code": "NH",
+        "reason": "deprecated",
+        "replacements": [
+          "VU"
+        ]
+      },
+      {
+        "code": "NIC",
+        "reason": "overlong",
+        "replacements": [
+          "NI"
+        ]
+      },
+      {
+        "code": "NIU",
+        "reason": "overlong",
+        "replacements": [
+          "NU"
+        ]
+      },
+      {
+        "code": "NLD",
+        "reason": "overlong",
+        "replacements": [
+          "NL"
+        ]
+      },
+      {
+        "code": "NOR",
+        "reason": "overlong",
+        "replacements": [
+          "NO"
+        ]
+      },
+      {
+        "code": "NPL",
+        "reason": "overlong",
+        "replacements": [
+          "NP"
+        ]
+      },
+      {
+        "code": "NQ",
+        "reason": "deprecated",
+        "replacements": [
+          "AQ"
+        ]
+      },
+      {
+        "code": "NRU",
+        "reason": "overlong",
+        "replacements": [
+          "NR"
+        ]
+      },
+      {
+        "code": "NT",
+        "reason": "deprecated",
+        "replacements": [
+          "SA",
+          "IQ"
+        ]
+      },
+      {
+        "code": "NTZ",
+        "reason": "overlong",
+        "replacements": [
+          "SA",
+          "IQ"
+        ]
+      },
+      {
+        "code": "NZL",
+        "reason": "overlong",
+        "replacements": [
+          "NZ"
+        ]
+      },
+      {
+        "code": "OMN",
+        "reason": "overlong",
+        "replacements": [
+          "OM"
+        ]
+      },
+      {
+        "code": "PAK",
+        "reason": "overlong",
+        "replacements": [
+          "PK"
+        ]
+      },
+      {
+        "code": "PAN",
+        "reason": "overlong",
+        "replacements": [
+          "PA"
+        ]
+      },
+      {
+        "code": "PC",
+        "reason": "deprecated",
+        "replacements": [
+          "FM",
+          "MH",
+          "MP",
+          "PW"
+        ]
+      },
+      {
+        "code": "PCN",
+        "reason": "overlong",
+        "replacements": [
+          "PN"
+        ]
+      },
+      {
+        "code": "PER",
+        "reason": "overlong",
+        "replacements": [
+          "PE"
+        ]
+      },
+      {
+        "code": "PHL",
+        "reason": "overlong",
+        "replacements": [
+          "PH"
+        ]
+      },
+      {
+        "code": "PLW",
+        "reason": "overlong",
+        "replacements": [
+          "PW"
+        ]
+      },
+      {
+        "code": "PNG",
+        "reason": "overlong",
+        "replacements": [
+          "PG"
+        ]
+      },
+      {
+        "code": "POL",
+        "reason": "overlong",
+        "replacements": [
+          "PL"
+        ]
+      },
+      {
+        "code": "PRI",
+        "reason": "overlong",
+        "replacements": [
+          "PR"
+        ]
+      },
+      {
+        "code": "PRK",
+        "reason": "overlong",
+        "replacements": [
+          "KP"
+        ]
+      },
+      {
+        "code": "PRT",
+        "reason": "overlong",
+        "replacements": [
+          "PT"
+        ]
+      },
+      {
+        "code": "PRY",
+        "reason": "overlong",
+        "replacements": [
+          "PY"
+        ]
+      },
+      {
+        "code": "PSE",
+        "reason": "overlong",
+        "replacements": [
+          "PS"
+        ]
+      },
+      {
+        "code": "PU",
+        "reason": "deprecated",
+        "replacements": [
+          "UM"
+        ]
+      },
+      {
+        "code": "PYF",
+        "reason": "overlong",
+        "replacements": [
+          "PF"
+        ]
+      },
+      {
+        "code": "PZ",
+        "reason": "deprecated",
+        "replacements": [
+          "PA"
+        ]
+      },
+      {
+        "code": "QAT",
+        "reason": "overlong",
+        "replacements": [
+          "QA"
+        ]
+      },
+      {
+        "code": "QMM",
+        "reason": "overlong",
+        "replacements": [
+          "QM"
+        ]
+      },
+      {
+        "code": "QNN",
+        "reason": "overlong",
+        "replacements": [
+          "QN"
+        ]
+      },
+      {
+        "code": "QPP",
+        "reason": "overlong",
+        "replacements": [
+          "QP"
+        ]
+      },
+      {
+        "code": "QQQ",
+        "reason": "overlong",
+        "replacements": [
+          "QQ"
+        ]
+      },
+      {
+        "code": "QRR",
+        "reason": "overlong",
+        "replacements": [
+          "QR"
+        ]
+      },
+      {
+        "code": "QSS",
+        "reason": "overlong",
+        "replacements": [
+          "QS"
+        ]
+      },
+      {
+        "code": "QTT",
+        "reason": "overlong",
+        "replacements": [
+          "QT"
+        ]
+      },
+      {
+        "code": "QU",
+        "reason": "deprecated",
+        "replacements": [
+          "EU"
+        ]
+      },
+      {
+        "code": "QUU",
+        "reason": "overlong",
+        "replacements": [
+          "EU"
+        ]
+      },
+      {
+        "code": "QVV",
+        "reason": "overlong",
+        "replacements": [
+          "QV"
+        ]
+      },
+      {
+        "code": "QWW",
+        "reason": "overlong",
+        "replacements": [
+          "QW"
+        ]
+      },
+      {
+        "code": "QXX",
+        "reason": "overlong",
+        "replacements": [
+          "QX"
+        ]
+      },
+      {
+        "code": "QYY",
+        "reason": "overlong",
+        "replacements": [
+          "QY"
+        ]
+      },
+      {
+        "code": "QZZ",
+        "reason": "overlong",
+        "replacements": [
+          "QZ"
+        ]
+      },
+      {
+        "code": "REU",
+        "reason": "overlong",
+        "replacements": [
+          "RE"
+        ]
+      },
+      {
+        "code": "RH",
+        "reason": "deprecated",
+        "replacements": [
+          "ZW"
+        ]
+      },
+      {
+        "code": "ROU",
+        "reason": "overlong",
+        "replacements": [
+          "RO"
+        ]
+      },
+      {
+        "code": "RUS",
+        "reason": "overlong",
+        "replacements": [
+          "RU"
+        ]
+      },
+      {
+        "code": "RWA",
+        "reason": "overlong",
+        "replacements": [
+          "RW"
+        ]
+      },
+      {
+        "code": "SAU",
+        "reason": "overlong",
+        "replacements": [
+          "SA"
+        ]
+      },
+      {
+        "code": "SCG",
+        "reason": "overlong",
+        "replacements": [
+          "RS",
+          "ME"
+        ]
+      },
+      {
+        "code": "SDN",
+        "reason": "overlong",
+        "replacements": [
+          "SD"
+        ]
+      },
+      {
+        "code": "SEN",
+        "reason": "overlong",
+        "replacements": [
+          "SN"
+        ]
+      },
+      {
+        "code": "SGP",
+        "reason": "overlong",
+        "replacements": [
+          "SG"
+        ]
+      },
+      {
+        "code": "SGS",
+        "reason": "overlong",
+        "replacements": [
+          "GS"
+        ]
+      },
+      {
+        "code": "SHN",
+        "reason": "overlong",
+        "replacements": [
+          "SH"
+        ]
+      },
+      {
+        "code": "SJM",
+        "reason": "overlong",
+        "replacements": [
+          "SJ"
+        ]
+      },
+      {
+        "code": "SLB",
+        "reason": "overlong",
+        "replacements": [
+          "SB"
+        ]
+      },
+      {
+        "code": "SLE",
+        "reason": "overlong",
+        "replacements": [
+          "SL"
+        ]
+      },
+      {
+        "code": "SLV",
+        "reason": "overlong",
+        "replacements": [
+          "SV"
+        ]
+      },
+      {
+        "code": "SMR",
+        "reason": "overlong",
+        "replacements": [
+          "SM"
+        ]
+      },
+      {
+        "code": "SOM",
+        "reason": "overlong",
+        "replacements": [
+          "SO"
+        ]
+      },
+      {
+        "code": "SPM",
+        "reason": "overlong",
+        "replacements": [
+          "PM"
+        ]
+      },
+      {
+        "code": "SRB",
+        "reason": "overlong",
+        "replacements": [
+          "RS"
+        ]
+      },
+      {
+        "code": "SSD",
+        "reason": "overlong",
+        "replacements": [
+          "SS"
+        ]
+      },
+      {
+        "code": "STP",
+        "reason": "overlong",
+        "replacements": [
+          "ST"
+        ]
+      },
+      {
+        "code": "SU",
+        "reason": "deprecated",
+        "replacements": [
+          "RU",
+          "AM",
+          "AZ",
+          "BY",
+          "EE",
+          "GE",
+          "KZ",
+          "KG",
+          "LV",
+          "LT",
+          "MD",
+          "TJ",
+          "TM",
+          "UA",
+          "UZ"
+        ]
+      },
+      {
+        "code": "SUN",
+        "reason": "overlong",
+        "replacements": [
+          "RU",
+          "AM",
+          "AZ",
+          "BY",
+          "EE",
+          "GE",
+          "KZ",
+          "KG",
+          "LV",
+          "LT",
+          "MD",
+          "TJ",
+          "TM",
+          "UA",
+          "UZ"
+        ]
+      },
+      {
+        "code": "SUR",
+        "reason": "overlong",
+        "replacements": [
+          "SR"
+        ]
+      },
+      {
+        "code": "SVK",
+        "reason": "overlong",
+        "replacements": [
+          "SK"
+        ]
+      },
+      {
+        "code": "SVN",
+        "reason": "overlong",
+        "replacements": [
+          "SI"
+        ]
+      },
+      {
+        "code": "SWE",
+        "reason": "overlong",
+        "replacements": [
+          "SE"
+        ]
+      },
+      {
+        "code": "SWZ",
+        "reason": "overlong",
+        "replacements": [
+          "SZ"
+        ]
+      },
+      {
+        "code": "SXM",
+        "reason": "overlong",
+        "replacements": [
+          "SX"
+        ]
+      },
+      {
+        "code": "SYC",
+        "reason": "overlong",
+        "replacements": [
+          "SC"
+        ]
+      },
+      {
+        "code": "SYR",
+        "reason": "overlong",
+        "replacements": [
+          "SY"
+        ]
+      },
+      {
+        "code": "TAA",
+        "reason": "overlong",
+        "replacements": [
+          "TA"
+        ]
+      },
+      {
+        "code": "TCA",
+        "reason": "overlong",
+        "replacements": [
+          "TC"
+        ]
+      },
+      {
+        "code": "TCD",
+        "reason": "overlong",
+        "replacements": [
+          "TD"
+        ]
+      },
+      {
+        "code": "TGO",
+        "reason": "overlong",
+        "replacements": [
+          "TG"
+        ]
+      },
+      {
+        "code": "THA",
+        "reason": "overlong",
+        "replacements": [
+          "TH"
+        ]
+      },
+      {
+        "code": "TJK",
+        "reason": "overlong",
+        "replacements": [
+          "TJ"
+        ]
+      },
+      {
+        "code": "TKL",
+        "reason": "overlong",
+        "replacements": [
+          "TK"
+        ]
+      },
+      {
+        "code": "TKM",
+        "reason": "overlong",
+        "replacements": [
+          "TM"
+        ]
+      },
+      {
+        "code": "TLS",
+        "reason": "overlong",
+        "replacements": [
+          "TL"
+        ]
+      },
+      {
+        "code": "TMP",
+        "reason": "overlong",
+        "replacements": [
+          "TL"
+        ]
+      },
+      {
+        "code": "TON",
+        "reason": "overlong",
+        "replacements": [
+          "TO"
+        ]
+      },
+      {
+        "code": "TP",
+        "reason": "deprecated",
+        "replacements": [
+          "TL"
+        ]
+      },
+      {
+        "code": "TTO",
+        "reason": "overlong",
+        "replacements": [
+          "TT"
+        ]
+      },
+      {
+        "code": "TUN",
+        "reason": "overlong",
+        "replacements": [
+          "TN"
+        ]
+      },
+      {
+        "code": "TUR",
+        "reason": "overlong",
+        "replacements": [
+          "TR"
+        ]
+      },
+      {
+        "code": "TUV",
+        "reason": "overlong",
+        "replacements": [
+          "TV"
+        ]
+      },
+      {
+        "code": "TWN",
+        "reason": "overlong",
+        "replacements": [
+          "TW"
+        ]
+      },
+      {
+        "code": "TZA",
+        "reason": "overlong",
+        "replacements": [
+          "TZ"
+        ]
+      },
+      {
+        "code": "UGA",
+        "reason": "overlong",
+        "replacements": [
+          "UG"
+        ]
+      },
+      {
+        "code": "UK",
+        "reason": "deprecated",
+        "replacements": [
+          "GB"
+        ]
+      },
+      {
+        "code": "UKR",
+        "reason": "overlong",
+        "replacements": [
+          "UA"
+        ]
+      },
+      {
+        "code": "UMI",
+        "reason": "overlong",
+        "replacements": [
+          "UM"
+        ]
+      },
+      {
+        "code": "URY",
+        "reason": "overlong",
+        "replacements": [
+          "UY"
+        ]
+      },
+      {
+        "code": "USA",
+        "reason": "overlong",
+        "replacements": [
+          "US"
+        ]
+      },
+      {
+        "code": "UZB",
+        "reason": "overlong",
+        "replacements": [
+          "UZ"
+        ]
+      },
+      {
+        "code": "VAT",
+        "reason": "overlong",
+        "replacements": [
+          "VA"
+        ]
+      },
+      {
+        "code": "VCT",
+        "reason": "overlong",
+        "replacements": [
+          "VC"
+        ]
+      },
+      {
+        "code": "VD",
+        "reason": "deprecated",
+        "replacements": [
+          "VN"
+        ]
+      },
+      {
+        "code": "VEN",
+        "reason": "overlong",
+        "replacements": [
+          "VE"
+        ]
+      },
+      {
+        "code": "VGB",
+        "reason": "overlong",
+        "replacements": [
+          "VG"
+        ]
+      },
+      {
+        "code": "VIR",
+        "reason": "overlong",
+        "replacements": [
+          "VI"
+        ]
+      },
+      {
+        "code": "VNM",
+        "reason": "overlong",
+        "replacements": [
+          "VN"
+        ]
+      },
+      {
+        "code": "VUT",
+        "reason": "overlong",
+        "replacements": [
+          "VU"
+        ]
+      },
+      {
+        "code": "WK",
+        "reason": "deprecated",
+        "replacements": [
+          "UM"
+        ]
+      },
+      {
+        "code": "WLF",
+        "reason": "overlong",
+        "replacements": [
+          "WF"
+        ]
+      },
+      {
+        "code": "WSM",
+        "reason": "overlong",
+        "replacements": [
+          "WS"
+        ]
+      },
+      {
+        "code": "XAA",
+        "reason": "overlong",
+        "replacements": [
+          "XA"
+        ]
+      },
+      {
+        "code": "XBB",
+        "reason": "overlong",
+        "replacements": [
+          "XB"
+        ]
+      },
+      {
+        "code": "XCC",
+        "reason": "overlong",
+        "replacements": [
+          "XC"
+        ]
+      },
+      {
+        "code": "XDD",
+        "reason": "overlong",
+        "replacements": [
+          "XD"
+        ]
+      },
+      {
+        "code": "XEE",
+        "reason": "overlong",
+        "replacements": [
+          "XE"
+        ]
+      },
+      {
+        "code": "XFF",
+        "reason": "overlong",
+        "replacements": [
+          "XF"
+        ]
+      },
+      {
+        "code": "XGG",
+        "reason": "overlong",
+        "replacements": [
+          "XG"
+        ]
+      },
+      {
+        "code": "XHH",
+        "reason": "overlong",
+        "replacements": [
+          "XH"
+        ]
+      },
+      {
+        "code": "XII",
+        "reason": "overlong",
+        "replacements": [
+          "XI"
+        ]
+      },
+      {
+        "code": "XJJ",
+        "reason": "overlong",
+        "replacements": [
+          "XJ"
+        ]
+      },
+      {
+        "code": "XKK",
+        "reason": "overlong",
+        "replacements": [
+          "XK"
+        ]
+      },
+      {
+        "code": "XLL",
+        "reason": "overlong",
+        "replacements": [
+          "XL"
+        ]
+      },
+      {
+        "code": "XMM",
+        "reason": "overlong",
+        "replacements": [
+          "XM"
+        ]
+      },
+      {
+        "code": "XNN",
+        "reason": "overlong",
+        "replacements": [
+          "XN"
+        ]
+      },
+      {
+        "code": "XOO",
+        "reason": "overlong",
+        "replacements": [
+          "XO"
+        ]
+      },
+      {
+        "code": "XPP",
+        "reason": "overlong",
+        "replacements": [
+          "XP"
+        ]
+      },
+      {
+        "code": "XQQ",
+        "reason": "overlong",
+        "replacements": [
+          "XQ"
+        ]
+      },
+      {
+        "code": "XRR",
+        "reason": "overlong",
+        "replacements": [
+          "XR"
+        ]
+      },
+      {
+        "code": "XSS",
+        "reason": "overlong",
+        "replacements": [
+          "XS"
+        ]
+      },
+      {
+        "code": "XTT",
+        "reason": "overlong",
+        "replacements": [
+          "XT"
+        ]
+      },
+      {
+        "code": "XUU",
+        "reason": "overlong",
+        "replacements": [
+          "XU"
+        ]
+      },
+      {
+        "code": "XVV",
+        "reason": "overlong",
+        "replacements": [
+          "XV"
+        ]
+      },
+      {
+        "code": "XWW",
+        "reason": "overlong",
+        "replacements": [
+          "XW"
+        ]
+      },
+      {
+        "code": "XXX",
+        "reason": "overlong",
+        "replacements": [
+          "XX"
+        ]
+      },
+      {
+        "code": "XYY",
+        "reason": "overlong",
+        "replacements": [
+          "XY"
+        ]
+      },
+      {
+        "code": "XZZ",
+        "reason": "overlong",
+        "replacements": [
+          "XZ"
+        ]
+      },
+      {
+        "code": "YD",
+        "reason": "deprecated",
+        "replacements": [
+          "YE"
+        ]
+      },
+      {
+        "code": "YEM",
+        "reason": "overlong",
+        "replacements": [
+          "YE"
+        ]
+      },
+      {
+        "code": "YMD",
+        "reason": "overlong",
+        "replacements": [
+          "YE"
+        ]
+      },
+      {
+        "code": "YU",
+        "reason": "deprecated",
+        "replacements": [
+          "RS",
+          "ME"
+        ]
+      },
+      {
+        "code": "YUG",
+        "reason": "overlong",
+        "replacements": [
+          "RS",
+          "ME"
+        ]
+      },
+      {
+        "code": "ZAF",
+        "reason": "overlong",
+        "replacements": [
+          "ZA"
+        ]
+      },
+      {
+        "code": "ZAR",
+        "reason": "overlong",
+        "replacements": [
+          "CD"
+        ]
+      },
+      {
+        "code": "ZMB",
+        "reason": "overlong",
+        "replacements": [
+          "ZM"
+        ]
+      },
+      {
+        "code": "ZR",
+        "reason": "deprecated",
+        "replacements": [
+          "CD"
+        ]
+      },
+      {
+        "code": "ZWE",
+        "reason": "overlong",
+        "replacements": [
+          "ZW"
+        ]
+      },
+      {
+        "code": "ZZZ",
+        "reason": "overlong",
+        "replacements": [
+          "ZZ"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "code": "heploc",
+        "reason": "deprecated",
+        "replacements": [
+          "alalc97"
+        ]
+      },
+      {
+        "code": "polytoni",
+        "reason": "deprecated",
+        "replacements": [
+          "polyton"
+        ]
+      }
+    ],
+    "zones": [
+      {
+        "code": "Africa/Timbuktu",
+        "reason": "deprecated",
+        "replacements": [
+          "Africa/Bamako"
+        ]
+      },
+      {
+        "code": "America/Montreal",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Toronto"
+        ]
+      },
+      {
+        "code": "America/Nipigon",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Toronto"
+        ]
+      },
+      {
+        "code": "America/Pangnirtung",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Iqaluit"
+        ]
+      },
+      {
+        "code": "America/Rainy_River",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Winnipeg"
+        ]
+      },
+      {
+        "code": "America/Santa_Isabel",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Tijuana"
+        ]
+      },
+      {
+        "code": "America/Shiprock",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Denver"
+        ]
+      },
+      {
+        "code": "America/Thunder_Bay",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Toronto"
+        ]
+      },
+      {
+        "code": "America/Yellowknife",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Edmonton"
+        ]
+      },
+      {
+        "code": "Antarctica/South_Pole",
+        "reason": "deprecated",
+        "replacements": [
+          "Pacific/Auckland"
+        ]
+      },
+      {
+        "code": "Asia/Choibalsan",
+        "reason": "deprecated",
+        "replacements": [
+          "Asia/Ulaanbaatar"
+        ]
+      },
+      {
+        "code": "Asia/Chongqing",
+        "reason": "deprecated",
+        "replacements": [
+          "Asia/Shanghai"
+        ]
+      },
+      {
+        "code": "Asia/Harbin",
+        "reason": "deprecated",
+        "replacements": [
+          "Asia/Shanghai"
+        ]
+      },
+      {
+        "code": "Asia/Kashgar",
+        "reason": "deprecated",
+        "replacements": [
+          "Asia/Urumqi"
+        ]
+      },
+      {
+        "code": "Atlantic/Jan_Mayen",
+        "reason": "deprecated",
+        "replacements": [
+          "Europe/Oslo"
+        ]
+      },
+      {
+        "code": "Australia/Currie",
+        "reason": "deprecated",
+        "replacements": [
+          "Australia/Hobart"
+        ]
+      },
+      {
+        "code": "CST6CDT",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Chicago"
+        ]
+      },
+      {
+        "code": "EST",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Panama"
+        ]
+      },
+      {
+        "code": "EST5EDT",
+        "reason": "deprecated",
+        "replacements": [
+          "America/New_York"
+        ]
+      },
+      {
+        "code": "Europe/Belfast",
+        "reason": "deprecated",
+        "replacements": [
+          "Europe/London"
+        ]
+      },
+      {
+        "code": "Europe/Uzhgorod",
+        "reason": "deprecated",
+        "replacements": [
+          "Europe/Kiev"
+        ]
+      },
+      {
+        "code": "Europe/Zaporozhye",
+        "reason": "deprecated",
+        "replacements": [
+          "Europe/Kiev"
+        ]
+      },
+      {
+        "code": "HST",
+        "reason": "deprecated",
+        "replacements": [
+          "Pacific/Honolulu"
+        ]
+      },
+      {
+        "code": "MST",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Phoenix"
+        ]
+      },
+      {
+        "code": "MST7MDT",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Denver"
+        ]
+      },
+      {
+        "code": "PST8PDT",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Los_Angeles"
+        ]
+      },
+      {
+        "code": "Pacific/Johnston",
+        "reason": "deprecated",
+        "replacements": [
+          "Pacific/Honolulu"
+        ]
+      },
+      {
+        "code": "Pacific/Yap",
+        "reason": "deprecated",
+        "replacements": [
+          "Pacific/Truk"
+        ]
+      },
+      {
+        "code": "SystemV/AST4",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Puerto_Rico"
+        ]
+      },
+      {
+        "code": "SystemV/AST4ADT",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Halifax"
+        ]
+      },
+      {
+        "code": "SystemV/CST6",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Regina"
+        ]
+      },
+      {
+        "code": "SystemV/CST6CDT",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Chicago"
+        ]
+      },
+      {
+        "code": "SystemV/EST5",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Indianapolis"
+        ]
+      },
+      {
+        "code": "SystemV/EST5EDT",
+        "reason": "deprecated",
+        "replacements": [
+          "America/New_York"
+        ]
+      },
+      {
+        "code": "SystemV/HST10",
+        "reason": "deprecated",
+        "replacements": [
+          "Pacific/Honolulu"
+        ]
+      },
+      {
+        "code": "SystemV/MST7",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Phoenix"
+        ]
+      },
+      {
+        "code": "SystemV/MST7MDT",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Denver"
+        ]
+      },
+      {
+        "code": "SystemV/PST8",
+        "reason": "deprecated",
+        "replacements": [
+          "Pacific/Pitcairn"
+        ]
+      },
+      {
+        "code": "SystemV/PST8PDT",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Los_Angeles"
+        ]
+      },
+      {
+        "code": "SystemV/YST9",
+        "reason": "deprecated",
+        "replacements": [
+          "Pacific/Gambier"
+        ]
+      },
+      {
+        "code": "SystemV/YST9YDT",
+        "reason": "deprecated",
+        "replacements": [
+          "America/Anchorage"
+        ]
+      }
+    ]
+  },
   "datasets": {
     "currencies": [
       {
@@ -5679,7 +15143,8 @@
   "source": "https://github.com/unicode-org/cldr/tree/release-49/common",
   "source_sha256": {
     "en.xml": "f8cbf26964d0e349fc96d9e5a56292edcbaab25c8e64177ca4f111773dfb79cf",
-    "supplementalData.xml": "745150ec1408d50e1a272b65654a5dd645f3e60f5cc2898b576f725b28538d1a"
+    "supplementalData.xml": "745150ec1408d50e1a272b65654a5dd645f3e60f5cc2898b576f725b28538d1a",
+    "supplementalMetadata.xml": "b06614fc2c9aab3b9a9f7e8bf9328f4f7a95d89b2d2dbb300d0caff0f885c164"
   },
   "version": "49"
 }
