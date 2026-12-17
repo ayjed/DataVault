@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import time
 from collections import defaultdict
+from collections.abc import Iterator
+from contextlib import contextmanager
 
 
 class MetricsCollector:
@@ -26,3 +29,29 @@ class MetricsCollector:
             "counters": dict(self._counters),
             "timings_ms": {k: list(v) for k, v in self._timings_ms.items()},
         }
+
+    @contextmanager
+    def time_block(self, name: str) -> Iterator[None]:
+        """Context manager that records elapsed wall-clock milliseconds under ``name``."""
+        start = time.perf_counter()
+        try:
+            yield
+        finally:
+            self.record_timing(name, (time.perf_counter() - start) * 1000.0)
+
+    def timing_summary(self, name: str) -> dict[str, float | int] | None:
+        """Return count, min_ms, max_ms, and avg_ms for ``name``, or ``None``."""
+        samples = self._timings_ms.get(name)
+        if not samples:
+            return None
+        return {
+            "count": len(samples),
+            "min_ms": min(samples),
+            "max_ms": max(samples),
+            "avg_ms": sum(samples) / len(samples),
+        }
+
+    def reset(self) -> None:
+        """Clear all counters and timing samples."""
+        self._counters.clear()
+        self._timings_ms.clear()
