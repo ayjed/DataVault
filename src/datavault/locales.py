@@ -152,3 +152,18 @@ def normalize_locale_tag(tag: str, *, resolve_deprecated: bool = False) -> str:
         candidate = replacement if full_tag else replacement + suffix
         normalized = _normalize_locale_syntax(candidate)
     raise ValueError("too many deprecated locale aliases while normalizing tag")
+
+
+def locale_fallback_chain(tag: str) -> tuple[str, ...]:
+    """Return an explicit, deterministic BCP-47 fallback chain ending in ``'und'``."""
+    parts = [p for p in tag.strip().replace("_", "-").split("-") if p]
+    if not parts:
+        return ("und",)
+    chain: list[str] = []
+    for i in range(len(parts), 0, -1):
+        candidate = "-".join(parts[:i])
+        if candidate not in chain:
+            chain.append(candidate)
+    if "und" not in chain:
+        chain.append("und")
+    return tuple(chain)
