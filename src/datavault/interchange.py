@@ -439,6 +439,22 @@ def iter_ndjson_with_meta(
             )
 
 
+def count_ndjson_records(
+    source: Source,
+    *,
+    max_bytes: int | None = DEFAULT_MAX_BYTES,
+) -> int:
+    """Count non-blank NDJSON records in ``source`` without materializing parsed objects."""
+    _check_limit("max_bytes", max_bytes)
+    count = 0
+    with _read(source) as stream:
+        lines = _BoundedLines(stream, "NDJSON", max_bytes)
+        for raw in lines:
+            if raw.strip():
+                count += 1
+    return count
+
+
 def _convert_csv_value(
     raw: str,
     field: Field | None,
