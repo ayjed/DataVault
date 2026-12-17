@@ -109,3 +109,14 @@ class DataContract:
             max_error_rate=max_error_rate,
             sample_violations=tuple(samples),
         )
+
+    def to_dict(self) -> dict[str, Any]:
+        """Return a JSON-serializable summary of this contract's configuration."""
+        return {
+            "name": self.name,
+            "version": self.version,
+            "min_rows": self.min_rows,
+            "unique_keys": list(self.unique_keys),
+            "non_null_fields": list(self.non_null_fields),
+            "fields": sorted(self.schema.fields.keys()),
+        }
