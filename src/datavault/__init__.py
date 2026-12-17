@@ -240,3 +240,75 @@ __all__ = [
     "window_aggregate",
     "write_sqlite_batches",
 ]
+
+from datavault.adapters import from_columns, to_columns  # noqa: E402
+from datavault.aggregate import pivot_counts, rollup_counts  # noqa: E402
+from datavault.airports import airport_by_iata, airport_by_ident, filter_airports  # noqa: E402
+from datavault.audit import AuditLog  # noqa: E402
+from datavault.checksum import require_checksum, sha256_bytes, verify_sha256_bytes  # noqa: E402
+from datavault.coerce import coerce_stream  # noqa: E402
+from datavault.db import count_sqlite_rows, sqlite_transaction, table_exists  # noqa: E402
+from datavault.flatten import flatten_records, unflatten_records  # noqa: E402
+from datavault.formats import detect_format, read_records, write_records  # noqa: E402
+from datavault.infer import infer_schema_with_constraints  # noqa: E402
+from datavault.joins import anti_join, semi_join  # noqa: E402
+from datavault.locales import canonicalize_locale_tag, is_valid_locale_tag  # noqa: E402
+from datavault.lookup_cache import BoundedCache  # noqa: E402
+from datavault.metrics import MetricsCollector  # noqa: E402
+from datavault.migration import cast_field  # noqa: E402
+from datavault.openapi import to_openapi_schema  # noqa: E402
+from datavault.paths import delete_path, has_path  # noqa: E402
+from datavault.profiling import value_distribution  # noqa: E402
+from datavault.provenance import build_provenance_manifest  # noqa: E402
+from datavault.query import count_records, distinct_values  # noqa: E402
+from datavault.rate_limit import TokenBucket  # noqa: E402
+from datavault.reconcile import reconcile_to_dict  # noqa: E402
+from datavault.references import dataset_by_name, search_references  # noqa: E402
+from datavault.retry import retry_with_backoff  # noqa: E402
+from datavault.timezones import timezone_groups, timezone_links  # noqa: E402
+
+__all__ = [
+    *__all__,
+    "AuditLog",
+    "BoundedCache",
+    "MetricsCollector",
+    "TokenBucket",
+    "airport_by_iata",
+    "airport_by_ident",
+    "anti_join",
+    "build_provenance_manifest",
+    "canonicalize_locale_tag",
+    "cast_field",
+    "coerce_stream",
+    "count_records",
+    "count_sqlite_rows",
+    "dataset_by_name",
+    "delete_path",
+    "detect_format",
+    "distinct_values",
+    "filter_airports",
+    "flatten_records",
+    "from_columns",
+    "has_path",
+    "infer_schema_with_constraints",
+    "is_valid_locale_tag",
+    "pivot_counts",
+    "read_records",
+    "reconcile_to_dict",
+    "require_checksum",
+    "retry_with_backoff",
+    "rollup_counts",
+    "search_references",
+    "semi_join",
+    "sha256_bytes",
+    "sqlite_transaction",
+    "table_exists",
+    "timezone_groups",
+    "timezone_links",
+    "to_columns",
+    "to_openapi_schema",
+    "unflatten_records",
+    "value_distribution",
+    "verify_sha256_bytes",
+    "write_records",
+]
