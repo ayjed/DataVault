@@ -109,3 +109,34 @@ __all__ = [
     "to_json_schema",
     "to_jsonable",
 ]
+
+from datavault.compatibility import format_compatibility_report  # noqa: E402
+from datavault.contracts import DataContract  # noqa: E402
+from datavault.infer import infer_schema  # noqa: E402
+from datavault.lineage import LineageGraph  # noqa: E402
+from datavault.locales import locale_fallback_chain  # noqa: E402
+from datavault.migration import SchemaMigrator  # noqa: E402
+from datavault.pipeline import Pipeline  # noqa: E402
+from datavault.profiling import profile_records  # noqa: E402
+from datavault.quality import check_dataset_quality  # noqa: E402
+from datavault.reconcile import reconcile_datasets  # noqa: E402
+from datavault.relational import validate_foreign_keys  # noqa: E402
+from datavault.summary import summarize_dataset  # noqa: E402
+from datavault.versioning import SnapshotStore  # noqa: E402
+
+__all__ = [
+    *__all__,
+    "DataContract",
+    "LineageGraph",
+    "Pipeline",
+    "SchemaMigrator",
+    "SnapshotStore",
+    "check_dataset_quality",
+    "format_compatibility_report",
+    "infer_schema",
+    "locale_fallback_chain",
+    "profile_records",
+    "reconcile_datasets",
+    "summarize_dataset",
+    "validate_foreign_keys",
+]
