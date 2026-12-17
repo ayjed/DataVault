@@ -236,3 +236,17 @@ def _prefix_changes(changes: Sequence[SchemaChange], prefix: str) -> list[Schema
         SchemaChange(prefix + change.path, change.kind, change.breaking, change.message)
         for change in changes
     ]
+
+
+def format_compatibility_report(changes: tuple[SchemaChange, ...] | list[SchemaChange]) -> str:
+    """Format schema comparison changes into a human-readable summary."""
+    breaking = [c for c in changes if c.breaking]
+    safe = [c for c in changes if not c.breaking]
+    lines: list[str] = []
+    if breaking:
+        lines.append(f"Breaking changes ({len(breaking)}):")
+        lines.extend(f"  - [{c.path}] {c.kind}: {c.message}" for c in breaking)
+    if safe:
+        lines.append(f"Non-breaking changes ({len(safe)}):")
+        lines.extend(f"  - [{c.path}] {c.kind}: {c.message}" for c in safe)
+    return "\n".join(lines) if lines else "No schema changes."
