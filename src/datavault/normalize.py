@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone, tzinfo
 from decimal import (
@@ -282,3 +282,25 @@ def _normalize_nested(
             for index, item in enumerate(value)
         )
     return value
+
+
+def normalize_record_fields(
+    record: Mapping[str, Any],
+    *,
+    fields: Sequence[str],
+    form: NormalizationForm = "NFC",
+    strip: bool = True,
+    casefold: bool = False,
+) -> dict[str, Any]:
+    """Return a copy of ``record`` with string values in ``fields`` normalized."""
+    out = dict(record)
+    for field_name in fields:
+        val = out.get(field_name)
+        if isinstance(val, str):
+            out[field_name] = normalize_text(
+                val,
+                form=form,
+                strip=strip,
+                casefold=casefold,
+            )
+    return out
