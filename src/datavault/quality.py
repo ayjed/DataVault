@@ -1,0 +1,118 @@
+"""Data quality and integrity validation for record streams."""
+
+from __future__ import annotations
+
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass
+from typing import Any
+
+from datavault.schema import Schema
+
+
+@dataclass(frozen=True)
+class QualityIssue:
+    """Single data quality or integrity issue."""
+
+    row_index: int
+    code: str
+    field: str | None
+    message: str
+
+
+@dataclass(frozen=True)
+class DatasetQualityReport:
+    """Summary of dataset quality and integrity checks."""
+
+    total_rows: int
+    valid_rows: int
+    duplicate_key_count: int
+    null_violations: int
+    schema_violations: int
+    issues: tuple[QualityIssue, ...]
+
+    @property
+    def passed(self) -> bool:
+        """Return True when no quality issues were recorded."""
+        return not self.issues
+
+
+def check_dataset_quality(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    schema: Schema | None = None,
+    unique_keys: Sequence[str] = (),
+    non_null_fields: Sequence[str] = (),
+    max_issues: int = 1000,
+) -> DatasetQualityReport:
+    """Validate record streams for uniqueness, completeness, and schema conformance."""
+    seen_keys: set[tuple[Any, ...]] = set()
+    issues: list[QualityIssue] = []
+    total_rows = 0
+    valid_rows = 0
+    duplicate_key_count = 0
+    null_violations = 0
+    schema_violations = 0
+
+    for idx, record in enumerate(records):
+        total_rows += 1
+        row_ok = True
+
+        if unique_keys:
+            key = tuple(record.get(k) for k in unique_keys)
+            if key in seen_keys:
+                duplicate_key_count += 1
+                row_ok = False
+                if len(issues) < max_issues:
+                    issues.append(
+                        QualityIssue(
+                            row_index=idx,
+                            code="duplicate_key",
+                            field=",".join(unique_keys),
+                            message=f"duplicate key {key!r}",
+                        )
+                    )
+            else:
+                seen_keys.add(key)
+
+        for field_name in non_null_fields:
+            if record.get(field_name) is None:
+                null_violations += 1
+                row_ok = False
+                if len(issues) < max_issues:
+                    issues.append(
+                        QualityIssue(
+                            row_index=idx,
+                            code="null_value",
+                            field=field_name,
+                            message=f"field {field_name!r} is null or missing",
+                        )
+                    )
+
+        if schema is not None:
+            errors = schema.validate(record)
+            if errors:
+                schema_violations += len(errors)
+                row_ok = False
+                for err in errors:
+                    if len(issues) >= max_issues:
+                        break
+                    issues.append(
+                        QualityIssue(
+                            row_index=idx,
+                            code=err.code,
+                            field=err.path,
+                            message=err.message,
+                        )
+                    )
+
+        if row_ok:
+            valid_rows += 1
+
+    return DatasetQualityReport(
+        total_rows=total_rows,
+        valid_rows=valid_rows,
+        duplicate_key_count=duplicate_key_count,
+        null_violations=null_violations,
+        schema_violations=schema_violations,
+        issues=tuple(issues),
+    )
