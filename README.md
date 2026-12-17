@@ -75,3 +75,15 @@ mypy src/datavault
 ```
 
 MIT licensed. See the [development backlog](ROADMAP.md) and [changelog](CHANGELOG.md).
+
+## CLI Usage
+
+```bash
+python -m datavault.cli infer data.jsonl
+python -m datavault.cli profile data.jsonl
+python -m datavault.cli summary data.jsonl
+python -m datavault.cli validate data.jsonl --schema schema.json
+python -m datavault.cli mask data.jsonl --rule email=partial_email
+python -m datavault.cli reconcile left.jsonl right.jsonl --key id
+python -m datavault.cli convert data.ndjson data.json
+```
