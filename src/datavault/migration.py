@@ -71,3 +71,35 @@ class SchemaMigrator:
         """Lazily migrate a stream of records."""
         for rec in records:
             yield self.migrate_record(rec, from_version=from_version, to_version=to_version)
+
+
+def rename_field(old_name: str, new_name: str) -> Callable[[dict[str, Any]], dict[str, Any]]:
+    """Return a migration transform that renames ``old_name`` to ``new_name``."""
+
+    def _transform(record: dict[str, Any]) -> dict[str, Any]:
+        out = dict(record)
+        if old_name in out:
+            out[new_name] = out.pop(old_name)
+        return out
+
+    return _transform
+
+
+def drop_field(name: str) -> Callable[[dict[str, Any]], dict[str, Any]]:
+    """Return a migration transform that removes ``name`` if present."""
+
+    def _transform(record: dict[str, Any]) -> dict[str, Any]:
+        return {k: v for k, v in record.items() if k != name}
+
+    return _transform
+
+
+def add_default(name: str, value: Any) -> Callable[[dict[str, Any]], dict[str, Any]]:
+    """Return a migration transform that sets ``name`` to ``value`` if missing."""
+
+    def _transform(record: dict[str, Any]) -> dict[str, Any]:
+        out = dict(record)
+        out.setdefault(name, value)
+        return out
+
+    return _transform

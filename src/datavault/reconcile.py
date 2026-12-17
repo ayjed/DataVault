@@ -79,3 +79,18 @@ def reconcile_datasets(
         changed=tuple(changed),
         unchanged_count=unchanged_count,
     )
+
+
+def reconcile_to_markdown(report: ReconciliationReport) -> str:
+    """Render a ReconciliationReport as a concise Markdown summary."""
+    if report.is_identical:
+        return "Datasets are identical."
+    lines = [
+        "| Metric | Count |",
+        "| --- | ---: |",
+        f"| Unchanged | {report.unchanged_count} |",
+        f"| Only Left | {len(report.only_left)} |",
+        f"| Only Right | {len(report.only_right)} |",
+        f"| Changed | {len(report.changed)} |",
+    ]
+    return "\n".join(lines)

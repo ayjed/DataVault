@@ -24,3 +24,14 @@ def test_reconcile_datasets() -> None:
     assert len(report.changed) == 1
     assert report.changed[0].key == (2,)
     assert report.changed[0].changes[0].field == "name"
+
+
+def test_reconcile_to_markdown() -> None:
+    from datavault.reconcile import reconcile_to_markdown
+
+    identical = reconcile_datasets([{"id": 1}], [{"id": 1}], key="id")
+    assert reconcile_to_markdown(identical) == "Datasets are identical."
+
+    diff = reconcile_datasets([{"id": 1, "v": "a"}], [{"id": 1, "v": "b"}], key="id")
+    md = reconcile_to_markdown(diff)
+    assert "| Changed | 1 |" in md
