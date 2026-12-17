@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Iterable, Mapping
+import sqlite3
+from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
+
+from datavault.db import _validate_ident
 
 
 def write_ndjson_chunks(
@@ -39,3 +42,35 @@ def write_ndjson_chunks(
         paths.append(p)
 
     return paths
+
+
+def write_sqlite_batches(
+    conn: sqlite3.Connection,
+    table: str,
+    records: Iterable[Mapping[str, Any]],
+    *,
+    columns: Sequence[str],
+    batch_size: int = 500,
+) -> int:
+    """Insert ``records`` into ``table`` in bounded-memory SQLite batches."""
+    if batch_size <= 0:
+        raise ValueError("batch_size must be positive")
+    table_sql = _validate_ident(table)
+    col_tuple = tuple(columns)
+    cols_sql = ", ".join(_validate_ident(c) for c in col_tuple)
+    placeholders = ", ".join("?" for _ in col_tuple)
+    sql = f"INSERT INTO {table_sql} ({cols_sql}) VALUES ({placeholders})"
+
+    total = 0
+    buf: list[tuple[Any, ...]] = []
+    for rec in records:
+        buf.append(tuple(rec.get(c) for c in col_tuple))
+        if len(buf) >= batch_size:
+            conn.executemany(sql, buf)
+            total += len(buf)
+            buf.clear()
+    if buf:
+        conn.executemany(sql, buf)
+        total += len(buf)
+    conn.commit()
+    return total
