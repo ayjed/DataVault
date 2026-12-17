@@ -86,4 +86,15 @@ python -m datavault.cli validate data.jsonl --schema schema.json
 python -m datavault.cli mask data.jsonl --rule email=partial_email
 python -m datavault.cli reconcile left.jsonl right.jsonl --key id
 python -m datavault.cli convert data.ndjson data.json
+python -m datavault.cli convert data.csv data.ndjson
 ```
+
+## Extended Capabilities
+
+- **Validation & Contracts**: `Schema.iter_validate`, `Schema.validate_many`, `builtin_validators`, `DataContract.validate_batch`, `is_backward_compatible`, `compatibility_to_dict`.
+- **Reference Datasets**: `list_territories`, `list_languages`, `list_currencies`, `resolve_cldr_alias`, `is_valid_timezone`, `canonical_timezone`, `list_timezones`, `parse_locale_tag`, `match_locale`.
+- **Interoperability**: `iter_ndjson_with_meta`, `convert_record`, `dataset_to_markdown`, `profile_to_markdown`.
+- **Analytics & Quality**: `numeric_summary`, `top_k_values`, `detect_iqr_anomalies`, `pearson_correlation`, `compare_summaries`, `field_quality_scores`.
+- **Streaming**: `Pipeline.take`, `Pipeline.skip`, `Pipeline.tap`, `window_aggregate`, `iter_every_nth`, `bernoulli_sample`, `chunk_records`, `round_robin_partition`.
+- **SQLite Integration**: `create_sqlite_table_from_schema`, `iter_sqlite_table`, `upsert_sqlite_table`, `query_sqlite_table`, `write_sqlite_batches`, `validate_sqlite_foreign_keys`, `apply_cdc_to_sqlite`.
+- **Security & Config**: `is_safe_http_url`, `sanitize_filename`, `safe_join`, `pseudonymize_value`, `redact_secrets`, `SecretStr`, `require_env`, `get_env_int`, `get_env_bool`.
