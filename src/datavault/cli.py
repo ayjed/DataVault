@@ -9,6 +9,16 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from datavault.infer import infer_schema
+from datavault.interchange import (
+    iter_csv,
+    iter_json,
+    iter_ndjson,
+    iter_tsv,
+    write_csv,
+    write_json,
+    write_ndjson,
+    write_tsv,
+)
 from datavault.jsonschema import from_json_schema, to_json_schema
 from datavault.masking import mask_records
 from datavault.profiling import profile_records
@@ -109,14 +119,27 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(json.dumps(masked, separators=(",", ":")))
         return 0
     if args.command == "convert":
-        if args.src.suffix == ".ndjson":
-            rows = _load_jsonl(args.src)
-            args.dst.write_text(json.dumps(rows, indent=2), encoding="utf-8")
+        src_ext = args.src.suffix.lower()
+        dst_ext = args.dst.suffix.lower()
+        if src_ext == ".csv":
+            rows = [dict(r) for r in iter_csv(args.src)]
+        elif src_ext == ".tsv":
+            rows = [dict(r) for r in iter_tsv(args.src)]
+        elif src_ext == ".ndjson":
+            rows = [dict(r) for r in iter_ndjson(args.src)]
         else:
-            data = json.loads(args.src.read_text(encoding="utf-8"))
-            with args.dst.open("w", encoding="utf-8", newline="\n") as handle:
-                for row in data:
-                    handle.write(json.dumps(row, separators=(",", ":")) + "\n")
+            rows = [dict(r) for r in iter_json(args.src)]
+
+        if dst_ext == ".ndjson":
+            write_ndjson(rows, args.dst)
+        elif dst_ext in {".csv", ".tsv"}:
+            cols = list(rows[0].keys()) if rows else []
+            if dst_ext == ".csv":
+                write_csv(rows, args.dst, columns=cols)
+            else:
+                write_tsv(rows, args.dst, columns=cols)
+        else:
+            write_json(rows, args.dst)
         return 0
     return 1  # pragma: no cover
 
