@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from collections.abc import Iterable, Iterator, Mapping
 from typing import Any
 
@@ -45,4 +46,21 @@ def round_robin_partition(
     buckets: tuple[list[dict[str, Any]], ...] = tuple([] for _ in range(num_buckets))
     for idx, rec in enumerate(records):
         buckets[idx % num_buckets].append(dict(rec))
+    return buckets
+
+
+def hash_partition(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    key: str,
+    num_buckets: int,
+) -> tuple[list[dict[str, Any]], ...]:
+    """Deterministically shard ``records`` into ``num_buckets`` by SHA-256 of ``key``."""
+    if num_buckets <= 0:
+        raise ValueError("num_buckets must be positive")
+    buckets: tuple[list[dict[str, Any]], ...] = tuple([] for _ in range(num_buckets))
+    for rec in records:
+        raw = str(rec.get(key, "")).encode("utf-8")
+        bucket_idx = int.from_bytes(hashlib.sha256(raw).digest()[:8], "big") % num_buckets
+        buckets[bucket_idx].append(dict(rec))
     return buckets

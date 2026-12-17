@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+from collections import deque
 from collections.abc import Iterable, Iterator, Mapping
 from typing import Any
 
@@ -80,3 +81,23 @@ def bernoulli_sample(
     for rec in records:
         if rng.random() < probability:
             yield dict(rec)
+
+
+def head_and_tail(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    head: int = 5,
+    tail: int = 5,
+) -> dict[str, list[dict[str, Any]]]:
+    """Return bounded-memory ``head`` and ``tail`` slices of a record stream."""
+    if head < 0 or tail < 0:
+        raise ValueError("head and tail must be non-negative")
+    head_rows: list[dict[str, Any]] = []
+    tail_buf: deque[dict[str, Any]] = deque(maxlen=tail)
+    for rec in records:
+        item = dict(rec)
+        if len(head_rows) < head:
+            head_rows.append(item)
+        if tail > 0:
+            tail_buf.append(item)
+    return {"head": head_rows, "tail": list(tail_buf)}

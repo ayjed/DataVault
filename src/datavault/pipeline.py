@@ -151,6 +151,27 @@ class Pipeline:
 
         return self._append(_step)
 
+    def drop(self, fields: Sequence[str]) -> Pipeline:
+        """Remove ``fields`` from each record in the stream."""
+        drop_set = set(fields)
+
+        def _step(records: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:
+            for rec in records:
+                yield {k: v for k, v in rec.items() if k not in drop_set}
+
+        return self._append(_step)
+
+    def enumerate_rows(self, *, field: str = "row_index", start: int = 0) -> Pipeline:
+        """Attach a sequential integer index under ``field`` to each record."""
+
+        def _step(records: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:
+            for idx, rec in enumerate(records, start=start):
+                out = dict(rec)
+                out[field] = idx
+                yield out
+
+        return self._append(_step)
+
     def run(self, records: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:
         """Execute the pipeline lazily over ``records``."""
         stream: Iterable[Mapping[str, Any]] = records
