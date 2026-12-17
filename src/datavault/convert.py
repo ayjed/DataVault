@@ -297,3 +297,12 @@ def convert_record(record: Mapping[str, Any], schema: Any) -> dict[str, Any]:
             field_path = f"/{escape_token(str(key))}{exc.path}"
             raise ConversionError(value, field_path, str(exc)) from exc
     return converted
+
+
+def is_jsonable(value: Any) -> bool:
+    """Return True if ``value`` can be converted by :func:`to_jsonable` without error."""
+    try:
+        to_jsonable(value)
+    except (ConversionError, TypeError, ValueError):
+        return False
+    return True

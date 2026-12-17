@@ -62,6 +62,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_convert.add_argument("src", type=Path)
     p_convert.add_argument("dst", type=Path)
 
+    p_hash = sub.add_parser("hash", help="Compute streaming SHA-256 checksum of a file")
+    p_hash.add_argument("path", type=Path)
+
     args = parser.parse_args(argv)
 
     if args.command == "infer":
@@ -140,6 +143,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                 write_tsv(rows, args.dst, columns=cols)
         else:
             write_json(rows, args.dst)
+        return 0
+    if args.command == "hash":
+        from datavault.checksum import stream_sha256
+
+        digest = stream_sha256(args.path)
+        size = args.path.stat().st_size
+        print(json.dumps({"path": str(args.path), "bytes": size, "sha256": digest}, indent=2))
         return 0
     return 1  # pragma: no cover
 
