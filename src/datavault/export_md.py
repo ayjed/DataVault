@@ -23,3 +23,37 @@ def records_to_markdown(
         cells = [str(row.get(c, "")).replace("|", "\\|") for c in cols]
         lines.append("| " + " | ".join(cells) + " |")
     return "\n".join(lines)
+
+
+def dataset_to_markdown(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    title: str | None = None,
+    columns: Sequence[str] | None = None,
+) -> str:
+    """Render ``records`` with an optional Markdown heading."""
+    table = records_to_markdown(records, columns=columns)
+    if not title:
+        return table
+    return f"## {title}\n\n{table}" if table else f"## {title}"
+
+
+def profile_to_markdown(profile: Any) -> str:
+    """Render a ``DatasetProfile`` as a Markdown summary table."""
+    rows = [
+        {
+            "field": name,
+            "total": fp.total_count,
+            "non_null": fp.non_null_count,
+            "nulls": fp.null_count,
+            "distinct": fp.distinct_count,
+            "min": fp.min_value if fp.min_value is not None else "",
+            "max": fp.max_value if fp.max_value is not None else "",
+        }
+        for name, fp in profile.fields.items()
+    ]
+    return dataset_to_markdown(
+        rows,
+        title=f"Dataset Profile ({profile.row_count} rows)",
+        columns=("field", "total", "non_null", "nulls", "distinct", "min", "max"),
+    )
