@@ -15,7 +15,7 @@ _GRANDFATHERED = {
 }
 
 
-def normalize_locale_tag(tag: str) -> str:
+def _normalize_locale_syntax(tag: str) -> str:
     """Validate a BCP 47 tag and apply conventional subtag casing.
 
     This performs syntax normalization only. It does not resolve deprecated
@@ -120,3 +120,35 @@ def normalize_locale_tag(tag: str) -> str:
     if index != len(subtags):
         raise ValueError(f"invalid BCP 47 locale tag: {tag!r}")
     return "-".join(normalized)
+
+
+def normalize_locale_tag(tag: str, *, resolve_deprecated: bool = False) -> str:
+    """Normalize BCP 47 syntax, optionally resolving unambiguous CLDR aliases.
+
+    Alias resolution is opt-in and applies only CLDR aliases marked
+    ``deprecated``. Ambiguous aliases raise an error instead of selecting a
+    replacement. Other alias reasons, likely-subtag expansion, and locale
+    fallback are intentionally left to callers.
+    """
+    normalized = _normalize_locale_syntax(tag)
+    if not resolve_deprecated:
+        return normalized
+
+    from .references import cldr_alias
+
+    for _ in range(8):
+        alias = cldr_alias("language", normalized)
+        full_tag = alias is not None and alias.reason == "deprecated"
+        separator = rest = ""
+        if not full_tag:
+            base, separator, rest = normalized.partition("-")
+            alias = cldr_alias("language", base)
+        if alias is None or alias.reason != "deprecated":
+            return normalized
+        if len(alias.replacements) != 1:
+            raise ValueError(f"deprecated locale alias {alias.code!r} has multiple replacements")
+        replacement = alias.replacements[0].replace("_", "-")
+        suffix = separator + rest if separator else ""
+        candidate = replacement if full_tag else replacement + suffix
+        normalized = _normalize_locale_syntax(candidate)
+    raise ValueError("too many deprecated locale aliases while normalizing tag")
