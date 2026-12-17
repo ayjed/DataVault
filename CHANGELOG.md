@@ -32,3 +32,10 @@
 - Add typed field and schema definitions for mapping records.
 - Validate nested objects and typed arrays with aggregated JSON Pointer issues.
 - Materialize deep-copied defaults without mutating input data.
+
+## Unreleased (DataVault Expansion)
+
+- Added streaming processing modules: `profiling`, `aggregate`, `pipeline`, `joins`, `sampling`, `window`, `partition`, `hashing`, `cdc`, `anomaly`.
+- Added schema & contract tooling: `infer`, `migration`, `contracts`, `compatibility.format_compatibility_report`, `env_config`.
+- Added interoperability & security modules: `formats` (TOML/XML/safe YAML), `adapters` (optional pandas/Polars/Arrow), `db` (SQLite), `sanitize` (CSV formula guard), `type_guards`, `url_safety`, `rate_limit`, `retry`, `checksum`, `batch_write`, `lookup_cache`.
+- Added `python -m datavault.cli` (`infer`, `profile`, `summary`, `reconcile`, `validate`, `mask`, `convert`).
