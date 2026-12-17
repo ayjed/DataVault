@@ -39,3 +39,10 @@
 - Added schema & contract tooling: `infer`, `migration`, `contracts`, `compatibility.format_compatibility_report`, `env_config`.
 - Added interoperability & security modules: `formats` (TOML/XML/safe YAML), `adapters` (optional pandas/Polars/Arrow), `db` (SQLite), `sanitize` (CSV formula guard), `type_guards`, `url_safety`, `rate_limit`, `retry`, `checksum`, `batch_write`, `lookup_cache`.
 - Added `python -m datavault.cli` (`infer`, `profile`, `summary`, `reconcile`, `validate`, `mask`, `convert`).
+- Added batch schema validation (`iter_validate`, `validate_many`, `RowValidationResult`), built-in reusable validators (`builtin_validators`), contract error-rate SLAs (`DataContract.validate_batch`), and compatibility helpers (`is_backward_compatible`, `breaking_changes`, `compatibility_to_dict`).
+- Expanded global reference helpers (`list_territories`, `list_languages`, `list_currencies`, `resolve_cldr_alias`, `is_valid_timezone`, `canonical_timezone`, `list_timezones`, `parse_locale_tag`, `match_locale`).
+- Added NDJSON line-number metadata (`iter_ndjson_with_meta`, `SourceRecord`), schema-guided `convert_record`, multi-format CLI `convert` (CSV/TSV/NDJSON/JSON), and Markdown exports (`dataset_to_markdown`, `profile_to_markdown`).
+- Added statistical & quality analytics (`numeric_summary`, `top_k_values`, `detect_iqr_anomalies`, `pearson_correlation`, `compare_summaries`, `field_quality_scores`).
+- Added streaming combinators and samplers (`Pipeline.take`/`skip`/`tap`, `window_aggregate`, `iter_every_nth`, `bernoulli_sample`, `chunk_records`, `round_robin_partition`).
+- Expanded SQLite integration (`create_sqlite_table_from_schema`, `iter_sqlite_table`, `upsert_sqlite_table`, `query_sqlite_table`, `write_sqlite_batches`, `validate_sqlite_foreign_keys`, `apply_cdc_to_sqlite`).
+- Hardened security helpers (`is_safe_http_url`, SSRF credential/reserved-IP checks, `sanitize_filename`, `safe_join`, `pseudonymize_value`, `redact_secrets`, `SecretStr`, `require_env`, `get_env_int`, `get_env_bool`).
