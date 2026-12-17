@@ -53,3 +53,26 @@ class LineageGraph:
             visited.append(curr)
             queue.extend(e.target for e in self._edges if e.source == curr)
         return visited
+
+    @property
+    def edges(self) -> tuple[LineageEdge, ...]:
+        """Return all recorded lineage edges."""
+        return tuple(self._edges)
+
+    def to_dict(self) -> dict[str, object]:
+        """Export the lineage graph as a JSON-serializable dictionary."""
+        nodes = sorted({e.source for e in self._edges} | {e.target for e in self._edges})
+        return {
+            "nodes": nodes,
+            "edges": [
+                {"source": e.source, "target": e.target, "operation": e.operation}
+                for e in self._edges
+            ],
+        }
+
+    def to_mermaid(self) -> str:
+        """Render the lineage graph as a Mermaid ``flowchart LR`` diagram."""
+        lines = ["flowchart LR"]
+        for edge in self._edges:
+            lines.append(f"  {edge.source} -->|{edge.operation}| {edge.target}")
+        return "\n".join(lines)
