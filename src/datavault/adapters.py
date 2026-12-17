@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import importlib
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 
 from datavault.schema import Schema
@@ -65,3 +65,29 @@ def from_arrow(table: Any) -> list[dict[str, Any]]:
     """Convert a pyarrow.Table to a list of record dicts."""
     _require_module("pyarrow", "arrow")
     return [dict(row) for row in table.to_pylist()]
+
+
+def to_columns(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    columns: Sequence[str] | None = None,
+    schema: Schema | None = None,
+) -> dict[str, list[Any]]:
+    """Convert row-oriented ``records`` into a columnar dictionary of lists."""
+    rows = _materialize_records(records, schema)
+    if not rows:
+        return {col: [] for col in (columns or ())}
+    cols = list(columns) if columns is not None else list(rows[0].keys())
+    return {col: [row.get(col) for row in rows] for col in cols}
+
+
+def from_columns(columns: Mapping[str, Sequence[Any]]) -> list[dict[str, Any]]:
+    """Convert a columnar mapping of equal-length sequences into row-oriented dicts."""
+    if not columns:
+        return []
+    lengths = {len(vals) for vals in columns.values()}
+    if len(lengths) != 1:
+        raise ValueError("all columns must have the same length")
+    row_count = next(iter(lengths))
+    keys = list(columns.keys())
+    return [{k: columns[k][i] for k in keys} for i in range(row_count)]
