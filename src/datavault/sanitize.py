@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -40,3 +40,17 @@ def safe_join(base_dir: str | Path, *parts: str) -> Path:
     if target != base and base not in target.parents:
         raise ValueError(f"path escapes base directory: {target}")
     return target
+
+
+_CONTROL_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+
+
+def strip_control_chars(text: str) -> str:
+    """Remove ASCII control characters while preserving tabs and newlines."""
+    return _CONTROL_CHARS.sub("", text)
+
+
+def sanitize_csv_records(records: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:
+    """Lazily sanitize a stream of records against CSV formula injection."""
+    for rec in records:
+        yield sanitize_csv_record(rec)
