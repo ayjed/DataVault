@@ -312,3 +312,59 @@ __all__ = [
     "verify_sha256_bytes",
     "write_records",
 ]
+
+from datavault.airports import summarize_airports  # noqa: E402
+from datavault.anomaly import filter_anomalies  # noqa: E402
+from datavault.batch_write import upsert_sqlite_batches  # noqa: E402
+from datavault.cdc import compute_cdc_events  # noqa: E402
+from datavault.convert import is_jsonable  # noqa: E402
+from datavault.db import delete_sqlite_rows, drop_sqlite_table  # noqa: E402
+from datavault.env_config import get_env_float  # noqa: E402
+from datavault.export_md import contract_to_markdown  # noqa: E402
+from datavault.hashing import dataset_hash  # noqa: E402
+from datavault.interchange import count_ndjson_records  # noqa: E402
+from datavault.jsonschema import validate_json_schema, validate_json_schema_flag  # noqa: E402
+from datavault.masking import mask_phone  # noqa: E402
+from datavault.normalize import normalize_record_fields  # noqa: E402
+from datavault.partition import hash_partition  # noqa: E402
+from datavault.provenance import format_manifest_diff  # noqa: E402
+from datavault.quality import assert_quality  # noqa: E402
+from datavault.references import verify_reference_integrity  # noqa: E402
+from datavault.relational import index_parent_keys  # noqa: E402
+from datavault.sampling import head_and_tail  # noqa: E402
+from datavault.sanitize import sanitize_csv_records, strip_control_chars  # noqa: E402
+from datavault.summary import numeric_fields  # noqa: E402
+from datavault.type_guards import assert_json_safe  # noqa: E402
+from datavault.url_safety import validate_download_url  # noqa: E402
+from datavault.window import session_window  # noqa: E402
+
+__all__ = [
+    *__all__,
+    "assert_json_safe",
+    "assert_quality",
+    "compute_cdc_events",
+    "contract_to_markdown",
+    "count_ndjson_records",
+    "dataset_hash",
+    "delete_sqlite_rows",
+    "drop_sqlite_table",
+    "filter_anomalies",
+    "format_manifest_diff",
+    "get_env_float",
+    "hash_partition",
+    "head_and_tail",
+    "index_parent_keys",
+    "is_jsonable",
+    "mask_phone",
+    "normalize_record_fields",
+    "numeric_fields",
+    "sanitize_csv_records",
+    "session_window",
+    "strip_control_chars",
+    "summarize_airports",
+    "upsert_sqlite_batches",
+    "validate_download_url",
+    "validate_json_schema",
+    "validate_json_schema_flag",
+    "verify_reference_integrity",
+]
