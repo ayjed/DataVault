@@ -1,0 +1,51 @@
+"""Deterministic reservoir and stratified sampling for record streams."""
+
+from __future__ import annotations
+
+import random
+from collections.abc import Iterable, Mapping
+from typing import Any
+
+
+def reservoir_sample(
+    records: Iterable[Mapping[str, Any]],
+    k: int,
+    *,
+    seed: int = 0,
+) -> list[dict[str, Any]]:
+    """Return a uniform random sample of up to ``k`` records using Algorithm R."""
+    if k < 0:
+        raise ValueError("k must be non-negative")
+    if k == 0:
+        return []
+    rng = random.Random(seed)
+    reservoir: list[dict[str, Any]] = []
+    for idx, rec in enumerate(records):
+        if idx < k:
+            reservoir.append(dict(rec))
+        else:
+            j = rng.randint(0, idx)
+            if j < k:
+                reservoir[j] = dict(rec)
+    return reservoir
+
+
+def stratified_sample(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    key: str,
+    per_group: int,
+) -> list[dict[str, Any]]:
+    """Return up to ``per_group`` records for each distinct value of ``key``."""
+    if per_group < 0:
+        raise ValueError("per_group must be non-negative")
+    buckets: dict[Any, list[dict[str, Any]]] = {}
+    for rec in records:
+        g = rec.get(key)
+        bucket = buckets.setdefault(g, [])
+        if len(bucket) < per_group:
+            bucket.append(dict(rec))
+    result: list[dict[str, Any]] = []
+    for bucket in buckets.values():
+        result.extend(bucket)
+    return result
