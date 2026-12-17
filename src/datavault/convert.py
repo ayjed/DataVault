@@ -275,3 +275,25 @@ def from_jsonable(value: Any, target_type: Any, *, bytes_encoding: str | None = 
         raise fail(item, path, f"no conversion is registered for target {expected!r}")
 
     return convert(value, target_type, "")
+
+
+def convert_record(record: Mapping[str, Any], schema: Any) -> dict[str, Any]:
+    """Convert raw JSON-like values in ``record`` to the Python types declared by ``schema``."""
+    if not isinstance(record, Mapping):
+        raise ConversionError(record, "", "expected a mapping record")
+    converted: dict[str, Any] = {}
+    for key, value in record.items():
+        spec = schema.fields.get(key)
+        if spec is None or value is None or spec.python_type is None:
+            converted[key] = value
+            continue
+        target = spec.python_type
+        if isinstance(target, tuple):
+            converted[key] = value
+            continue
+        try:
+            converted[key] = from_jsonable(value, target)
+        except ConversionError as exc:
+            field_path = f"/{escape_token(str(key))}{exc.path}"
+            raise ConversionError(value, field_path, str(exc)) from exc
+    return converted
