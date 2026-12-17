@@ -22,7 +22,7 @@ DataVault is a structured-data library, not a bundled copy of every public datas
 - [x] Provide typed date/time, decimal and binary constraints through explicit format handlers; avoid coercion during validation. Native schemas support temporal/decimal bounds, binary lengths, and non-coercive format assertions; JSON Schema format assertion remains opt-in.
 - [x] Add reusable validator registration with deterministic error codes and JSON Pointer escaping; custom callables are explicitly rejected by JSON Schema export.
 - [x] Provide deterministic aggregate validation by default and an opt-in first-error mode.
-- [ ] Compare schema versions and report breaking changes (removed fields, tightened constraints, incompatible type/enum edits) separately from safe additions.
+- [x] Compare schema versions and report breaking changes (removed fields, tightened constraints, incompatible type/enum edits) separately from safe additions.
 - [x] Add JSON Schema conformance fixtures and property-based edge tests without making a third-party runtime dependency mandatory.
 
 ## P0 — interoperable import, export and conversion
@@ -37,18 +37,18 @@ DataVault is a structured-data library, not a bundled copy of every public datas
 
 ## P1 — globally useful reference datasets
 
-- [ ] Establish a versioned dataset manifest and a `datavault.references` API that can identify dataset version, source, license, count and update date without network calls.
-- [ ] Bundle compact CLDR territory/currency/language identifiers and names with aliases; distinguish canonical codes, deprecated aliases and localized display names.
+- [x] Establish a versioned dataset manifest and a `datavault.references` API that can identify dataset version, source, license, count and update date without network calls.
+- [x] Bundle compact CLDR territory/currency/language identifiers and names with aliases; distinguish canonical codes, deprecated aliases and localized display names.
 - [x] Validate snapshot uniqueness, canonical timezone link targets, stable keys, expected record counts and upstream release metadata in automated regression tests.
-- [ ] Add locale-aware lookup without silently guessing locale fallback; expose deterministic fallback chains explicitly.
+- [x] Add locale-aware lookup without silently guessing locale fallback; expose deterministic fallback chains explicitly.
 - [x] Add an IANA time-zone name/link index, and clearly delegate offset/DST computation to the platform `zoneinfo` database.
-- [ ] Add optional OurAirports import for countries, regions and airports with provenance on every export, stable identifiers, and the non-authoritative-data warning.
+- [x] Add optional OurAirports import for countries, regions and airports with provenance on every export, stable identifiers, and the non-authoritative-data warning.
 - [ ] Add dataset update automation that creates a reviewable diff, never updates from a floating URL without recording the resolved version/hash.
 
 ## P1 — normalization and querying
 
 - [x] Add opt-in string normalization profiles for Unicode NFC/NFKC, trimming, whitespace folding and case folding; report key collisions and retain originals when requested.
-- [ ] Add identifier normalization for CLDR aliases and locale tags; never infer a country, currency or timezone from ambiguous free text.
+- [x] Add identifier normalization for CLDR aliases and locale tags; never infer a country, currency or timezone from ambiguous free text.
 - [x] Add explicit decimal/date/datetime normalization with timezone and rounding policies; reject lossy conversions unless the caller opts in.
 - [x] Add safe nested-path get/set and JSON Pointer helpers with missing-vs-null distinction.
 - [x] Add pure record filtering, stable multi-key sorting, projection, grouping and pagination over iterables; push down to an adapter when one is available.
@@ -58,7 +58,7 @@ DataVault is a structured-data library, not a bundled copy of every public datas
 ## P1 — trust, performance and maintenance
 
 - [x] Set resource limits for parser depth/record size where the underlying parser permits it; make limits explicit and configurable.
-- [ ] Preserve source row/line and column metadata through validation, conversion and export diagnostics.
+- [x] Preserve source row/line and column metadata through validation, conversion and export diagnostics.
 - [x] Benchmark representative small and large workloads; optimize from recorded results, not synthetic claims.
 - [ ] Verify determinism, locale independence where promised, Python 3.10–3.15 support, Windows/Linux behavior, strict typing, lint, build and package metadata.
 - [ ] Add source-license checks and generated-file freshness checks to CI; keep third-party notices next to their datasets.
