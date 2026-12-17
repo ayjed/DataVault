@@ -71,3 +71,26 @@ def window_aggregate(
             yield min(vals)
         else:
             yield max(vals)
+
+
+def session_window(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    timestamp_field: str,
+    gap: float | int,
+) -> Iterator[list[dict[str, Any]]]:
+    """Group ordered ``records`` into sessions separated by ``gap`` on ``timestamp_field``."""
+    if gap < 0:
+        raise ValueError("gap must be non-negative")
+    session: list[dict[str, Any]] = []
+    prev_ts: Any = None
+    for rec in records:
+        ts = rec.get(timestamp_field)
+        if session and prev_ts is not None and ts is not None and (ts - prev_ts) > gap:
+            yield session
+            session = []
+        session.append(dict(rec))
+        if ts is not None:
+            prev_ts = ts
+    if session:
+        yield session
