@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 import sqlite3
 from collections.abc import Iterable, Iterator, Mapping, Sequence
+from contextlib import contextmanager
 from typing import Any
 
 _IDENT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
@@ -171,3 +172,33 @@ def query_sqlite_table(
     cursor = conn.execute(sql, params)
     col_names = [desc[0] for desc in cursor.description]
     return [dict(zip(col_names, row, strict=True)) for row in cursor.fetchall()]
+
+
+@contextmanager
+def sqlite_transaction(conn: sqlite3.Connection) -> Iterator[sqlite3.Connection]:
+    """Execute SQLite operations inside an explicit transaction with rollback on error."""
+    conn.execute("BEGIN")
+    try:
+        yield conn
+    except BaseException:
+        conn.rollback()
+        raise
+    else:
+        conn.commit()
+
+
+def table_exists(conn: sqlite3.Connection, table: str) -> bool:
+    """Return True if ``table`` exists in ``conn``."""
+    _validate_ident(table)
+    row = conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?",
+        (table,),
+    ).fetchone()
+    return row is not None
+
+
+def count_sqlite_rows(conn: sqlite3.Connection, table: str) -> int:
+    """Return the exact row count of ``table``."""
+    table_sql = _validate_ident(table)
+    row = conn.execute(f"SELECT COUNT(*) FROM {table_sql}").fetchone()
+    return int(row[0]) if row is not None else 0
