@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
+from dataclasses import dataclass
 
 _ALPHA = re.compile(r"^[A-Za-z]+$")
 _ALNUM = re.compile(r"^[A-Za-z0-9]+$")
@@ -167,3 +169,62 @@ def locale_fallback_chain(tag: str) -> tuple[str, ...]:
     if "und" not in chain:
         chain.append("und")
     return tuple(chain)
+
+
+@dataclass(frozen=True, slots=True)
+class LocaleParts:
+    """Structured components of a normalized BCP 47 locale tag."""
+
+    language: str
+    script: str | None = None
+    region: str | None = None
+    variants: tuple[str, ...] = ()
+
+
+def parse_locale_tag(tag: str) -> LocaleParts:
+    """Parse and normalize a BCP 47 tag into its primary subtags."""
+    normalized = normalize_locale_tag(tag)
+    subtags = normalized.split("-")
+    language = subtags[0]
+    script: str | None = None
+    region: str | None = None
+    variants: list[str] = []
+    idx = 1
+    if idx < len(subtags) and len(subtags[idx]) == 4 and subtags[idx].isalpha():
+        script = subtags[idx]
+        idx += 1
+    if idx < len(subtags) and (
+        (len(subtags[idx]) == 2 and subtags[idx].isalpha())
+        or (len(subtags[idx]) == 3 and subtags[idx].isdigit())
+    ):
+        region = subtags[idx]
+        idx += 1
+    while idx < len(subtags):
+        part = subtags[idx]
+        if len(part) == 1:
+            break
+        variants.append(part)
+        idx += 1
+    return LocaleParts(
+        language=language,
+        script=script,
+        region=region,
+        variants=tuple(variants),
+    )
+
+
+def match_locale(
+    requested: str,
+    available: Sequence[str],
+    *,
+    default: str | None = None,
+) -> str | None:
+    """Find the best matching locale from ``available`` using deterministic fallback."""
+    available_map = {tag.casefold(): tag for tag in available}
+    for candidate in locale_fallback_chain(requested):
+        if candidate == "und":
+            continue
+        matched = available_map.get(candidate.casefold())
+        if matched is not None:
+            return matched
+    return default

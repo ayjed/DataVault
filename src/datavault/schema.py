@@ -5,7 +5,7 @@ import binascii
 import copy
 import math
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from dataclasses import field as dataclass_field
 from datetime import date, datetime, time
@@ -61,6 +61,20 @@ class ValidationIssue:
 
     def __str__(self) -> str:
         return f"{self.path or '/'}: {self.message}"
+
+
+@dataclass(frozen=True, slots=True)
+class RowValidationResult:
+    """Validation result for a single record in a stream or batch."""
+
+    row_index: int
+    source: str | None
+    issues: tuple[ValidationIssue, ...]
+
+    @property
+    def is_valid(self) -> bool:
+        """Return True when the record passed validation with no issues."""
+        return not self.issues
 
 
 class RecordValidationError(ValueError):
@@ -205,6 +219,31 @@ class Schema:
     def validate_flag(self, record: Any) -> dict[str, bool]:
         """Return the JSON Schema recommended flag output: ``{"valid": bool}``."""
         return {"valid": not self.validate(record, first_error=True)}
+
+    def iter_validate(
+        self,
+        records: Iterable[Any],
+        *,
+        first_error: bool = False,
+        source: str | None = None,
+    ) -> Iterator[RowValidationResult]:
+        """Lazily validate each record in ``records`` with row-index and source metadata."""
+        for index, record in enumerate(records):
+            yield RowValidationResult(
+                row_index=index,
+                source=source,
+                issues=self.validate(record, first_error=first_error),
+            )
+
+    def validate_many(
+        self,
+        records: Iterable[Any],
+        *,
+        first_error: bool = False,
+        source: str | None = None,
+    ) -> tuple[RowValidationResult, ...]:
+        """Validate all records in ``records`` and return immutable row results."""
+        return tuple(self.iter_validate(records, first_error=first_error, source=source))
 
     def load(self, record: Any, *, first_error: bool = False) -> dict[str, Any]:
         """Validate and return a new mapping with defaults materialized."""
