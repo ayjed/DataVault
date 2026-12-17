@@ -8,7 +8,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from datavault.db import _validate_ident
+from datavault.db import _validate_ident, upsert_sqlite_table
 
 
 def write_ndjson_chunks(
@@ -73,4 +73,32 @@ def write_sqlite_batches(
         conn.executemany(sql, buf)
         total += len(buf)
     conn.commit()
+    return total
+
+
+def upsert_sqlite_batches(
+    conn: sqlite3.Connection,
+    table: str,
+    records: Iterable[Mapping[str, Any]],
+    *,
+    columns: Sequence[str],
+    conflict_key: str,
+    batch_size: int = 500,
+) -> int:
+    """Upsert ``records`` into ``table`` in bounded-memory SQLite batches."""
+    if batch_size <= 0:
+        raise ValueError("batch_size must be positive")
+    total = 0
+    buf: list[Mapping[str, Any]] = []
+    for rec in records:
+        buf.append(rec)
+        if len(buf) >= batch_size:
+            total += upsert_sqlite_table(
+                conn, table, buf, columns=columns, conflict_key=conflict_key
+            )
+            buf.clear()
+    if buf:
+        total += upsert_sqlite_table(
+            conn, table, buf, columns=columns, conflict_key=conflict_key
+        )
     return total

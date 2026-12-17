@@ -80,3 +80,15 @@ def validate_sqlite_foreign_keys(
         )
         for rowid, fk_val in rows
     )
+
+
+def index_parent_keys(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    pk: str | Sequence[str],
+) -> frozenset[tuple[Any, ...]]:
+    """Build an immutable key index from ``records`` for repeated FK checks."""
+    pk_cols = (pk,) if isinstance(pk, str) else tuple(pk)
+    if not pk_cols:
+        raise ValueError("pk must not be empty")
+    return frozenset(tuple(rec.get(c) for c in pk_cols) for rec in records)

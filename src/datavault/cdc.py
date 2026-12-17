@@ -79,3 +79,27 @@ def apply_cdc_to_sqlite(
         )
     conn.commit()
     return {"upserted": upserted, "deleted": deleted}
+
+
+def compute_cdc_events(
+    before: Iterable[Mapping[str, Any]],
+    after: Iterable[Mapping[str, Any]],
+    *,
+    key: str,
+) -> list[dict[str, Any]]:
+    """Diff ``before`` and ``after`` snapshots into ordered insert/update/delete CDC events."""
+    before_map = {rec[key]: dict(rec) for rec in before}
+    after_map = {rec[key]: dict(rec) for rec in after}
+    events: list[dict[str, Any]] = []
+
+    for k, old_rec in before_map.items():
+        if k not in after_map:
+            events.append({"op": "delete", key: k})
+        elif after_map[k] != old_rec:
+            events.append({"op": "update", **after_map[k]})
+
+    for k, new_rec in after_map.items():
+        if k not in before_map:
+            events.append({"op": "insert", **new_rec})
+
+    return events

@@ -202,3 +202,40 @@ def count_sqlite_rows(conn: sqlite3.Connection, table: str) -> int:
     table_sql = _validate_ident(table)
     row = conn.execute(f"SELECT COUNT(*) FROM {table_sql}").fetchone()
     return int(row[0]) if row is not None else 0
+
+
+def delete_sqlite_rows(
+    conn: sqlite3.Connection,
+    table: str,
+    *,
+    where: Mapping[str, Any],
+) -> int:
+    """Delete rows matching parameterized equality ``where`` filters and return count."""
+    if not where:
+        raise ValueError("where filter must not be empty")
+    table_sql = _validate_ident(table)
+    clauses: list[str] = []
+    params: list[Any] = []
+    for col, val in where.items():
+        col_sql = _validate_ident(col)
+        if val is None:
+            clauses.append(f"{col_sql} IS NULL")
+        else:
+            clauses.append(f"{col_sql} = ?")
+            params.append(val)
+    cur = conn.execute(f"DELETE FROM {table_sql} WHERE {' AND '.join(clauses)}", params)
+    conn.commit()
+    return cur.rowcount
+
+
+def drop_sqlite_table(
+    conn: sqlite3.Connection,
+    table: str,
+    *,
+    if_exists: bool = True,
+) -> None:
+    """Drop ``table`` from ``conn`` after validating the identifier."""
+    table_sql = _validate_ident(table)
+    exists_sql = "IF EXISTS " if if_exists else ""
+    conn.execute(f"DROP TABLE {exists_sql}{table_sql}")
+    conn.commit()
