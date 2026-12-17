@@ -35,7 +35,7 @@ JSON Schema property `const` and `enum` constraints use JSON value equality, so 
 
 `cldr_alias("language", "iw")` returns CLDR's deprecated-code replacement, reason, version, and license. Territory, script, variant, subdivision, and time-zone aliases are also available. Multi-target aliases return every candidate; DataVault does not select one. Alias data comes from pinned CLDR 49 `supplementalMetadata.xml` and has its own content digest in `datasets()`.
 
-`normalize_locale_tag` validates BCP 47 syntax and normalizes subtag casing (for example, `EN-latn-us` becomes `en-Latn-US`). It does not resolve deprecated subtags or guess a region.
+`normalize_locale_tag` validates BCP 47 syntax and normalizes subtag casing (for example, `EN-latn-us` becomes `en-Latn-US`). Deprecated CLDR language aliases resolve only when `resolve_deprecated=True`; ambiguous aliases raise instead of guessing, and legacy aliases remain unchanged.
 
 `timezone("US/Eastern")` resolves an exact IANA time-zone identifier or link to its canonical name; `timezones()` lists all 344 zones and 253 links in tzdb 2026f. The compact public-domain snapshot contains names only. It does not contain offsets, daylight-saving rules, geographic boundaries, or a promise that the host's `zoneinfo` transition data is current. `datasets()` reports its source release, license, record count, and digest. See `tools/generate_iana_timezone_snapshot.py` for pinned source hashes.
 

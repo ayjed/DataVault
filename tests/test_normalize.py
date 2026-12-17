@@ -51,6 +51,9 @@ def test_locale_tag_normalization_rejects_malformed_tags(source: str) -> None:
 
 def test_locale_tag_normalization_does_not_resolve_deprecated_aliases() -> None:
     assert normalize_locale_tag("iw-IL") == "iw-IL"
+    assert normalize_locale_tag("iw-IL", resolve_deprecated=True) == "he-IL"
+    assert normalize_locale_tag("en-GB-oed", resolve_deprecated=True) == "en-GB-oxendict"
+    assert normalize_locale_tag("sh-RS", resolve_deprecated=True) == "sh-RS"
 
 
 def test_key_normalization_recurses_and_rejects_collisions() -> None:
