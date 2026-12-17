@@ -10,7 +10,6 @@ import pytest
 from datavault.jsonschema import from_json_schema as import_json_schema
 from datavault.jsonschema import to_json_schema as export_json_schema
 
-
 CONFORMANCE_FIXTURES: list[tuple[str, dict[str, Any], list[Any], list[Any]]] = [
     (
         "boolean_not_integer",
@@ -141,13 +140,21 @@ def test_json_schema_roundtrip_preserves_conformance() -> None:
 def test_property_based_integer_and_string_edge_cases() -> None:
     rng = random.Random(20261217)
     int_schema = import_json_schema(
-        {"type": "object", "properties": {"v": {"type": "integer", "minimum": -100, "maximum": 100}}, "required": ["v"]}
+        {
+            "type": "object",
+            "properties": {"v": {"type": "integer", "minimum": -100, "maximum": 100}},
+            "required": ["v"],
+        }
     )
     num_schema = import_json_schema(
         {"type": "object", "properties": {"v": {"type": "number"}}, "required": ["v"]}
     )
     str_schema = import_json_schema(
-        {"type": "object", "properties": {"v": {"type": "string", "minLength": 1, "maxLength": 12}}, "required": ["v"]}
+        {
+            "type": "object",
+            "properties": {"v": {"type": "string", "minLength": 1, "maxLength": 12}},
+            "required": ["v"],
+        }
     )
 
     for _ in range(100):
