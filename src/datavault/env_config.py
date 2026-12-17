@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import os
 from collections.abc import Mapping
 from typing import Any
@@ -99,3 +100,25 @@ def get_env_bool(
     if lowered in {"0", "false", "no", "off"}:
         return False
     raise ValueError(f"environment variable {name} must be a boolean")
+
+
+def get_env_float(
+    name: str,
+    *,
+    default: float | None = None,
+    environ: Mapping[str, str] | None = None,
+) -> float:
+    """Read a finite float environment variable with explicit validation."""
+    env = os.environ if environ is None else environ
+    raw = env.get(name)
+    if raw is None:
+        if default is not None:
+            return default
+        raise ValueError(f"missing required float environment variable: {name}")
+    try:
+        val = float(raw)
+    except ValueError as exc:
+        raise ValueError(f"environment variable {name} must be a float") from exc
+    if not math.isfinite(val):
+        raise ValueError(f"environment variable {name} must be finite")
+    return val
