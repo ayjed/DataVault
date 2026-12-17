@@ -1,0 +1,97 @@
+"""Composable lazy data transformation pipelines over record iterables."""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
+from typing import Any
+
+from datavault.aggregate import deduplicate_records
+from datavault.schema import Schema
+
+
+class Pipeline:
+    """Lazy, composable transformation pipeline for record streams."""
+
+    def __init__(
+        self,
+        steps: tuple[Callable[[Iterable[Mapping[str, Any]]], Iterator[dict[str, Any]]], ...] = (),
+    ) -> None:
+        self._steps = steps
+
+    def _append(
+        self,
+        step: Callable[[Iterable[Mapping[str, Any]]], Iterator[dict[str, Any]]],
+    ) -> Pipeline:
+        return Pipeline((*self._steps, step))
+
+    def filter(self, predicate: Callable[[Mapping[str, Any]], bool]) -> Pipeline:
+        """Keep only records matching ``predicate``."""
+
+        def _step(records: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:
+            for rec in records:
+                if predicate(rec):
+                    yield dict(rec)
+
+        return self._append(_step)
+
+    def map(self, transform: Callable[[Mapping[str, Any]], Mapping[str, Any]]) -> Pipeline:
+        """Transform each record using ``transform``."""
+
+        def _step(records: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:
+            for rec in records:
+                yield dict(transform(rec))
+
+        return self._append(_step)
+
+    def select(self, fields: Sequence[str]) -> Pipeline:
+        """Project only the specified ``fields`` from each record."""
+        field_tuple = tuple(fields)
+
+        def _step(records: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:
+            for rec in records:
+                yield {k: rec[k] for k in field_tuple if k in rec}
+
+        return self._append(_step)
+
+    def rename(self, mapping: Mapping[str, str]) -> Pipeline:
+        """Rename fields according to ``mapping``."""
+        rename_map = dict(mapping)
+
+        def _step(records: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:
+            for rec in records:
+                yield {rename_map.get(k, k): v for k, v in rec.items()}
+
+        return self._append(_step)
+
+    def deduplicate(self, *, keys: Sequence[str], max_keys: int | None = None) -> Pipeline:
+        """Deduplicate records by ``keys``."""
+        key_tuple = tuple(keys)
+
+        def _step(records: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:
+            return deduplicate_records(records, keys=key_tuple, max_keys=max_keys)
+
+        return self._append(_step)
+
+    def validate(self, schema: Schema) -> Pipeline:
+        """Validate each record against ``schema``, raising ValueError on failure."""
+
+        def _step(records: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:
+            for idx, rec in enumerate(records):
+                errors = schema.validate(rec)
+                if errors:
+                    raise ValueError(f"record {idx} failed validation: {errors[0].message}")
+                yield dict(rec)
+
+        return self._append(_step)
+
+    def run(self, records: Iterable[Mapping[str, Any]]) -> Iterator[dict[str, Any]]:
+        """Execute the pipeline lazily over ``records``."""
+        stream: Iterable[Mapping[str, Any]] = records
+        for step in self._steps:
+            stream = step(stream)
+        for rec in stream:
+            yield dict(rec)
+
+    def to_list(self, records: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
+        """Execute the pipeline and materialize results as a list."""
+        return list(self.run(records))
