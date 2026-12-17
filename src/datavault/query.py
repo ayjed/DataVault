@@ -126,3 +126,22 @@ def paginate(records: Iterable[Any], *, offset: int = 0, limit: int | None = Non
     if offset < 0 or (limit is not None and limit < 0):
         raise ValueError("offset and limit must be non-negative")
     return islice(records, offset, None if limit is None else offset + limit)
+
+
+def distinct_values(records: Iterable[Mapping[str, Any]], pointer: str) -> tuple[Any, ...]:
+    """Return distinct non-missing values at ``pointer`` in first-seen order."""
+    seen: list[Any] = []
+    seen_set: set[Any] = set()
+    for record in records:
+        val = get_path(record, pointer)
+        if val is MISSING:
+            continue
+        if val not in seen_set:
+            seen_set.add(val)
+            seen.append(val)
+    return tuple(seen)
+
+
+def count_records(records: Iterable[Mapping[str, Any]], *predicates: Predicate) -> int:
+    """Count records matching all ``predicates`` without materializing the stream."""
+    return sum(1 for _ in filter_records(records, *predicates))

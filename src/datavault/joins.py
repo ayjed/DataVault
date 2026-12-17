@@ -92,3 +92,41 @@ def stream_join(
                 target_key = f"{right_prefix}{rkey}" if rkey in merged else rkey
                 merged[target_key] = rval
             yield merged
+
+
+def anti_join(
+    left: Iterable[Mapping[str, Any]],
+    right: LookupIndex | Iterable[Mapping[str, Any]],
+    *,
+    on: str | Sequence[str],
+    max_right_entries: int | None = None,
+) -> Iterator[dict[str, Any]]:
+    """Yield ``left`` records that have no matching key in ``right``."""
+    index = (
+        right
+        if isinstance(right, LookupIndex)
+        else LookupIndex(right, on=on, max_entries=max_right_entries)
+    )
+    left_keys = (on,) if isinstance(on, str) else tuple(on)
+    for left_rec in left:
+        if not index.lookup(_extract_key(left_rec, left_keys)):
+            yield dict(left_rec)
+
+
+def semi_join(
+    left: Iterable[Mapping[str, Any]],
+    right: LookupIndex | Iterable[Mapping[str, Any]],
+    *,
+    on: str | Sequence[str],
+    max_right_entries: int | None = None,
+) -> Iterator[dict[str, Any]]:
+    """Yield ``left`` records that have at least one matching key in ``right``."""
+    index = (
+        right
+        if isinstance(right, LookupIndex)
+        else LookupIndex(right, on=on, max_entries=max_right_entries)
+    )
+    left_keys = (on,) if isinstance(on, str) else tuple(on)
+    for left_rec in left:
+        if index.lookup(_extract_key(left_rec, left_keys)):
+            yield dict(left_rec)
