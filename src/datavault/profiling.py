@@ -187,3 +187,22 @@ def top_k_values(
         if val is not None:
             counts[val] += 1
     return tuple(counts.most_common(k))
+
+
+def value_distribution(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    field: str,
+    normalize: bool = False,
+) -> dict[Any, int | float]:
+    """Compute counts (or relative frequencies if ``normalize=True``) for non-null values."""
+    counts: Counter[Any] = Counter()
+    total = 0
+    for rec in records:
+        val = rec.get(field)
+        if val is not None:
+            counts[val] += 1
+            total += 1
+    if not normalize or total == 0:
+        return dict(counts)
+    return {k: v / total for k, v in counts.items()}
