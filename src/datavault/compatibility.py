@@ -250,3 +250,34 @@ def format_compatibility_report(changes: tuple[SchemaChange, ...] | list[SchemaC
         lines.append(f"Non-breaking changes ({len(safe)}):")
         lines.extend(f"  - [{c.path}] {c.kind}: {c.message}" for c in safe)
     return "\n".join(lines) if lines else "No schema changes."
+
+
+def breaking_changes(previous: Schema, current: Schema) -> tuple[SchemaChange, ...]:
+    """Return only breaking changes between ``previous`` and ``current`` schemas."""
+    return tuple(change for change in compare_schemas(previous, current) if change.breaking)
+
+
+def is_backward_compatible(previous: Schema, current: Schema) -> bool:
+    """Return True when ``current`` has no breaking changes relative to ``previous``."""
+    return not breaking_changes(previous, current)
+
+
+def compatibility_to_dict(changes: Sequence[SchemaChange]) -> dict[str, Any]:
+    """Convert schema comparison changes into a JSON-serializable report dictionary."""
+    breaking = [c for c in changes if c.breaking]
+    non_breaking = [c for c in changes if not c.breaking]
+    return {
+        "backward_compatible": not breaking,
+        "total_changes": len(changes),
+        "breaking_count": len(breaking),
+        "non_breaking_count": len(non_breaking),
+        "changes": [
+            {
+                "path": c.path,
+                "kind": c.kind,
+                "breaking": c.breaking,
+                "message": c.message,
+            }
+            for c in changes
+        ],
+    }

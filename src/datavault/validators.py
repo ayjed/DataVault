@@ -39,6 +39,16 @@ class ValidatorRegistry(Mapping[str, Validator]):
         self._validators[name] = validator
         return validator
 
+    def unregister(self, name: str) -> Validator:
+        """Remove and return a registered validator by ``name``."""
+        if name not in self._validators:
+            raise KeyError(f"validator not registered: {name}")
+        return self._validators.pop(name)
+
+    def names(self) -> tuple[str, ...]:
+        """Return registered validator names in insertion order."""
+        return tuple(self._validators)
+
     def __getitem__(self, name: str) -> Validator:
         return self._validators[name]
 
@@ -47,3 +57,36 @@ class ValidatorRegistry(Mapping[str, Validator]):
 
     def __len__(self) -> int:
         return len(self._validators)
+
+
+def builtin_validators() -> ValidatorRegistry:
+    """Return a fresh registry populated with standard reusable field validators."""
+    from datavault.references import currency, territory
+
+    registry = ValidatorRegistry()
+    registry.register(
+        "non_empty_string",
+        lambda v: isinstance(v, str) and bool(v.strip()),
+        "must be a non-empty string",
+    )
+    registry.register(
+        "positive_number",
+        lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0,
+        "must be a positive number",
+    )
+    registry.register(
+        "percentage",
+        lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 100,
+        "must be a percentage between 0 and 100",
+    )
+    registry.register(
+        "iso_country_code",
+        lambda v: isinstance(v, str) and len(v) == 2 and territory(v) is not None,
+        "must be a valid CLDR territory code",
+    )
+    registry.register(
+        "iso_currency_code",
+        lambda v: isinstance(v, str) and len(v) == 3 and currency(v) is not None,
+        "must be a valid CLDR currency code",
+    )
+    return registry
