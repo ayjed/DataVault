@@ -42,3 +42,27 @@ def timezone(identifier: str) -> TimeZone | None:
     """Find an exact, case-sensitive IANA identifier or backward-compatible link."""
     canonical = _index().get(identifier)
     return TimeZone(identifier, canonical) if canonical is not None else None
+
+
+def is_valid_timezone(identifier: str) -> bool:
+    """Return True if ``identifier`` is a known IANA zone or link."""
+    return identifier in _index()
+
+
+def canonical_timezone(identifier: str) -> str | None:
+    """Resolve an IANA zone or link to its canonical identifier, or ``None``."""
+    return _index().get(identifier)
+
+
+def list_timezones(
+    *,
+    prefix: str | None = None,
+    include_links: bool = True,
+) -> tuple[TimeZone, ...]:
+    """Return bundled IANA timezones, optionally filtered by prefix or canonical-only."""
+    items = timezones()
+    if not include_links:
+        items = tuple(tz for tz in items if not tz.is_link)
+    if prefix is not None:
+        items = tuple(tz for tz in items if tz.identifier.startswith(prefix))
+    return items
