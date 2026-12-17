@@ -70,3 +70,16 @@ class SnapshotStore:
         from datavault.reconcile import reconcile_datasets
 
         return reconcile_datasets(self.load(v1), self.load(v2), key=key)
+
+    def latest_version(self) -> str | None:
+        """Return the latest stored snapshot version name, or ``None`` if empty."""
+        versions = self.list_versions()
+        return versions[-1] if versions else None
+
+    def delete_version(self, version: str) -> bool:
+        """Delete stored snapshot ``version`` if present and return whether it existed."""
+        target = self._root / f"{version}.jsonl"
+        if not target.is_file():
+            return False
+        target.unlink()
+        return True
