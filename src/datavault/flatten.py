@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from typing import Any
 
 
@@ -41,3 +41,23 @@ def unflatten_record(
             curr = nxt
         curr[parts[-1]] = val
     return root
+
+
+def flatten_records(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    sep: str = ".",
+) -> Iterator[dict[str, Any]]:
+    """Lazily flatten each record in ``records``."""
+    for rec in records:
+        yield flatten_record(rec, sep=sep)
+
+
+def unflatten_records(
+    records: Iterable[Mapping[str, Any]],
+    *,
+    sep: str = ".",
+) -> Iterator[dict[str, Any]]:
+    """Lazily unflatten each record in ``records``."""
+    for rec in records:
+        yield unflatten_record(rec, sep=sep)
