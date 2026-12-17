@@ -29,3 +29,26 @@ def check_max_depth(value: Any, *, max_depth: int = 32, _depth: int = 0) -> None
     elif isinstance(value, list):
         for item in value:
             check_max_depth(item, max_depth=max_depth, _depth=_depth + 1)
+
+
+def assert_json_safe(value: Any, *, max_depth: int = 32) -> None:
+    """Validate that ``value`` is bounded-depth, finite, and uses JSON-safe container types."""
+    check_max_depth(value, max_depth=max_depth)
+    assert_finite_numbers(value)
+
+    def _check_types(node: Any) -> None:
+        if node is None or isinstance(node, (bool, int, float, str)):
+            return
+        if isinstance(node, Mapping):
+            for k, v in node.items():
+                if not isinstance(k, str):
+                    raise TypeError(f"JSON object keys must be str, got {type(k).__name__}")
+                _check_types(v)
+            return
+        if isinstance(node, list):
+            for item in node:
+                _check_types(item)
+            return
+        raise TypeError(f"unsupported non-JSON type: {type(node).__name__}")
+
+    _check_types(value)
