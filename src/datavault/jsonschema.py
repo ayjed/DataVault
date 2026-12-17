@@ -362,3 +362,18 @@ def _check_keywords(document: Mapping[str, Any]) -> None:
     unsupported = set(document).difference(SUPPORTED)
     if unsupported:
         raise ValueError(f"unsupported JSON Schema keyword(s): {', '.join(sorted(unsupported))}")
+
+
+def validate_json_schema(
+    schema_doc: Mapping[str, Any],
+    instance: Any,
+    *,
+    first_error: bool = False,
+) -> tuple[Any, ...]:
+    """Compile ``schema_doc`` and validate ``instance``, returning validation issues."""
+    return from_json_schema(schema_doc).validate(instance, first_error=first_error)
+
+
+def validate_json_schema_flag(schema_doc: Mapping[str, Any], instance: Any) -> dict[str, bool]:
+    """Compile ``schema_doc`` and return JSON Schema 2020-12 flag output."""
+    return from_json_schema(schema_doc).validate_flag(instance)
