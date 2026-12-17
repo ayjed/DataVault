@@ -170,3 +170,44 @@ def load_ourairports(
     if sha256 is not None and digest.casefold() != sha256.casefold():
         raise ValueError("OurAirports file SHA-256 does not match the expected digest")
     return AirportSnapshot(file_path, retrieved_at, digest)
+
+
+def filter_airports(
+    snapshot: AirportSnapshot,
+    *,
+    country: str | None = None,
+    kind: str | None = None,
+    scheduled_only: bool = False,
+) -> Iterator[Airport]:
+    """Lazily filter ``snapshot.records()`` by country, airport type, or scheduled service."""
+    country_norm = country.upper() if country is not None else None
+    for airport in snapshot.records():
+        if country_norm is not None and (airport.country_code or "").upper() != country_norm:
+            continue
+        if kind is not None and airport.type != kind:
+            continue
+        if scheduled_only and not airport.scheduled_service:
+            continue
+        yield airport
+
+
+def airport_by_iata(snapshot: AirportSnapshot, iata_code: str) -> Airport | None:
+    """Find the first airport matching ``iata_code`` (case-insensitive) in ``snapshot``."""
+    target = iata_code.strip().upper()
+    if not target:
+        return None
+    for airport in snapshot.records():
+        if airport.iata_code and airport.iata_code.upper() == target:
+            return airport
+    return None
+
+
+def airport_by_ident(snapshot: AirportSnapshot, ident: str) -> Airport | None:
+    """Find the airport matching ``ident`` (case-insensitive) in ``snapshot``."""
+    target = ident.strip().upper()
+    if not target:
+        return None
+    for airport in snapshot.records():
+        if airport.ident.upper() == target:
+            return airport
+    return None
