@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import random
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from typing import Any
 
 
@@ -49,3 +49,34 @@ def stratified_sample(
     for bucket in buckets.values():
         result.extend(bucket)
     return result
+
+
+def iter_every_nth(
+    records: Iterable[Mapping[str, Any]],
+    n: int,
+    *,
+    offset: int = 0,
+) -> Iterator[dict[str, Any]]:
+    """Lazily yield every ``n``-th record starting at ``offset``."""
+    if n <= 0:
+        raise ValueError("n must be positive")
+    if offset < 0:
+        raise ValueError("offset must be non-negative")
+    for idx, rec in enumerate(records):
+        if idx >= offset and (idx - offset) % n == 0:
+            yield dict(rec)
+
+
+def bernoulli_sample(
+    records: Iterable[Mapping[str, Any]],
+    probability: float,
+    *,
+    seed: int = 0,
+) -> Iterator[dict[str, Any]]:
+    """Lazily yield each record independently with ``probability`` in ``[0, 1]``."""
+    if not 0.0 <= probability <= 1.0:
+        raise ValueError("probability must be between 0.0 and 1.0")
+    rng = random.Random(seed)
+    for rec in records:
+        if rng.random() < probability:
+            yield dict(rec)
