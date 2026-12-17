@@ -1,0 +1,58 @@
+"""Dataset versioning and local snapshot management."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+
+@dataclass(frozen=True)
+class SnapshotInfo:
+    """Metadata for a stored dataset snapshot."""
+
+    version: str
+    row_count: int
+    sha256: str
+    path: Path
+
+
+class SnapshotStore:
+    """File-backed versioned JSONL snapshot store."""
+
+    def __init__(self, root: Path) -> None:
+        self._root = Path(root)
+        self._root.mkdir(parents=True, exist_ok=True)
+
+    def save(self, version: str, records: Iterable[Mapping[str, Any]]) -> SnapshotInfo:
+        """Persist ``records`` as a versioned JSONL snapshot."""
+        target = self._root / f"{version}.jsonl"
+        digest = hashlib.sha256()
+        count = 0
+        with target.open("w", encoding="utf-8", newline="\n") as handle:
+            for rec in records:
+                line = json.dumps(dict(rec), sort_keys=True, separators=(",", ":")) + "\n"
+                handle.write(line)
+                digest.update(line.encode("utf-8"))
+                count += 1
+        return SnapshotInfo(
+            version=version,
+            row_count=count,
+            sha256=digest.hexdigest(),
+            path=target,
+        )
+
+    def load(self, version: str) -> list[dict[str, Any]]:
+        """Load all records from snapshot ``version``."""
+        target = self._root / f"{version}.jsonl"
+        if not target.is_file():
+            raise FileNotFoundError(f"snapshot {version!r} not found")
+        with target.open("r", encoding="utf-8") as handle:
+            return [json.loads(line) for line in handle if line.strip()]
+
+    def list_versions(self) -> list[str]:
+        """Return sorted list of stored snapshot version names."""
+        return sorted(p.stem for p in self._root.glob("*.jsonl"))
