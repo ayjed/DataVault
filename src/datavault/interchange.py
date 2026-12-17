@@ -10,6 +10,7 @@ import tempfile
 import threading
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
+from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, TextIO, cast
@@ -388,6 +389,54 @@ def iter_ndjson(
             except (_DuplicateKey, ValueError) as exc:
                 raise DataFormatError("NDJSON", str(exc), line=line_number) from exc
             yield _load_record(value, schema, "NDJSON", line_number)
+
+
+@dataclass(frozen=True, slots=True)
+class SourceRecord:
+    """Record paired with its 1-based row and physical line numbers."""
+
+    row_number: int
+    line_number: int
+    data: Mapping[str, Any]
+
+
+def iter_ndjson_with_meta(
+    source: Source,
+    *,
+    schema: Schema | None = None,
+    max_bytes: int | None = DEFAULT_MAX_BYTES,
+    max_record_bytes: int | None = DEFAULT_MAX_RECORD_BYTES,
+    max_depth: int | None = DEFAULT_MAX_DEPTH,
+) -> Iterator[SourceRecord]:
+    """Stream NDJSON records while preserving 1-based row and physical line numbers."""
+    _check_limit("max_bytes", max_bytes)
+    _check_limit("max_record_bytes", max_record_bytes)
+    _check_limit("max_depth", max_depth)
+    row_number = 0
+    with _read(source) as stream:
+        lines = _BoundedLines(stream, "NDJSON", max_bytes)
+        for raw in lines:
+            line_number = lines.line_number
+            if not raw.strip():
+                continue
+            if max_record_bytes is not None and len(raw.encode("utf-8")) > max_record_bytes:
+                raise DataFormatError("NDJSON", "record byte limit exceeded", line=line_number)
+            if max_depth is not None and _json_depth(raw) > max_depth:
+                raise DataFormatError("NDJSON", "maximum nesting depth exceeded", line=line_number)
+            try:
+                value = json.loads(raw, object_pairs_hook=_object, parse_constant=_reject_constant)
+            except json.JSONDecodeError as exc:
+                raise DataFormatError(
+                    "NDJSON", exc.msg, line=line_number, column=exc.colno
+                ) from exc
+            except (_DuplicateKey, ValueError) as exc:
+                raise DataFormatError("NDJSON", str(exc), line=line_number) from exc
+            row_number += 1
+            yield SourceRecord(
+                row_number=row_number,
+                line_number=line_number,
+                data=_load_record(value, schema, "NDJSON", line_number),
+            )
 
 
 def _convert_csv_value(
