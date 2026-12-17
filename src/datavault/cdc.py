@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+import sqlite3
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
+
+from datavault.db import _validate_ident, upsert_sqlite_table
 
 
 @dataclass(frozen=True)
@@ -35,3 +38,44 @@ def extract_incremental(
                 max_wm = wm
 
     return IncrementalBatch(records=tuple(selected), next_watermark=max_wm)
+
+
+def apply_cdc_to_sqlite(
+    conn: sqlite3.Connection,
+    table: str,
+    events: Iterable[Mapping[str, Any]],
+    *,
+    key_col: str,
+    columns: Sequence[str],
+) -> dict[str, int]:
+    """Apply CDC events (``op`` in ``upsert``/``delete``) to a SQLite table."""
+    table_sql = _validate_ident(table)
+    key_sql = _validate_ident(key_col)
+    upserted = 0
+    deleted = 0
+    to_upsert: list[Mapping[str, Any]] = []
+
+    for event in events:
+        op = str(event.get("op", "upsert")).lower()
+        if op in {"insert", "update", "upsert"}:
+            to_upsert.append(event)
+        elif op == "delete":
+            if to_upsert:
+                upserted += upsert_sqlite_table(
+                    conn, table, to_upsert, columns=columns, conflict_key=key_col
+                )
+                to_upsert.clear()
+            cur = conn.execute(
+                f"DELETE FROM {table_sql} WHERE {key_sql} = ?",
+                (event.get(key_col),),
+            )
+            deleted += cur.rowcount
+        else:
+            raise ValueError(f"unsupported CDC op: {op!r}")
+
+    if to_upsert:
+        upserted += upsert_sqlite_table(
+            conn, table, to_upsert, columns=columns, conflict_key=key_col
+        )
+    conn.commit()
+    return {"upserted": upserted, "deleted": deleted}
