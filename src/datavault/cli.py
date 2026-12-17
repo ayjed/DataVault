@@ -9,7 +9,8 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from datavault.infer import infer_schema
-from datavault.jsonschema import to_json_schema
+from datavault.jsonschema import from_json_schema, to_json_schema
+from datavault.masking import mask_records
 from datavault.profiling import profile_records
 from datavault.reconcile import reconcile_datasets
 from datavault.summary import summarize_dataset
@@ -38,6 +39,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_reconcile.add_argument("left", type=Path)
     p_reconcile.add_argument("right", type=Path)
     p_reconcile.add_argument("--key", required=True)
+
+    p_validate = sub.add_parser("validate", help="Validate a JSONL file against a JSON Schema")
+    p_validate.add_argument("path", type=Path)
+    p_validate.add_argument("--schema", type=Path, required=True)
+
+    p_mask = sub.add_parser("mask", help="Mask PII fields in a JSONL file")
+    p_mask.add_argument("path", type=Path)
+    p_mask.add_argument("--rule", action="append", default=[], help="field=mode")
 
     args = parser.parse_args(argv)
 
@@ -81,6 +90,19 @@ def main(argv: Sequence[str] | None = None) -> int:
                 indent=2,
             )
         )
+        return 0
+    if args.command == "validate":
+        rows = _load_jsonl(args.path)
+        schema_doc = json.loads(args.schema.read_text(encoding="utf-8"))
+        schema = from_json_schema(schema_doc)
+        invalid_count = sum(1 for r in rows if schema.validate(r))
+        print(json.dumps({"total": len(rows), "invalid": invalid_count}, indent=2))
+        return 0 if invalid_count == 0 else 1
+    if args.command == "mask":
+        rows = _load_jsonl(args.path)
+        rules = dict(item.split("=", 1) for item in args.rule if "=" in item)
+        for masked in mask_records(rows, rules=rules):
+            print(json.dumps(masked, separators=(",", ":")))
         return 0
     return 1  # pragma: no cover
 
