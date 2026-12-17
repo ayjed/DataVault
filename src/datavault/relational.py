@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import sqlite3
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
+
+from datavault.db import _validate_ident
 
 
 @dataclass(frozen=True)
@@ -46,3 +49,34 @@ def validate_foreign_keys(
                 )
             )
     return tuple(violations)
+
+
+def validate_sqlite_foreign_keys(
+    conn: sqlite3.Connection,
+    *,
+    child_table: str,
+    child_col: str,
+    parent_table: str,
+    parent_col: str,
+    allow_null: bool = True,
+) -> tuple[ForeignKeyViolation, ...]:
+    """Check referential integrity between two SQLite tables using a LEFT JOIN query."""
+    c_tbl = _validate_ident(child_table)
+    c_col = _validate_ident(child_col)
+    p_tbl = _validate_ident(parent_table)
+    p_col = _validate_ident(parent_col)
+    null_filter = f"c.{c_col} IS NOT NULL AND " if allow_null else ""
+    sql = (
+        f"SELECT c.rowid, c.{c_col} FROM {c_tbl} c "
+        f"LEFT JOIN {p_tbl} p ON c.{c_col} = p.{p_col} "
+        f"WHERE {null_filter}p.{p_col} IS NULL"
+    )
+    rows = conn.execute(sql).fetchall()
+    return tuple(
+        ForeignKeyViolation(
+            row_index=int(rowid),
+            fk_value=(fk_val,),
+            message=f"foreign key {(fk_val,)!r} not found in {parent_table}.{parent_col}",
+        )
+        for rowid, fk_val in rows
+    )

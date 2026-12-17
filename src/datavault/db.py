@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 import sqlite3
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from typing import Any
 
 _IDENT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
@@ -49,3 +49,125 @@ def write_sqlite_table(
     conn.executemany(sql, rows)
     conn.commit()
     return len(rows)
+
+
+def _sqlite_column_type(python_type: Any) -> str:
+    if python_type is bool or python_type is int:
+        return "INTEGER"
+    if python_type is float:
+        return "REAL"
+    if python_type is bytes:
+        return "BLOB"
+    return "TEXT"
+
+
+def create_sqlite_table_from_schema(
+    conn: sqlite3.Connection,
+    table: str,
+    schema: Any,
+    *,
+    primary_key: str | None = None,
+    if_not_exists: bool = True,
+) -> None:
+    """Create a SQLite table matching ``schema`` fields and optional primary key."""
+    table_sql = _validate_ident(table)
+    col_defs: list[str] = []
+    for name, spec in schema.fields.items():
+        col_sql = _validate_ident(name)
+        col_type = _sqlite_column_type(spec.python_type)
+        pk_clause = " PRIMARY KEY" if primary_key == name else ""
+        not_null = " NOT NULL" if (spec.required and not spec.nullable) else ""
+        col_defs.append(f"{col_sql} {col_type}{pk_clause}{not_null}")
+    exists_sql = "IF NOT EXISTS " if if_not_exists else ""
+    conn.execute(f"CREATE TABLE {exists_sql}{table_sql} ({', '.join(col_defs)})")
+    conn.commit()
+
+
+def iter_sqlite_table(
+    conn: sqlite3.Connection,
+    table: str,
+    *,
+    columns: Sequence[str] | None = None,
+    batch_size: int = 500,
+) -> Iterator[dict[str, Any]]:
+    """Stream rows from a SQLite table in bounded batches."""
+    if batch_size <= 0:
+        raise ValueError("batch_size must be positive")
+    table_sql = _validate_ident(table)
+    cols_sql = ", ".join(_validate_ident(c) for c in columns) if columns else "*"
+    cursor = conn.execute(f"SELECT {cols_sql} FROM {table_sql}")
+    col_names = [desc[0] for desc in cursor.description]
+    while True:
+        batch = cursor.fetchmany(batch_size)
+        if not batch:
+            break
+        for row in batch:
+            yield dict(zip(col_names, row, strict=True))
+
+
+def upsert_sqlite_table(
+    conn: sqlite3.Connection,
+    table: str,
+    records: Iterable[Mapping[str, Any]],
+    *,
+    columns: Sequence[str],
+    conflict_key: str,
+) -> int:
+    """Upsert records into a SQLite table using ``ON CONFLICT(conflict_key) DO UPDATE``."""
+    table_sql = _validate_ident(table)
+    key_sql = _validate_ident(conflict_key)
+    col_tuple = tuple(columns)
+    if conflict_key not in col_tuple:
+        raise ValueError("conflict_key must be included in columns")
+    cols_sql = ", ".join(_validate_ident(c) for c in col_tuple)
+    placeholders = ", ".join("?" for _ in col_tuple)
+    updates = ", ".join(
+        f"{_validate_ident(c)} = excluded.{_validate_ident(c)}"
+        for c in col_tuple
+        if c != conflict_key
+    )
+    conflict_action = f"DO UPDATE SET {updates}" if updates else "DO NOTHING"
+    sql = (
+        f"INSERT INTO {table_sql} ({cols_sql}) VALUES ({placeholders}) "
+        f"ON CONFLICT({key_sql}) {conflict_action}"
+    )
+    rows = [tuple(rec.get(c) for c in col_tuple) for rec in records]
+    if not rows:
+        return 0
+    conn.executemany(sql, rows)
+    conn.commit()
+    return len(rows)
+
+
+def query_sqlite_table(
+    conn: sqlite3.Connection,
+    table: str,
+    *,
+    where: Mapping[str, Any] | None = None,
+    columns: Sequence[str] | None = None,
+    limit: int | None = None,
+    offset: int = 0,
+) -> list[dict[str, Any]]:
+    """Query a SQLite table with parameterized equality filters and pagination."""
+    if offset < 0 or (limit is not None and limit < 0):
+        raise ValueError("limit and offset must be non-negative")
+    table_sql = _validate_ident(table)
+    cols_sql = ", ".join(_validate_ident(c) for c in columns) if columns else "*"
+    params: list[Any] = []
+    sql = f"SELECT {cols_sql} FROM {table_sql}"
+    if where:
+        clauses: list[str] = []
+        for col, val in where.items():
+            col_sql = _validate_ident(col)
+            if val is None:
+                clauses.append(f"{col_sql} IS NULL")
+            else:
+                clauses.append(f"{col_sql} = ?")
+                params.append(val)
+        sql += " WHERE " + " AND ".join(clauses)
+    if limit is not None:
+        sql += " LIMIT ? OFFSET ?"
+        params.extend((limit, offset))
+    cursor = conn.execute(sql, params)
+    col_names = [desc[0] for desc in cursor.description]
+    return [dict(zip(col_names, row, strict=True)) for row in cursor.fetchall()]
