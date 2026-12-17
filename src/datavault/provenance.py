@@ -106,3 +106,32 @@ def diff_manifests(
         new_sha256=str(new_sha) if new_sha is not None else None,
         record_count_delta=delta,
     )
+
+
+def build_provenance_manifest(
+    *,
+    source_url: str,
+    version: str,
+    retrieved_at: str,
+    license: str,
+    attribution: str,
+    artifact_path: Path | None = None,
+    sha256: str | None = None,
+    record_count: int | None = None,
+) -> dict[str, Any]:
+    """Construct and validate a dataset provenance manifest dictionary."""
+    resolved_sha = sha256 or (compute_file_sha256(artifact_path) if artifact_path else "")
+    manifest: dict[str, Any] = {
+        "source_url": source_url,
+        "version": version,
+        "retrieved_at": retrieved_at,
+        "sha256": resolved_sha,
+        "license": license,
+        "attribution": attribution,
+    }
+    if record_count is not None:
+        manifest["record_count"] = record_count
+    errors = verify_provenance_record(manifest, artifact_path=artifact_path)
+    if errors:
+        raise ValueError("; ".join(errors))
+    return manifest
