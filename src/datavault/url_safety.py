@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ipaddress
+from collections.abc import Sequence
 from urllib.parse import urlparse
 
 
@@ -57,3 +58,18 @@ def is_safe_http_url(
     except ValueError:
         return False
     return True
+
+
+def validate_download_url(
+    url: str,
+    *,
+    allowed_hosts: Sequence[str],
+    allow_http: bool = False,
+) -> str:
+    """Validate ``url`` for SSRF safety and require its hostname to be in ``allowed_hosts``."""
+    validated = validate_http_url(url, allow_http=allow_http, allow_private=False)
+    host = (urlparse(validated).hostname or "").lower()
+    allow_set = {h.strip().lower() for h in allowed_hosts if h.strip()}
+    if host not in allow_set:
+        raise ValueError(f"host {host!r} is not in allowed_hosts")
+    return validated
