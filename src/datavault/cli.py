@@ -11,6 +11,8 @@ from pathlib import Path
 from datavault.infer import infer_schema
 from datavault.jsonschema import to_json_schema
 from datavault.profiling import profile_records
+from datavault.reconcile import reconcile_datasets
+from datavault.summary import summarize_dataset
 
 
 def _load_jsonl(path: Path) -> list[dict[str, object]]:
@@ -29,14 +31,22 @@ def main(argv: Sequence[str] | None = None) -> int:
     p_profile = sub.add_parser("profile", help="Profile a JSONL file")
     p_profile.add_argument("path", type=Path)
 
+    p_summary = sub.add_parser("summary", help="Summarize a JSONL file")
+    p_summary.add_argument("path", type=Path)
+
+    p_reconcile = sub.add_parser("reconcile", help="Reconcile two JSONL files by key")
+    p_reconcile.add_argument("left", type=Path)
+    p_reconcile.add_argument("right", type=Path)
+    p_reconcile.add_argument("--key", required=True)
+
     args = parser.parse_args(argv)
-    rows = _load_jsonl(args.path)
 
     if args.command == "infer":
-        schema = infer_schema(rows)
-        print(json.dumps(to_json_schema(schema), indent=2))
+        rows = _load_jsonl(args.path)
+        print(json.dumps(to_json_schema(infer_schema(rows)), indent=2))
         return 0
     if args.command == "profile":
+        rows = _load_jsonl(args.path)
         prof = profile_records(rows)
         out = {
             "row_count": prof.row_count,
@@ -50,6 +60,27 @@ def main(argv: Sequence[str] | None = None) -> int:
             },
         }
         print(json.dumps(out, indent=2))
+        return 0
+    if args.command == "summary":
+        rows = _load_jsonl(args.path)
+        print(json.dumps(summarize_dataset(rows), indent=2))
+        return 0
+    if args.command == "reconcile":
+        left = _load_jsonl(args.left)
+        right = _load_jsonl(args.right)
+        report = reconcile_datasets(left, right, key=args.key)
+        print(
+            json.dumps(
+                {
+                    "is_identical": report.is_identical,
+                    "unchanged_count": report.unchanged_count,
+                    "only_left_count": len(report.only_left),
+                    "only_right_count": len(report.only_right),
+                    "changed_count": len(report.changed),
+                },
+                indent=2,
+            )
+        )
         return 0
     return 1  # pragma: no cover
 
