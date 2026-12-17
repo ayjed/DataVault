@@ -1,0 +1,31 @@
+"""Depth and finite-number safety guards for untrusted nested payloads."""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Mapping
+from typing import Any
+
+
+def assert_finite_numbers(value: Any) -> None:
+    """Raise ValueError if ``value`` contains NaN or Inf floats."""
+    if isinstance(value, float) and not math.isfinite(value):
+        raise ValueError(f"non-finite float is not allowed: {value!r}")
+    if isinstance(value, Mapping):
+        for v in value.values():
+            assert_finite_numbers(v)
+    elif isinstance(value, list):
+        for item in value:
+            assert_finite_numbers(item)
+
+
+def check_max_depth(value: Any, *, max_depth: int = 32, _depth: int = 0) -> None:
+    """Raise ValueError if nested dict/list depth exceeds ``max_depth``."""
+    if _depth > max_depth:
+        raise ValueError(f"payload exceeds max_depth={max_depth}")
+    if isinstance(value, Mapping):
+        for v in value.values():
+            check_max_depth(v, max_depth=max_depth, _depth=_depth + 1)
+    elif isinstance(value, list):
+        for item in value:
+            check_max_depth(item, max_depth=max_depth, _depth=_depth + 1)
