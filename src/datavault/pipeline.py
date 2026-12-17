@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
+from pathlib import Path
 from typing import Any
 
 from datavault.aggregate import deduplicate_records
@@ -95,3 +96,28 @@ class Pipeline:
     def to_list(self, records: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
         """Execute the pipeline and materialize results as a list."""
         return list(self.run(records))
+
+    def to_ndjson(self, records: Iterable[Mapping[str, Any]], path: str | Path) -> int:
+        """Stream pipeline output to an NDJSON file and return row count."""
+        import json
+        from pathlib import Path as _Path
+
+        count = 0
+        with _Path(path).open("w", encoding="utf-8", newline="\n") as handle:
+            for rec in self.run(records):
+                handle.write(json.dumps(rec, separators=(",", ":"), default=str) + "\n")
+                count += 1
+        return count
+
+    def to_sqlite(
+        self,
+        records: Iterable[Mapping[str, Any]],
+        conn: Any,
+        table: str,
+        *,
+        columns: Sequence[str],
+    ) -> int:
+        """Stream pipeline output into an existing SQLite table."""
+        from datavault.db import write_sqlite_table
+
+        return write_sqlite_table(conn, table, self.run(records), columns=columns)
