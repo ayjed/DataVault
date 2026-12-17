@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Iterable, Iterator, Mapping
+import hmac
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from typing import Any
 
 
@@ -40,3 +41,33 @@ def mask_records(
             if field_name in out:
                 out[field_name] = mask_value(out[field_name], mode)
         yield out
+
+
+def pseudonymize_value(value: Any, *, salt: str | bytes) -> str | None:
+    """Deterministically pseudonymize ``value`` using HMAC-SHA256 with ``salt``."""
+    if value is None:
+        return None
+    key = salt.encode("utf-8") if isinstance(salt, str) else salt
+    return hmac.new(key, str(value).encode("utf-8"), hashlib.sha256).hexdigest()
+
+
+_DEFAULT_SECRET_KEYS = frozenset(
+    {"password", "passwd", "secret", "token", "api_key", "apikey", "authorization"}
+)
+
+
+def redact_secrets(
+    record: Mapping[str, Any],
+    *,
+    secret_keys: Sequence[str] | None = None,
+) -> dict[str, Any]:
+    """Return a copy of ``record`` with sensitive fields redacted (case-insensitive)."""
+    keys = (
+        _DEFAULT_SECRET_KEYS
+        if secret_keys is None
+        else frozenset(k.lower() for k in secret_keys)
+    )
+    return {
+        k: ("***" if k.lower() in keys and v is not None else v)
+        for k, v in record.items()
+    }

@@ -20,14 +20,40 @@ def validate_http_url(
     host = parsed.hostname
     if not host:
         raise ValueError("URL must include a hostname")
+    if parsed.username is not None or parsed.password is not None:
+        raise ValueError("disallowed embedded credentials in URL")
     if not allow_private:
-        if host.lower() in ("localhost", "127.0.0.1", "::1"):
+        lowered = host.lower()
+        if lowered in ("localhost", "127.0.0.1", "::1") or lowered.endswith(
+            (".local", ".internal", ".localhost")
+        ):
             raise ValueError(f"disallowed local host: {host!r}")
         try:
             ip = ipaddress.ip_address(host)
-            if ip.is_private or ip.is_loopback or ip.is_link_local:
+            if (
+                ip.is_private
+                or ip.is_loopback
+                or ip.is_link_local
+                or ip.is_multicast
+                or ip.is_reserved
+                or ip.is_unspecified
+            ):
                 raise ValueError(f"disallowed private/loopback IP: {host!r}")
         except ValueError as exc:
             if "disallowed" in str(exc):
                 raise
     return url.strip()
+
+
+def is_safe_http_url(
+    url: str,
+    *,
+    allow_http: bool = False,
+    allow_private: bool = False,
+) -> bool:
+    """Return True if ``url`` passes :func:`validate_http_url`, else False."""
+    try:
+        validate_http_url(url, allow_http=allow_http, allow_private=allow_private)
+    except ValueError:
+        return False
+    return True
