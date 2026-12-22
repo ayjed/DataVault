@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 from datavault.db import read_sqlite_table
@@ -17,10 +18,10 @@ def test_pipeline_sinks(tmp_path: Path) -> None:
     assert pipe.to_ndjson(rows, ndjson_path) == 2
     assert len(ndjson_path.read_text(encoding="utf-8").splitlines()) == 2
 
-    conn = sqlite3.connect(":memory:")
-    conn.execute("CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT)")
-    assert pipe.to_sqlite(rows, conn, "users", columns=("id", "name")) == 2
-    assert read_sqlite_table(conn, "users") == [
-        {"id": 1, "name": "ALICE"},
-        {"id": 2, "name": "BOB"},
-    ]
+    with closing(sqlite3.connect(":memory:")) as conn:
+        conn.execute("CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT)")
+        assert pipe.to_sqlite(rows, conn, "users", columns=("id", "name")) == 2
+        assert read_sqlite_table(conn, "users") == [
+            {"id": 1, "name": "ALICE"},
+            {"id": 2, "name": "BOB"},
+        ]
