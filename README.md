@@ -74,7 +74,7 @@ ruff check .
 mypy src/datavault
 ```
 
-MIT licensed. See the [development backlog](ROADMAP.md) and [changelog](CHANGELOG.md).
+MIT licensed. See the [development backlog](ROADMAP.md), [changelog](CHANGELOG.md), and [release procedure](RELEASING.md).
 
 ## CLI Usage
 
