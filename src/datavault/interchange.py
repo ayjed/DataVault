@@ -11,7 +11,7 @@ import threading
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any, TextIO, cast
 
@@ -62,7 +62,7 @@ _CSV_LIMIT_LOCK = threading.RLock()
 
 
 def _check_limit(name: str, value: int | None) -> None:
-    if value is not None and value < 1:
+    if value is not None and (isinstance(value, bool) or value < 1):
         raise ValueError(f"{name} must be a positive integer or None")
 
 
@@ -80,10 +80,20 @@ class _BoundedLines:
 
     def __next__(self) -> str:
         remaining = -1 if self.max_bytes is None else self.max_bytes - self.total_bytes + 1
-        raw = self.stream.readline(remaining)
+        try:
+            raw = self.stream.readline(remaining)
+        except UnicodeDecodeError as exc:
+            raise DataFormatError(
+                self.format_name, "input contains invalid UTF-8", line=self.line_number + 1
+            ) from exc
         if raw == "":
             raise StopIteration
-        size = len(raw.encode("utf-8"))
+        try:
+            size = len(raw.encode("utf-8"))
+        except UnicodeEncodeError as exc:
+            raise DataFormatError(
+                self.format_name, "input contains invalid Unicode", line=self.line_number + 1
+            ) from exc
         self.total_bytes += size
         self.line_bytes.append(size)
         if self.max_bytes is not None and self.total_bytes > self.max_bytes:
@@ -142,7 +152,10 @@ class _JSONCharacters:
         self.line = 1
 
     def read(self) -> str:
-        char = self.stream.read(1)
+        try:
+            char = self.stream.read(1)
+        except UnicodeDecodeError as exc:
+            raise DataFormatError("JSON", "input contains invalid UTF-8", line=self.line) from exc
         if char:
             try:
                 self.total_bytes += len(char.encode("utf-8"))
@@ -339,7 +352,11 @@ def iter_json(
                 yield _load_record(record, schema, "JSON", line)
             except DataFormatError as exc:
                 raise DataFormatError(
-                    "JSON", f"record {index}: {exc.message}", line=exc.line
+                    "JSON",
+                    f"record {index}: {exc.message}",
+                    line=exc.line,
+                    column=exc.column,
+                    field=exc.field,
                 ) from exc
             index += 1
             separator = reader.non_whitespace()
@@ -358,6 +375,27 @@ def _reject_constant(value: str) -> None:
     raise ValueError(f"non-standard JSON number {value!r}")
 
 
+def _parse_ndjson_line(
+    raw: str,
+    line_number: int,
+    *,
+    schema: Schema | None,
+    max_record_bytes: int | None,
+    max_depth: int | None,
+) -> Mapping[str, Any]:
+    if max_record_bytes is not None and len(raw.encode("utf-8")) > max_record_bytes:
+        raise DataFormatError("NDJSON", "record byte limit exceeded", line=line_number)
+    if max_depth is not None and _json_depth(raw) > max_depth:
+        raise DataFormatError("NDJSON", "maximum nesting depth exceeded", line=line_number)
+    try:
+        value = json.loads(raw, object_pairs_hook=_object, parse_constant=_reject_constant)
+    except json.JSONDecodeError as exc:
+        raise DataFormatError("NDJSON", exc.msg, line=line_number, column=exc.colno) from exc
+    except (_DuplicateKey, ValueError) as exc:
+        raise DataFormatError("NDJSON", str(exc), line=line_number) from exc
+    return _load_record(value, schema, "NDJSON", line_number)
+
+
 def iter_ndjson(
     source: Source,
     *,
@@ -373,22 +411,15 @@ def iter_ndjson(
     with _read(source) as stream:
         lines = _BoundedLines(stream, "NDJSON", max_bytes)
         for raw in lines:
-            line_number = lines.line_number
             if not raw.strip():
                 continue
-            if max_record_bytes is not None and len(raw.encode("utf-8")) > max_record_bytes:
-                raise DataFormatError("NDJSON", "record byte limit exceeded", line=line_number)
-            if max_depth is not None and _json_depth(raw) > max_depth:
-                raise DataFormatError("NDJSON", "maximum nesting depth exceeded", line=line_number)
-            try:
-                value = json.loads(raw, object_pairs_hook=_object, parse_constant=_reject_constant)
-            except json.JSONDecodeError as exc:
-                raise DataFormatError(
-                    "NDJSON", exc.msg, line=line_number, column=exc.colno
-                ) from exc
-            except (_DuplicateKey, ValueError) as exc:
-                raise DataFormatError("NDJSON", str(exc), line=line_number) from exc
-            yield _load_record(value, schema, "NDJSON", line_number)
+            yield _parse_ndjson_line(
+                raw,
+                lines.line_number,
+                schema=schema,
+                max_record_bytes=max_record_bytes,
+                max_depth=max_depth,
+            )
 
 
 @dataclass(frozen=True, slots=True)
@@ -416,27 +447,18 @@ def iter_ndjson_with_meta(
     with _read(source) as stream:
         lines = _BoundedLines(stream, "NDJSON", max_bytes)
         for raw in lines:
-            line_number = lines.line_number
             if not raw.strip():
                 continue
-            if max_record_bytes is not None and len(raw.encode("utf-8")) > max_record_bytes:
-                raise DataFormatError("NDJSON", "record byte limit exceeded", line=line_number)
-            if max_depth is not None and _json_depth(raw) > max_depth:
-                raise DataFormatError("NDJSON", "maximum nesting depth exceeded", line=line_number)
-            try:
-                value = json.loads(raw, object_pairs_hook=_object, parse_constant=_reject_constant)
-            except json.JSONDecodeError as exc:
-                raise DataFormatError(
-                    "NDJSON", exc.msg, line=line_number, column=exc.colno
-                ) from exc
-            except (_DuplicateKey, ValueError) as exc:
-                raise DataFormatError("NDJSON", str(exc), line=line_number) from exc
-            row_number += 1
-            yield SourceRecord(
-                row_number=row_number,
-                line_number=line_number,
-                data=_load_record(value, schema, "NDJSON", line_number),
+            line_number = lines.line_number
+            data = _parse_ndjson_line(
+                raw,
+                line_number,
+                schema=schema,
+                max_record_bytes=max_record_bytes,
+                max_depth=max_depth,
             )
+            row_number += 1
+            yield SourceRecord(row_number=row_number, line_number=line_number, data=data)
 
 
 def count_ndjson_records(
@@ -514,12 +536,25 @@ def _convert_csv_value(
                     return number
                 continue
             if target is Decimal:
-                return Decimal(raw)
-            if target in {list, dict} or field.schema is not None or field.items is not None:
+                decimal_value = Decimal(raw)
+                if decimal_value.is_finite():
+                    return decimal_value
+                continue
+            if target in {list, dict}:
+                if max_depth is not None and _json_depth(raw) > max_depth:
+                    raise DataFormatError(
+                        format_name,
+                        "maximum nesting depth exceeded",
+                        line=line,
+                        column=column,
+                        field=field_name,
+                    )
                 value = json.loads(raw, object_pairs_hook=_object, parse_constant=_reject_constant)
-                if isinstance(value, (list, dict)):
+                if isinstance(value, target):
                     return value
-        except (ValueError, json.JSONDecodeError):
+        except DataFormatError:
+            raise
+        except (ValueError, InvalidOperation, json.JSONDecodeError):
             continue
     raise DataFormatError(
         format_name, f"cannot convert {raw!r} to {expected}", line=line,
@@ -548,20 +583,25 @@ def iter_csv(
         bounded = _BoundedLines(stream, _format_name, max_bytes)
         with _csv_field_limit(max_record_bytes):
             reader = csv.DictReader(bounded, delimiter=delimiter, strict=True)
-            headers = reader.fieldnames
-            if not headers:
-                raise DataFormatError(_format_name, "missing header row", line=1)
-            header_end = bounded.line_number
-            if (
-                max_record_bytes is not None
-                and bounded.bytes_between(0, header_end) > max_record_bytes
-            ):
-                raise DataFormatError(_format_name, "record byte limit exceeded", line=header_end)
-            if any(not name for name in headers) or len(set(headers)) != len(headers):
-                raise DataFormatError(_format_name, "headers must be non-empty and unique", line=1)
-            fields = schema.fields if schema is not None else {}
-            prior_line = header_end
             try:
+                headers = reader.fieldnames
+                if not headers:
+                    raise DataFormatError(_format_name, "missing header row", line=1)
+                header_end = bounded.line_number
+                if (
+                    max_record_bytes is not None
+                    and bounded.bytes_between(0, header_end) > max_record_bytes
+                ):
+                    raise DataFormatError(
+                        _format_name, "record byte limit exceeded", line=header_end
+                    )
+                if any(not name for name in headers) or len(set(headers)) != len(headers):
+                    raise DataFormatError(
+                        _format_name, "headers must be non-empty and unique", line=1
+                    )
+                fields = schema.fields if schema is not None else {}
+                header_columns = {name: index + 1 for index, name in enumerate(headers)}
+                prior_line = header_end
                 for row in reader:
                     line = reader.line_num
                     if (
@@ -585,7 +625,7 @@ def iter_csv(
                             null_token,
                             _format_name,
                             line,
-                            headers.index(key) + 1,
+                            header_columns[key],
                             key,
                             max_depth,
                         )
@@ -596,7 +636,7 @@ def iter_csv(
                         schema,
                         _format_name,
                         line,
-                        {name: index + 1 for index, name in enumerate(headers)},
+                        header_columns,
                     )
             except csv.Error as exc:
                 raise DataFormatError(_format_name, str(exc), line=reader.line_num or 1) from exc
