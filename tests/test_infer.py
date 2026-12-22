@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datavault.infer import infer_schema
+from datavault.infer import infer_schema, infer_schema_with_constraints
 
 
 def test_infer_schema_types_required_and_nullable() -> None:
@@ -18,3 +18,22 @@ def test_infer_schema_types_required_and_nullable() -> None:
     assert schema.fields["tag"].nullable is True
     assert schema.fields["active"].python_type is bool
     assert schema.fields["active"].required is False
+
+    # Empty, sample_size cap, list/dict/mixed/all-null types
+    assert infer_schema([], name="Empty").fields == {}
+    assert infer_schema_with_constraints([], name="Empty").fields == {}
+    capped = infer_schema([{"a": 1}, {"b": 2}], sample_size=1)
+    assert list(capped.fields) == ["a"]
+    capped_c = infer_schema_with_constraints([{"a": 1}, {"b": 2}], sample_size=1)
+    assert list(capped_c.fields) == ["a"]
+
+    rich = infer_schema(
+        [
+            {"empty": None, "tags": ["x"], "meta": {"k": 1}, "mixed": 1},
+            {"empty": None, "tags": ["y"], "meta": {"k": 2}, "mixed": "two"},
+        ]
+    )
+    assert rich.fields["empty"].python_type is str
+    assert rich.fields["tags"].python_type is list
+    assert rich.fields["meta"].python_type is dict
+    assert rich.fields["mixed"].python_type is str
