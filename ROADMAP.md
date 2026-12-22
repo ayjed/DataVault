@@ -60,7 +60,7 @@ DataVault is a structured-data library, not a bundled copy of every public datas
 - [x] Set resource limits for parser depth/record size where the underlying parser permits it; make limits explicit and configurable.
 - [x] Preserve source row/line and column metadata through validation, conversion and export diagnostics.
 - [x] Benchmark representative small and large workloads; optimize from recorded results, not synthetic claims.
-- [ ] Verify determinism, locale independence where promised, Python 3.10–3.15 support, Windows/Linux behavior, strict typing, lint, build and package metadata.
+- [x] Verify determinism, locale independence where promised, Python 3.10–3.15 support, Windows/Linux behavior, strict typing, lint, build and package metadata.
 - [ ] Add source-license checks and generated-file freshness checks to CI; keep third-party notices next to their datasets.
 - [ ] Keep changelog entries user-focused, document compatibility promises, and make no release until explicitly requested.
 

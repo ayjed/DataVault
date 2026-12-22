@@ -87,6 +87,7 @@ python -m datavault.cli mask data.jsonl --rule email=partial_email
 python -m datavault.cli reconcile left.jsonl right.jsonl --key id
 python -m datavault.cli convert data.ndjson data.json
 python -m datavault.cli convert data.csv data.ndjson
+python -m datavault.cli hash data.jsonl
 ```
 
 ## Extended Capabilities
