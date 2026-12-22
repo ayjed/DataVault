@@ -1,0 +1,288 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate tag and run checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out tagged commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Verify tag matches package metadata
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import os
+          import re
+          import tomllib
+          from pathlib import Path
+
+          tag = os.environ["TAG_NAME"]
+          if not re.fullmatch(r"v\d+\.\d+\.\d+(?:(?:a|b|rc)\d+)?", tag):
+              raise SystemExit(f"Invalid release tag format: {tag!r}")
+
+          data = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+          name = data["project"]["name"]
+          version = data["project"]["version"]
+          if name != "datavault":
+              raise SystemExit(f"Unexpected package name in pyproject.toml: {name!r}")
+          expected_tag = f"v{version}"
+          if tag != expected_tag:
+              raise SystemExit(
+                  f"Tag {tag!r} does not match pyproject.toml version {version!r} "
+                  f"(expected {expected_tag!r})"
+              )
+          print(f"Verified tag {tag} matches {name}=={version}")
+          PY
+
+      - name: Install verification dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest pytest-cov ruff mypy
+          python -m pip install --no-deps -e .
+
+      - name: Run tests, lint, and type checks
+        run: |
+          python -m pytest -W error::ResourceWarning
+          ruff check .
+          mypy src/datavault
+
+  build:
+    name: Build and verify distributions
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out tagged commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Install build tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install build twine
+
+      - name: Build wheel and sdist
+        run: |
+          rm -rf dist
+          python -m build
+          python -m twine check --strict dist/*
+
+      - name: Verify artifact contents and isolated installs
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import glob
+          import os
+          import subprocess
+          import tarfile
+          import tempfile
+          import venv
+          import zipfile
+          from pathlib import Path
+
+          version = os.environ["TAG_NAME"].removeprefix("v")
+          wheels = glob.glob(f"dist/datavault-{version}-py3-none-any.whl")
+          sdists = glob.glob(f"dist/datavault-{version}.tar.gz")
+          if len(wheels) != 1 or len(sdists) != 1:
+              raise SystemExit(f"Expected one wheel and sdist for {version}, got {wheels}, {sdists}")
+
+          wheel_path = Path(wheels[0]).resolve()
+          sdist_path = Path(sdists[0]).resolve()
+
+          required = (
+              "py.typed",
+              "cldr-49.json",
+              "iana-tzdb-2026f.json",
+              "CLDR_LICENSE.txt",
+              "IANA_TZDB_LICENSE.txt",
+          )
+          with zipfile.ZipFile(wheel_path) as zf:
+              wnames = zf.namelist()
+              meta = zf.read(f"datavault-{version}.dist-info/METADATA").decode("utf-8")
+              assert f"Version: {version}" in meta
+              for item in required:
+                  assert any(name.endswith(item) for name in wnames), f"Wheel missing {item}"
+              assert any(name.endswith("licenses/LICENSE") for name in wnames)
+
+          with tarfile.open(sdist_path, "r:gz") as tf:
+              tnames = tf.getnames()
+              pkg_info = tf.extractfile(f"datavault-{version}/PKG-INFO")
+              assert pkg_info is not None
+              assert f"Version: {version}" in pkg_info.read().decode("utf-8")
+              for item in required:
+                  assert any(name.endswith(item) for name in tnames), f"Sdist missing {item}"
+              assert any(name.endswith("/LICENSE") for name in tnames)
+
+          smoke = (
+              "import importlib.metadata, datavault; "
+              "from datavault import Field, Schema, datasets, timezone, normalize_locale_tag; "
+              f"assert importlib.metadata.version('datavault') == {version!r}; "
+              "assert 'site-packages' in datavault.__file__; "
+              "assert len(datasets()) == 10; "
+              "assert timezone('US/Eastern').canonical == 'America/New_York'; "
+              "assert normalize_locale_tag('EN-latn-us') == 'en-Latn-US'; "
+              "assert Schema({'x': Field(int, minimum=0)}).load({'x': 1}) == {'x': 1}"
+          )
+          with tempfile.TemporaryDirectory() as tmp:
+              sample = Path(tmp) / "sample.jsonl"
+              sample.write_text('{"id":1,"name":"Ada"}\n', encoding="utf-8")
+              for kind, artifact in (("wheel", wheel_path), ("sdist", sdist_path)):
+                  env_dir = Path(tmp) / f"venv_{kind}"
+                  venv.create(env_dir, with_pip=True)
+                  py = env_dir / "bin" / "python"
+                  subprocess.run(
+                      [str(py), "-m", "pip", "install", "--no-deps", "--quiet", str(artifact)],
+                      check=True,
+                  )
+                  subprocess.run([str(py), "-c", smoke], cwd=tmp, check=True)
+                  out = subprocess.run(
+                      [str(py), "-m", "datavault.cli", "hash", str(sample)],
+                      cwd=tmp,
+                      check=True,
+                      capture_output=True,
+                      text=True,
+                  )
+                  assert '"sha256"' in out.stdout
+                  print(f"{kind} isolated install and CLI smoke test passed")
+          PY
+
+      - name: Generate SHA-256 checksums
+        run: |
+          cd dist
+          sha256sum *.whl *.tar.gz > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload validated distribution artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist-artifacts
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
+
+  publish-pypi:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/datavault
+    permissions:
+      id-token: write
+    steps:
+      - name: Download validated distribution artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist-artifacts
+          path: dist
+
+      - name: Verify checksums
+        run: |
+          cd dist
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Fail if version already exists on PyPI
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import urllib.error
+          import urllib.request
+
+          version = os.environ["TAG_NAME"].removeprefix("v")
+          url = f"https://pypi.org/pypi/datavault/{version}/json"
+          try:
+              with urllib.request.urlopen(url, timeout=15) as resp:
+                  if resp.status == 200:
+                      raise SystemExit(
+                          f"datavault=={version} is already published on PyPI; aborting to "
+                          "prevent duplicate publication."
+                      )
+          except urllib.error.HTTPError as exc:
+              if exc.code == 404:
+                  print(f"datavault=={version} is not yet on PyPI; proceeding.")
+              else:
+                  raise
+          PY
+
+      - name: Publish package to PyPI (Trusted Publishing)
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          skip-existing: false
+          verify-metadata: true
+          print-hash: true
+
+  github-release:
+    name: Create GitHub Release
+    needs: [build, publish-pypi]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download validated distribution artifacts
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist-artifacts
+          path: dist
+
+      - name: Verify checksums
+        run: |
+          cd dist
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Create GitHub Release with artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            echo "GitHub Release $TAG_NAME already exists; aborting to prevent duplicate release." >&2
+            exit 1
+          fi
+          prerelease_args=()
+          if [[ "$TAG_NAME" =~ (a|b|rc)[0-9]+$ ]]; then
+            prerelease_args+=(--prerelease)
+          fi
+          gh release create "$TAG_NAME" \
+            dist/*.whl \
+            dist/*.tar.gz \
+            dist/SHA256SUMS.txt \
+            --verify-tag \
+            --title "DataVault $TAG_NAME" \
+            --generate-notes \
+            "${prerelease_args[@]}"
