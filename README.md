@@ -2,6 +2,14 @@
 
 DataVault is a zero-runtime-dependency Python library for structured records. It starts with typed schemas that validate nested input, report all problems in one pass, and materialize safe defaults without mutating caller data.
 
+## Installation
+
+```bash
+pip install datavault-toolkit
+```
+
+The PyPI distribution is published as `datavault-toolkit`, while the Python import namespace remains `datavault`.
+
 ```python
 from datavault import Field, Schema
 
