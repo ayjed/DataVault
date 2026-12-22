@@ -63,19 +63,19 @@ class AirportSnapshot:
         }
         with self.path.open("r", encoding="utf-8", newline="") as stream:
             reader = csv.DictReader(stream, strict=True)
-            headers = reader.fieldnames
-            if not headers:
-                raise DataFormatError("OurAirports CSV", "missing header row", line=1)
-            if len(set(headers)) != len(headers) or any(not header for header in headers):
-                raise DataFormatError(
-                    "OurAirports CSV", "headers must be non-empty and unique", line=1
-                )
-            missing = required.difference(headers)
-            if missing:
-                raise DataFormatError(
-                    "OurAirports CSV", f"missing required columns: {sorted(missing)}", line=1
-                )
             try:
+                headers = reader.fieldnames
+                if not headers:
+                    raise DataFormatError("OurAirports CSV", "missing header row", line=1)
+                if len(set(headers)) != len(headers) or any(not header for header in headers):
+                    raise DataFormatError(
+                        "OurAirports CSV", "headers must be non-empty and unique", line=1
+                    )
+                missing = required.difference(headers)
+                if missing:
+                    raise DataFormatError(
+                        "OurAirports CSV", f"missing required columns: {sorted(missing)}", line=1
+                    )
                 for record_number, row in enumerate(reader, start=1):
                     line = reader.line_num
                     if None in row or any(value is None for value in row.values()):

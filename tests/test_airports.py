@@ -69,3 +69,45 @@ def test_ourairports_rejects_duplicate_ids_and_invalid_service_flags(tmp_path) -
     path.write_text(HEADER + row.replace(",yes,", ",sometimes,"), encoding="utf-8")
     with pytest.raises(DataFormatError, match="yes or no"):
         list(load_ourairports(path, retrieved_at=date(2026, 12, 16)).records())
+
+
+def test_ourairports_header_csv_errors_lookup_and_elevation_validation(tmp_path) -> None:
+    from datavault.airports import airport_by_ident, filter_airports, summarize_airports
+
+    path = tmp_path / "airports.csv"
+    with pytest.raises(TypeError, match="retrieved_at"):
+        load_ourairports(path, retrieved_at="2026-12-16")  # type: ignore[arg-type]
+
+    path.write_text("", encoding="utf-8")
+    with pytest.raises(DataFormatError, match="missing header"):
+        list(load_ourairports(path, retrieved_at=date(2026, 12, 16)).records())
+
+    path.write_text('"unterminated\n', encoding="utf-8")
+    with pytest.raises(DataFormatError) as csv_err:
+        list(load_ourairports(path, retrieved_at=date(2026, 12, 16)).records())
+    assert csv_err.value.format == "OurAirports CSV"
+
+    path.write_text(HEADER.replace("ident,", "id,"), encoding="utf-8")
+    with pytest.raises(DataFormatError, match="non-empty and unique"):
+        list(load_ourairports(path, retrieved_at=date(2026, 12, 16)).records())
+
+    path.write_text(
+        HEADER + "1,FAKE,small_airport,Airport,0,0,NaN,NG,NG-LA,Lagos,yes,,\n", encoding="utf-8"
+    )
+    with pytest.raises(DataFormatError, match="invalid numeric"):
+        list(load_ourairports(path, retrieved_at=date(2026, 12, 16)).records())
+
+    path.write_text(
+        HEADER + "1,FAKE,small_airport,Airport,0,200,,NG,NG-LA,Lagos,yes,,\n", encoding="utf-8"
+    )
+    with pytest.raises(DataFormatError, match="longitude"):
+        list(load_ourairports(path, retrieved_at=date(2026, 12, 16)).records())
+
+    path.write_text(
+        HEADER + "1,FAKE,small_airport,Airport,0,0,10,NG,NG-LA,Lagos,yes,LOS,\n", encoding="utf-8"
+    )
+    snap = load_ourairports(path, retrieved_at=date(2026, 12, 16))
+    assert airport_by_ident(snap, "  ") is None
+    assert airport_by_ident(snap, "NOPE") is None
+    assert list(filter_airports(snap, kind="large_airport")) == []
+    assert summarize_airports(snap)["total"] == 1

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from collections import deque
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from typing import Any
@@ -80,8 +81,8 @@ def session_window(
     gap: float | int,
 ) -> Iterator[list[dict[str, Any]]]:
     """Group ordered ``records`` into sessions separated by ``gap`` on ``timestamp_field``."""
-    if gap < 0:
-        raise ValueError("gap must be non-negative")
+    if isinstance(gap, bool) or not math.isfinite(gap) or gap < 0:
+        raise ValueError("gap must be a finite non-negative number")
     session: list[dict[str, Any]] = []
     prev_ts: Any = None
     for rec in records:

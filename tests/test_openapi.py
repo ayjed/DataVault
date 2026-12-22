@@ -79,3 +79,43 @@ def test_openapi_31_adapter_rejects_unknown_schema_dialects() -> None:
 
     document["jsonSchemaDialect"] = "https://json-schema.org/draft/2020-12/schema"
     assert from_openapi_schema(document, "User").validate({}) == ()
+
+
+def test_openapi_31_adapter_validates_structure_dialects_and_defs_collisions() -> None:
+    with pytest.raises(ValueError, match="components must be an object"):
+        from_openapi_schema({"openapi": "3.1.0"}, "User")
+    with pytest.raises(ValueError, match="components.schemas must be an object"):
+        from_openapi_schema({"openapi": "3.1.0", "components": {}}, "User")
+    with pytest.raises(ValueError, match="unsupported OpenAPI schema dialect"):
+        from_openapi_schema(
+            {
+                "openapi": "3.1.0",
+                "components": {"schemas": {"User": {"$schema": "https://bad.example/s"}}},
+            },
+            "User",
+        )
+    with pytest.raises(ValueError, match="keys must be strings"):
+        from_openapi_schema(
+            {"openapi": "3.1.0", "components": {"schemas": {"User": {1: "bad"}}}},
+            "User",
+        )
+    with pytest.raises(ValueError, match="component \\$defs must be an object"):
+        from_openapi_schema(
+            {"openapi": "3.1.0", "components": {"schemas": {"User": {"$defs": []}}}},
+            "User",
+        )
+    with pytest.raises(ValueError, match="conflict with root \\$defs"):
+        from_openapi_schema(
+            {
+                "openapi": "3.1.0",
+                "components": {
+                    "schemas": {
+                        "User": {
+                            "type": "object",
+                            "$defs": {"User": {"type": "string"}},
+                        }
+                    }
+                },
+            },
+            "User",
+        )
