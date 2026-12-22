@@ -37,6 +37,7 @@ First major feature release expanding DataVault from core record validation into
   - Added `[project.urls]` (`Homepage`, `Repository`, `Issues`, `Changelog`) in `pyproject.toml`.
 
 ### Changed
+- Set PyPI distribution name to `datavault-toolkit` (preserving the `DataVault` brand, `datavault` import namespace, and `python -m datavault.cli`) and isolated PyPI uploads via `dist-pypi/` so `SHA256SUMS.txt` is attached only to GitHub Releases.
 - Updated package version to `0.2.0` and development-status classifier from `3 - Alpha` to `4 - Beta`.
 - Deduplicated NDJSON line parsing into `_parse_ndjson_line` and precomputed CSV header column mappings once per stream.
 - Closed leaked `sqlite3.Connection` handles across SQLite tests (0 `ResourceWarning`s), consolidated redundant test files while preserving explicit public API contract assertions, and raised overall branch coverage to 95%+.

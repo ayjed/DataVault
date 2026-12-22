@@ -45,7 +45,7 @@ jobs:
           data = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
           name = data["project"]["name"]
           version = data["project"]["version"]
-          if name != "datavault":
+          if name != "datavault-toolkit":
               raise SystemExit(f"Unexpected package name in pyproject.toml: {name!r}")
           expected_tag = f"v{version}"
           if tag != expected_tag:
@@ -111,8 +111,8 @@ jobs:
           from pathlib import Path
 
           version = os.environ["TAG_NAME"].removeprefix("v")
-          wheels = glob.glob(f"dist/datavault-{version}-py3-none-any.whl")
-          sdists = glob.glob(f"dist/datavault-{version}.tar.gz")
+          wheels = glob.glob(f"dist/datavault_toolkit-{version}-py3-none-any.whl")
+          sdists = glob.glob(f"dist/datavault_toolkit-{version}.tar.gz")
           if len(wheels) != 1 or len(sdists) != 1:
               raise SystemExit(f"Expected one wheel and sdist for {version}, got {wheels}, {sdists}")
 
@@ -128,7 +128,7 @@ jobs:
           )
           with zipfile.ZipFile(wheel_path) as zf:
               wnames = zf.namelist()
-              meta = zf.read(f"datavault-{version}.dist-info/METADATA").decode("utf-8")
+              meta = zf.read(f"datavault_toolkit-{version}.dist-info/METADATA").decode("utf-8")
               assert f"Version: {version}" in meta
               for item in required:
                   assert any(name.endswith(item) for name in wnames), f"Wheel missing {item}"
@@ -136,7 +136,7 @@ jobs:
 
           with tarfile.open(sdist_path, "r:gz") as tf:
               tnames = tf.getnames()
-              pkg_info = tf.extractfile(f"datavault-{version}/PKG-INFO")
+              pkg_info = tf.extractfile(f"datavault_toolkit-{version}/PKG-INFO")
               assert pkg_info is not None
               assert f"Version: {version}" in pkg_info.read().decode("utf-8")
               for item in required:
@@ -146,7 +146,7 @@ jobs:
           smoke = (
               "import importlib.metadata, datavault; "
               "from datavault import Field, Schema, datasets, timezone, normalize_locale_tag; "
-              f"assert importlib.metadata.version('datavault') == {version!r}; "
+              f"assert importlib.metadata.version('datavault-toolkit') == {version!r}; "
               "assert 'site-packages' in datavault.__file__; "
               "assert len(datasets()) == 10; "
               "assert timezone('US/Eastern').canonical == 'America/New_York'; "
@@ -200,7 +200,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/datavault
+      url: https://pypi.org/p/datavault-toolkit
     permissions:
       id-token: write
     steps:
@@ -210,10 +210,15 @@ jobs:
           name: dist-artifacts
           path: dist
 
-      - name: Verify checksums
+      - name: Verify checksums and stage PyPI artifacts
         run: |
           cd dist
           sha256sum -c SHA256SUMS.txt
+          cd ..
+          rm -rf dist-pypi
+          mkdir dist-pypi
+          cp dist/*.whl dist/*.tar.gz dist-pypi/
+          ls -la dist-pypi
 
       - name: Fail if version already exists on PyPI
         env:
@@ -225,17 +230,17 @@ jobs:
           import urllib.request
 
           version = os.environ["TAG_NAME"].removeprefix("v")
-          url = f"https://pypi.org/pypi/datavault/{version}/json"
+          url = f"https://pypi.org/pypi/datavault-toolkit/{version}/json"
           try:
               with urllib.request.urlopen(url, timeout=15) as resp:
                   if resp.status == 200:
                       raise SystemExit(
-                          f"datavault=={version} is already published on PyPI; aborting to "
+                          f"datavault-toolkit=={version} is already published on PyPI; aborting to "
                           "prevent duplicate publication."
                       )
           except urllib.error.HTTPError as exc:
               if exc.code == 404:
-                  print(f"datavault=={version} is not yet on PyPI; proceeding.")
+                  print(f"datavault-toolkit=={version} is not yet on PyPI; proceeding.")
               else:
                   raise
           PY
@@ -243,6 +248,7 @@ jobs:
       - name: Publish package to PyPI (Trusted Publishing)
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
+          packages-dir: dist-pypi/
           skip-existing: false
           verify-metadata: true
           print-hash: true

@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "datavault"
+name = "datavault-toolkit"
 version = "0.2.0"
 description = "A zero-dependency Python library for structured data contracts and validation"
 readme = "README.md"
