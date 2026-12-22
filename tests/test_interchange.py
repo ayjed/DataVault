@@ -3,6 +3,7 @@ from __future__ import annotations
 import io
 import json
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 
@@ -10,9 +11,12 @@ from datavault import (
     DataFormatError,
     Field,
     Schema,
+    SourceRecord,
+    count_ndjson_records,
     iter_csv,
     iter_json,
     iter_ndjson,
+    iter_ndjson_with_meta,
     iter_tsv,
     write_csv,
     write_json,
@@ -197,3 +201,219 @@ def test_json_array_iteration_yields_before_reading_the_entire_stream() -> None:
     records = iter_json(stream)
     assert next(records) == {"id": 1}
     assert stream.characters_read < 40
+
+
+def test_data_format_error_includes_record_coordinate() -> None:
+    err = DataFormatError("JSON", "bad value", line=3, column=5, field="age", record=2)
+    assert str(err) == "JSON on line 3, column 5 (field 'age') (record 2): bad value"
+
+
+def test_limit_and_delimiter_validation() -> None:
+    for bad_limit in (0, -1, True, False):
+        with pytest.raises(ValueError, match="positive integer"):
+            list(iter_json(io.StringIO("{}"), max_bytes=bad_limit))
+        with pytest.raises(ValueError, match="positive integer"):
+            list(iter_ndjson(io.StringIO("{}\n"), max_record_bytes=bad_limit))
+        with pytest.raises(ValueError, match="positive integer"):
+            list(iter_csv(io.StringIO("a\n1\n"), max_depth=bad_limit))
+    with pytest.raises(ValueError, match="platform maximum"):
+        list(iter_csv(io.StringIO("a\n1\n"), max_record_bytes=2_147_483_648))
+    with pytest.raises(ValueError, match="delimiter"):
+        list(iter_csv(io.StringIO("a\n1\n"), delimiter="::"))
+    with pytest.raises(ValueError, match="columns"):
+        write_csv([], io.StringIO(), columns=[], atomic=False)
+    with pytest.raises(ValueError, match="columns"):
+        write_csv([], io.StringIO(), columns=["a", "a"], atomic=False)
+    with pytest.raises(ValueError, match="columns"):
+        write_csv([], io.StringIO(), columns=[""], atomic=False)
+    with pytest.raises(ValueError, match="delimiter"):
+        write_csv([], io.StringIO(), columns=["a"], delimiter="||", atomic=False)
+    with pytest.raises(ValueError, match="atomic writes"):
+        write_json([], io.StringIO(), atomic=True)
+
+
+def test_json_malformed_shapes_escapes_and_diagnostics() -> None:
+    # Empty array, trailing content after object/empty array/non-empty array
+    assert list(iter_json(io.StringIO("  []  "))) == []
+    with pytest.raises(DataFormatError, match="after the object"):
+        list(iter_json(io.StringIO('{"a":1} {"b":2}')))
+    with pytest.raises(DataFormatError, match="after the array"):
+        list(iter_json(io.StringIO("[] extra")))
+    with pytest.raises(DataFormatError, match="after the array"):
+        list(iter_json(io.StringIO('[{"a":1}] 123')))
+    with pytest.raises(DataFormatError, match="expected ',' or ']'"):
+        list(iter_json(io.StringIO('[{"a":1} {"a":2}]')))
+    with pytest.raises(DataFormatError, match="unterminated object"):
+        list(iter_json(io.StringIO('{"a":1')))
+    with pytest.raises(DataFormatError, match="must be an object"):
+        list(iter_json(io.StringIO("[1]")))
+
+    # Escaped quotes and backslashes inside strings do not corrupt depth tracking
+    assert list(iter_json(io.StringIO(r'{"s":"a\\\"b{}[]"}'))) == [{"s": r'a\"b{}[]'}]
+
+    # Array schema error preserves column/field diagnostics alongside record index
+    with pytest.raises(DataFormatError, match="record 0") as err:
+        list(iter_json(io.StringIO('[{"name":"","age":1,"active":true,"meta":{}}]'), schema=PERSON))
+    assert err.value.field == "name"
+    assert err.value.line == 1
+
+
+def test_ndjson_malformed_lines_meta_count_and_roundtrip(tmp_path: Path) -> None:
+    target = tmp_path / "records.ndjson"
+    rows = [{"id": 1, "name": "Alice"}, {"id": 2, "name": "Bob"}]
+    write_ndjson(rows, target, atomic=False)
+    assert list(iter_ndjson(target)) == rows
+
+    # count_ndjson_records & iter_ndjson_with_meta
+    meta_path = tmp_path / "meta.ndjson"
+    meta_path.write_text('{"id": 1}\n\n{"id": 2}\n{"id": 3}\n', encoding="utf-8")
+    assert count_ndjson_records(meta_path) == 3
+    assert list(iter_ndjson_with_meta(meta_path)) == [
+        SourceRecord(row_number=1, line_number=1, data={"id": 1}),
+        SourceRecord(row_number=2, line_number=3, data={"id": 2}),
+        SourceRecord(row_number=3, line_number=4, data={"id": 3}),
+    ]
+
+    # Non-object, depth limit, record/input byte limits, escaped strings in depth check
+    with pytest.raises(DataFormatError, match="must be an object"):
+        list(iter_ndjson(io.StringIO("[1,2]\n")))
+    with pytest.raises(DataFormatError, match="nesting depth"):
+        list(iter_ndjson(io.StringIO('{"a":{"b":1}}\n'), max_depth=1))
+    with pytest.raises(DataFormatError, match="input byte limit"):
+        list(iter_ndjson(io.StringIO('{"a":1}\n{"b":2}\n'), max_bytes=10))
+    assert list(iter_ndjson(io.StringIO(r'{"s":"a\\\"{{{["}' + "\n"), max_depth=1)) == [
+        {"s": r'a\"{{{['}
+    ]
+    with pytest.raises(DataFormatError, match="record byte limit"):
+        list(iter_ndjson_with_meta(io.StringIO('{"value":"long"}\n'), max_record_bytes=8))
+    with pytest.raises(DataFormatError, match="line 2"):
+        list(iter_ndjson_with_meta(io.StringIO('{"ok":1}\n{bad}\n')))
+
+
+def test_encoding_errors_raise_data_format_error(tmp_path: Path) -> None:
+    bad_utf8 = tmp_path / "bad.bin"
+    bad_utf8.write_bytes(b"\xff\xfe")
+    with pytest.raises(DataFormatError, match="invalid UTF-8"):
+        list(iter_json(bad_utf8))
+    with pytest.raises(DataFormatError, match="invalid UTF-8"):
+        list(iter_ndjson(bad_utf8))
+    with pytest.raises(DataFormatError, match="invalid UTF-8"):
+        list(iter_csv(bad_utf8))
+    with pytest.raises(DataFormatError, match="invalid UTF-8"):
+        list(iter_tsv(bad_utf8))
+
+    # Lone surrogates from in-memory TextIO streams
+    with pytest.raises(DataFormatError, match="invalid Unicode"):
+        list(iter_json(io.StringIO('{"s":"\ud800"}')))
+    with pytest.raises(DataFormatError, match="invalid Unicode"):
+        list(iter_ndjson(io.StringIO('{"s":"\ud800"}\n')))
+    with pytest.raises(DataFormatError, match="invalid Unicode"):
+        list(iter_csv(io.StringIO("s\n\ud800\n")))
+
+
+def test_csv_tsv_edge_cases_types_and_limits() -> None:
+    # Empty file & oversized header & malformed quotes (header and body)
+    with pytest.raises(DataFormatError, match="missing header"):
+        list(iter_csv(io.StringIO("")))
+    with pytest.raises(DataFormatError, match="record byte limit"):
+        list(iter_csv(io.StringIO("aaa,bbb,ccc\n1,2,3\n"), max_record_bytes=6))
+    with pytest.raises(DataFormatError, match="field larger than field limit"):
+        list(iter_csv(io.StringIO("very_long_header\n1\n"), max_record_bytes=5))
+    with pytest.raises(DataFormatError) as header_err:
+        list(iter_csv(io.StringIO('"unterminated\n')))
+    assert header_err.value.format == "CSV"
+    with pytest.raises(DataFormatError) as body_err:
+        list(iter_csv(io.StringIO('name\n"unterminated\n')))
+    assert body_err.value.format == "CSV"
+    with pytest.raises(DataFormatError) as tsv_err:
+        list(iter_tsv(io.StringIO('a\tb\n"bad\t2\n')))
+    assert tsv_err.value.format == "TSV"
+
+    # Typed conversions: bool false, finite/non-finite float, finite/non-finite/invalid Decimal
+    typed = Schema(
+        {
+            "flag": Field(bool),
+            "ratio": Field(float),
+            "amount": Field(Decimal),
+            "tags": Field(items=Field(str)),
+            "raw_list": Field(list),
+            "raw_dict": Field(dict),
+        }
+    )
+    rows = list(
+        iter_csv(
+            io.StringIO(
+                "flag,ratio,amount,tags,raw_list,raw_dict\n"
+                'false,2.5,10.25,"[""a""]","[1,2]","{""k"":1}"\n'
+            ),
+            schema=typed,
+        )
+    )
+    assert rows == [
+        {
+            "flag": False,
+            "ratio": 2.5,
+            "amount": Decimal("10.25"),
+            "tags": ["a"],
+            "raw_list": [1, 2],
+            "raw_dict": {"k": 1},
+        }
+    ]
+    with pytest.raises(DataFormatError, match="cannot convert"):
+        list(iter_csv(io.StringIO("r\nnan\n"), schema=Schema({"r": Field(float)})))
+    with pytest.raises(DataFormatError, match="cannot convert"):
+        list(iter_csv(io.StringIO("r\ninf\n"), schema=Schema({"r": Field(float)})))
+    with pytest.raises(DataFormatError, match="cannot convert"):
+        list(iter_csv(io.StringIO("a\nnot-a-decimal\n"), schema=Schema({"a": Field(Decimal)})))
+    with pytest.raises(DataFormatError, match="cannot convert"):
+        list(iter_csv(io.StringIO("a\nNaN\n"), schema=Schema({"a": Field(Decimal)})))
+    with pytest.raises(DataFormatError, match="cannot convert"):
+        list(iter_csv(io.StringIO("a\nInfinity\n"), schema=Schema({"a": Field(Decimal)})))
+
+    # Structured cell errors and depth enforcement (both schema/items and plain dict/list)
+    with pytest.raises(DataFormatError, match="nesting depth"):
+        list(
+            iter_csv(
+                io.StringIO('meta\n"{""a"":{""b"":1}}"\n'),
+                schema=Schema({"meta": Field(schema=Schema({"a": Field(dict)}))}),
+                max_depth=1,
+            )
+        )
+    with pytest.raises(DataFormatError, match="JSON value"):
+        list(
+            iter_csv(
+                io.StringIO("tags\nnot-json\n"),
+                schema=Schema({"tags": Field(items=Field(str))}),
+            )
+        )
+    with pytest.raises(DataFormatError, match="must contain a list"):
+        list(
+            iter_csv(
+                io.StringIO('tags\n"{""a"":1}"\n'),
+                schema=Schema({"tags": Field(items=Field(str))}),
+            )
+        )
+    with pytest.raises(DataFormatError, match="nesting depth"):
+        list(
+            iter_csv(
+                io.StringIO('meta\n"{""a"":{""b"":1}}"\n'),
+                schema=Schema({"meta": Field(dict)}),
+                max_depth=1,
+            )
+        )
+    with pytest.raises(DataFormatError, match="cannot convert"):
+        list(iter_csv(io.StringIO('meta\n"[1,2]"\n'), schema=Schema({"meta": Field(dict)})))
+
+
+def test_writers_reject_non_mappings_and_non_string_nested_keys() -> None:
+    with pytest.raises(TypeError, match="record 1") as json_err:
+        write_json(["not-a-mapping"], io.StringIO(), atomic=False)  # type: ignore[list-item]
+    assert json_err.value.record == 1
+    with pytest.raises(TypeError, match="line 1") as ndjson_err:
+        write_ndjson(["not-a-mapping"], io.StringIO(), atomic=False)  # type: ignore[list-item]
+    assert ndjson_err.value.line == 1
+    with pytest.raises(TypeError, match="line 2") as csv_err:
+        write_csv(["not-a-mapping"], io.StringIO(), columns=["a"], atomic=False)  # type: ignore[list-item]
+    assert csv_err.value.line == 2
+    with pytest.raises(TypeError, match="object key 1 is not a string"):
+        write_json([{"items": [{1: "bad"}]}], io.StringIO(), atomic=False)
