@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from typing import Any
@@ -24,13 +25,13 @@ def detect_zscore_anomalies(
     threshold: float = 3.0,
 ) -> tuple[AnomalyRecord, ...]:
     """Detect numeric outliers in ``field`` whose |z-score| >= ``threshold``."""
-    if threshold <= 0:
-        raise ValueError("threshold must be positive")
+    if isinstance(threshold, bool) or not math.isfinite(threshold) or threshold <= 0:
+        raise ValueError("threshold must be a finite positive number")
 
     values: list[tuple[int, float]] = []
     for idx, rec in enumerate(records):
         val = rec.get(field)
-        if isinstance(val, (int, float)) and not isinstance(val, bool):
+        if isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(val):
             values.append((idx, float(val)))
 
     if len(values) < 2:
@@ -65,13 +66,13 @@ def detect_iqr_anomalies(
     factor: float = 1.5,
 ) -> tuple[AnomalyRecord, ...]:
     """Detect numeric outliers outside ``[Q1 - factor*IQR, Q3 + factor*IQR]``."""
-    if factor <= 0:
-        raise ValueError("factor must be positive")
+    if isinstance(factor, bool) or not math.isfinite(factor) or factor <= 0:
+        raise ValueError("factor must be a finite positive number")
 
     values: list[tuple[int, float]] = []
     for idx, rec in enumerate(records):
         val = rec.get(field)
-        if isinstance(val, (int, float)) and not isinstance(val, bool):
+        if isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(val):
             values.append((idx, float(val)))
 
     if len(values) < 4:
