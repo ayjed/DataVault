@@ -275,8 +275,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG_NAME: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
         run: |
-          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+          if gh release view "$TAG_NAME" --repo "$REPO" >/dev/null 2>&1; then
             echo "GitHub Release $TAG_NAME already exists; aborting to prevent duplicate release." >&2
             exit 1
           fi
@@ -288,6 +289,7 @@ jobs:
             dist/*.whl \
             dist/*.tar.gz \
             dist/SHA256SUMS.txt \
+            --repo "$REPO" \
             --verify-tag \
             --title "DataVault $TAG_NAME" \
             --generate-notes \
