@@ -14,6 +14,23 @@ DataVault releases are automated via [`.github/workflows/release.yml`](.github/w
      - **Workflow name:** `release.yml`
      - **Environment name:** `pypi`
 
+## Dataset checks
+
+Run `python -m tools.verify_datasets` from the checkout root. After a clean
+`python -m build`, run `python -m tools.verify_datasets --dist dist`. CI and
+the release build check the complete CLDR and IANA snapshots, bundled notices
+and project license offline. File hashes normalize CRLF to LF for Windows.
+The public `verify_reference_integrity()` separately checks the loaded tables
+against embedded hashes. The independent file pins also detect a changed table
+with a recomputed embedded hash.
+
+For an intentional update, verify the upstream release, source URL, input
+digests and licensing against the original distribution. Update the generator
+pins, regenerate the snapshots, and compare the complete notices with upstream,
+retaining attribution and exceptions. Review the diff before updating the
+corresponding SHA-256 values and filenames in `tools/verify_datasets.py`, loaders,
+tests and packaging checks. Never refresh pins simply to clear a failure.
+
 ## Workflow Stages
 
 Pushing a version tag matching `v*` runs four sequential jobs:

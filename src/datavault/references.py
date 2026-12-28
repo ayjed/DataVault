@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass
 from functools import lru_cache
@@ -228,20 +229,37 @@ def search_references(
     return tuple(matches)
 
 
+def _matches_digest(records: object, digest: object) -> bool:
+    if not isinstance(records, list) or not records or not isinstance(digest, str):
+        return False
+    encoded = json.dumps(records, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest() == digest
+
+
 def verify_reference_integrity() -> dict[str, bool]:
-    """Verify bundled CLDR and IANA reference metadata and record counts offline."""
-    catalog = _catalog()
-    results: dict[str, bool] = {}
-    for name, records in catalog["datasets"].items():
-        results[name] = isinstance(records, list) and len(records) > 0 and bool(
-            catalog["sha256"].get(name)
-        )
-    for name, records in catalog["aliases"].items():
-        results[f"{name}_aliases"] = isinstance(records, list) and bool(
-            catalog["alias_sha256"].get(name)
-        )
+    """Recompute the bundled reference table checksums and verify tzdb counts offline."""
     from .timezones import _catalog as timezone_catalog
 
+    catalog = _catalog()
+    results: dict[str, bool] = {}
+    for group, digests, names, suffix in (
+        ("datasets", "sha256", ("currencies", "languages", "territories"), ""),
+        ("aliases", "alias_sha256", sorted(_ALIAS_KINDS.values()), "_aliases"),
+    ):
+        tables = catalog.get(group)
+        checksums = catalog.get(digests)
+        for name in names:
+            results[name + suffix] = (
+                isinstance(tables, dict)
+                and isinstance(checksums, dict)
+                and _matches_digest(tables.get(name), checksums.get(name))
+            )
+
     tzdb = timezone_catalog()
-    results["timezones"] = bool(tzdb.get("records")) and bool(tzdb.get("sha256"))
+    records = tzdb.get("records")
+    valid = _matches_digest(records, tzdb.get("sha256"))
+    if valid and isinstance(records, list):
+        zones = sum(row["id"] == row["canonical"] for row in records)
+        valid = tzdb.get("zones") == zones and tzdb.get("links") == len(records) - zones
+    results["timezones"] = valid
     return results
